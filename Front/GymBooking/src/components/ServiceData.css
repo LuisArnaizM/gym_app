@@ -85,6 +85,18 @@ strong{
                 
             }
         }
+        
+        .service-data{
+            padding: 1rem !important;
+        }
+
+        .service-stats{
+            justify-content: center;
+        }
+
+        button{
+            width: 100% !important;
+        }
     }
   }
 
@@ -113,7 +125,7 @@ strong{
     .container{
         display: grid;
         grid-template-columns: 1fr 3fr;
-        gap: 2rem;
+        gap: 4rem;
         align-items: center;
         color: white;
         z-index: 2;
@@ -152,9 +164,6 @@ strong{
                 text-align: start;
                 gap: 0.6rem;
 
-                svg{
-                    fill:white
-                }
                 h2{
                     font-size: var(--font-lg);
                     margin: 0;
@@ -166,9 +175,6 @@ strong{
             }
         }
 
-        
-        
-
         .service-stats{
             display: flex;
             gap: 1rem;
@@ -177,6 +183,7 @@ strong{
             padding: 0 15px;
             border-radius: 1rem;
             overflow: hidden;
+            padding: 0.5rem;
 
             .stat-slot{
                 display: flex;
@@ -186,6 +193,10 @@ strong{
 
                 svg{
                     fill:white
+                }
+
+                p{
+                    margin: 0;
                 }
             }
         }
