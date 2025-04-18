@@ -2,6 +2,8 @@ from pydantic import BaseModel, EmailStr
 from typing import Optional
 from datetime import datetime
 
+# Services
+
 class ServiceBase(BaseModel):
     service_name: str
     service_desc: Optional[str]
@@ -22,6 +24,8 @@ class Service(ServiceBase):
     class Config:
         from_attributes = True
 
+# Users
+
 class UserBase(BaseModel):
     user_name: str
     user_email: EmailStr
@@ -30,21 +34,29 @@ class UserBase(BaseModel):
 class UserCreate(UserBase):
     password: str
 
+class UserUpdate(BaseModel):
+    user_name: Optional[str] = None
+    password: Optional[str] = None
+
 class User(UserBase):
     user_id: int
+    create_time: datetime
 
     class Config:
         from_attributes = True
 
-
+# Bookings
 
 class BookingBase(BaseModel):
     appointment_id: int
     num_attendees: int
-    custom_fields: Optional[dict] = None
 
 class BookingCreate(BookingBase):
     pass
+
+class BookingUpdate(BaseModel):
+    booking_status: Optional[str] = None
+    num_attendees: Optional[int] = None
 
 class Booking(BookingBase):
     booking_id: int
