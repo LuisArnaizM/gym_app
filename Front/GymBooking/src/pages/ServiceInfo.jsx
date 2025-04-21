@@ -1,5 +1,4 @@
 import ServiceData from '../components/ServiceData';
-import Footer from '../components/Footer';
 
 const serviceData = {
   id: 1,
