@@ -8,6 +8,8 @@ export const Navbar = () => {
     <>
       <nav className="navbar">
 
+        
+
         <NavLink to="/" className="logo">
           LOGO
         </NavLink>
