@@ -133,8 +133,16 @@ strong{
 
     .service-title{
         text-align: start;
-        font-size: var(--font-xl);
         font-weight: bolder;
+        font-size: var(--font-xl);
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        
+        h2{
+            margin: 0;
+            font-size: var(--font-xl);
+        }
     }
 
     .service-data{
@@ -164,6 +172,12 @@ strong{
                 text-align: start;
                 gap: 0.6rem;
 
+<<<<<<< Updated upstream:Front/GymBooking/src/components/ServiceData.css
+=======
+                svg{
+                }
+
+>>>>>>> Stashed changes:Front/GymBooking/src/styles/Pages/ServiceData.scss
                 h2{
                     font-size: var(--font-lg);
                     margin: 0;
@@ -201,6 +215,12 @@ strong{
             }
         }
     }
+<<<<<<< Updated upstream:Front/GymBooking/src/components/ServiceData.css
+=======
+    button{
+        width: fit-content;
+    }
+>>>>>>> Stashed changes:Front/GymBooking/src/styles/Pages/ServiceData.scss
 }
 
 button{

@@ -7,12 +7,14 @@ export default function ServiceData({ service }) {
     <div className='service-container'>
 
         <div className="container">
-            <h2 className='service-title'>
+            <div className='service-title'>
                 <strong>
-                Clases<br />
+                Clases
                 </strong>
+                <h2>
                     {service.name}  
-            </h2>
+                </h2>
+            </div>
 
             <div className='service-data'>
 
@@ -31,16 +33,16 @@ export default function ServiceData({ service }) {
                 <div className="service-stats">
                     <div className="stat-slot">
                         <Clock color="#e63946" size={32} />
-                        <p>{service.capacidad}</p>
+                        <p>{service.duracion}</p>
                     </div>
                     <div className="stat-slot">
                         <Users color="#e63946" size={32} />
-                        <p>{service.duracion}</p>
+                        <p>{service.capacidad}</p>
                     </div>
                 </div>
                 </div>
 
-                <button>
+                <button className='button button-primary'>
                     Reservar
                 </button>
             </div>
