@@ -43,9 +43,19 @@
           li {
             margin-bottom: 0.75rem;
             line-height: 1.5;
-            font-size: 1.125rem;
+            font-size: 1.125rem; 
           }
         }
+
+        strong {
+          -webkit-text-stroke: initial;
+          color: var(--c-primary-light);
+          font-weight: bold;
+          font-size: 1.5rem;
+          -webkit-background-clip: text;
+          background-clip: text;
+        }
+
       }
   
       .image {
@@ -60,7 +70,7 @@
         img {
           max-width: 100%;
           border-radius: 10px;
-          box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+          box-shadow: 0 0 15px var(--c-primary-dark);
 
         }
       }

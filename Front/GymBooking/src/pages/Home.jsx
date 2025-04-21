@@ -1,8 +1,12 @@
 import React from 'react'
+import Header from '../components/Header';
+import '../styles/Components/Header.scss';
 
 export const Home = () => {
   return (
-    <h1 style={ {color: 'white'}}>Home</h1>
+    <>
+      <Header title1="TRANSFORMA" title2="TU CUERPO HOY" />
+    </>
   )
 }
 

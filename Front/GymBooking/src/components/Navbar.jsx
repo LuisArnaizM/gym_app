@@ -9,7 +9,7 @@ export const Navbar = () => {
       <nav className="navbar">
 
         <NavLink to="/" className="logo">
-          LOGO
+          Basic Fit Gym
         </NavLink>
         
         <div className="search-bar">
