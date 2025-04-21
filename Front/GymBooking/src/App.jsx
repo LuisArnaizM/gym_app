@@ -5,6 +5,10 @@ import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 
+import './styles/Global.scss'
+import './styles/Variables.scss'
+import './styles/Layouts.scss'
+
 import ServiceInfo from './pages/ServiceInfo'
 import Services from './pages/Services'
 import Home from './pages/Home'
