@@ -1,25 +1,24 @@
-import './App.css'
-import ServiceData from '../src/components/ServiceData';
-import Footer from '../src/components/Footer';
-
-const serviceData ={
-  id: 1,
-  name: "Pilates",
-  descripcion: "Acceso ilimitado a miles de películas y series en alta definición. Acceso ilimitado a miles de películas y series en alta definición. Acceso ilimitado a miles de películas y series en alta definición. Acceso ilimitado a miles de películas y series en alta definición.",
-  capacidad: "25",
-  duracion: "60 min",
-  imagenes: [
-    "https://via.placeholder.com/100x150?text=Movie+1",
-    "https://via.placeholder.com/100x150?text=Movie+2"
-  ]
-};
+// import { useState } from 'react'
+// import reactLogo from './assets/react.svg'
+// import './App.css'
+import { Route, Routes } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Services from './pages/Services'
+import Home from './pages/Home'
+import About from './pages/About'
+import Login from './pages/Login'
 
 function App() {
 
   return (
     <>
-      <ServiceData service={serviceData} />
-      <Footer></Footer>
+       <Navbar />
+       <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/servicios" element={<Services />} />
+        <Route path="/nosotros" element={<About />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
     </>
   )
 }
