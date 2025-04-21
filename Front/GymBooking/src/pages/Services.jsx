@@ -1,7 +1,8 @@
 
 import React from 'react'
 import { ServiceCard } from '../components/ServiceCard';
-import '../styles/Services.scss';
+import '../styles/Pages/Services.scss';
+
 import imagen1 from '../assets/imagen1.jpg';
 import imagen2 from '../assets/imagen2.jpg';
 import Navbar from '../components/Navbar';

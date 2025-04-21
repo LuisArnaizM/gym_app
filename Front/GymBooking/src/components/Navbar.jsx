@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink, Link } from 'react-router-dom';
-import '../styles/Navbar.scss';
+import '../styles/Components/Navbar.scss';
 
 export const Navbar = () => {
   return (

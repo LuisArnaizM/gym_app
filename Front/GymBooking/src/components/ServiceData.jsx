@@ -1,4 +1,4 @@
-import './ServiceData.css'
+import '../styles/Pages/ServiceData.scss'
 import { Heart, Clock, Users } from 'lucide-react';
 
 export default function ServiceData({ service }) {

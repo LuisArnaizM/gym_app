@@ -1,5 +1,5 @@
 import React from 'react'
-import '../styles/Header.scss';
+import '../styles/Components/Header.scss';
 
 export const Header = () => {
   return (

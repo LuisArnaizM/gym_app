@@ -1,5 +1,5 @@
 import React from 'react';
-import '../styles/About.scss';
+import '../styles/Pages/About.scss';
 import pesasImg from '../assets/imagen2.jpg';
 
 const About = () => {

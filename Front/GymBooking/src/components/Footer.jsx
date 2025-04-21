@@ -1,4 +1,4 @@
-import './Footer.css'
+import '../styles/Components/Footer.scss'
 import { Facebook, Twitter, Instagram, Linkedin, Youtube, Github } from 'lucide-react';
 
 
