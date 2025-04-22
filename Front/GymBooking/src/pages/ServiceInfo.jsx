@@ -1,21 +1,18 @@
+import { useParams } from 'react-router-dom';
+import { serviceData } from '../data/serviceData';
 import ServiceData from '../components/ServiceData';
 
-const serviceData = {
-  id: 1,
-  name: "Pilates",
-  descripcion: `Durante la sesión, se trabajan ejercicios enfocados en el fortalecimiento del core, mejora de la postura, aumento de la flexibilidad y control de la respiración. Se combinan movimientos suaves y controlados con técnicas de concentración corporal, lo que ayuda a prevenir lesiones, reducir el estrés y mejorar el equilibrio físico y mental.`,
-  capacidad: "25",
-  duracion: "60 min",
-  imagenes: [
-    "https://via.placeholder.com/100x150?text=Movie+1",
-    "https://via.placeholder.com/100x150?text=Movie+2"
-  ]
-};
-
 function ServiceInfo() {
+  const { id } = useParams();
+  const service = serviceData.find((item) => item.id === parseInt(id));
+
+  if (!service) {
+    return <h2>Servicio no encontrado</h2>;
+  }
+
   return (
     <>
-      <ServiceData service={serviceData} />
+      <ServiceData service={service} />
     </>
   );
 }
