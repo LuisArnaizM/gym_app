@@ -14,17 +14,19 @@ export const Services = () => {
 
       
       <div className='service-section'>
-        <div className='service-title'>
-          <h2> CONOCE NUESTRO PROGRAMA</h2>
-          <div className="service-buttons">
-            <button className='contact-button'> Contáctanos</button>
-            <button className='more-info-button'> Saber más </button>
+        <div className="container">
+          <div className='service-title'>
+            <h2> CONOCE NUESTRO PROGRAMA</h2>
+            <div className="service-buttons">
+              <button className='contact-button'> Contáctanos</button>
+              <button className='more-info-button'> Saber más </button>
+            </div>
           </div>
-        </div>
-        <div className='services-container'>
-            {serviceData.map((service) => (
-                <ServiceCard key={service.id} id={service.id} name={service.name} img={service.imagenes} />
-            ))}
+          <div className='services-container'>
+              {serviceData.map((service) => (
+                  <ServiceCard key={service.id} id={service.id} name={service.name} img={service.imagenes} />
+              ))}
+          </div>
         </div>
       </div>
     </>
