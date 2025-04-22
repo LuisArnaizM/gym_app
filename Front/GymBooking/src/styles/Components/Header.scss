@@ -5,13 +5,17 @@
     height: 85vh;
     color: white;
     position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    .container{
+        text-align: start;
+        display: flex;
+        align-items: start;
+    }
 }
 
 .header-content {
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
     color: white;
 
     span {
