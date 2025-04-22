@@ -1,10 +1,11 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
-export const ServiceCard = ({ name, img }) => {
+export const ServiceCard = ({ id, name, img }) => {
   return (
-    <div className='service-card' style={{ backgroundImage: `url(${img})`}}>
-        <h4> {name} </h4>
-    </div>
+    <Link to={`/servicios/${id}`} className='service-card' style={{ backgroundImage: `url(${img})` }}>
+      <h4>{name}</h4>
+    </Link>
   )
 }
 
