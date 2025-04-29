@@ -1,0 +1,21 @@
+.user-avatar-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .user-avatar-texts {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .user-avatar-title {
+    font-weight: bold;
+    font-size: 16px;
+  }
+  
+  .user-avatar-subtitle {
+    font-size: 12px;
+    color: gray;
+  }
+  

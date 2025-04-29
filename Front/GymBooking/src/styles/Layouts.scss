@@ -18,3 +18,10 @@
     width: $s-mobile-width-container !important;
   }
 }
+
+.dep-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}

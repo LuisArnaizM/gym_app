@@ -1,6 +1,6 @@
-// components/SideNav.jsx
-
 import React, { useState } from "react";
+import { Tooltip } from 'antd';
+
 import '../styles/Components/SideNav.scss'
 
 const SideNav = ({ logo, menuItems, menuFooterItems }) => {
@@ -22,19 +22,17 @@ const SideNav = ({ logo, menuItems, menuFooterItems }) => {
       <nav className="sidebar__menu">
         <ul>
           {menuItems?.map((item, index) => (
-            <li
-              key={index}
-            >
+          <li key={index}>
+            <Tooltip title={item.label} placement="right">
               <button
                 onClick={() => handleItemClick(index, item.onClick)}
                 className={`sidebar__menu-item ${activeIndex === index ? "nav_active" : ""}`}
-
               >
                 {item.icon && <span className="sidebar__icon">{item.icon}</span>}
-                {/* <span>{item.label}</span> */}
               </button>
-            </li>
-          ))}
+            </Tooltip>
+          </li>
+        ))}
         </ul>
       </nav>
 
@@ -42,19 +40,17 @@ const SideNav = ({ logo, menuItems, menuFooterItems }) => {
       <div className="sidebar__footer">
       <ul>
         {menuFooterItems?.map((item, index) => (
-            <li
-              key={index}
-            >
+          <li key={index}>
+            <Tooltip title={item.label} placement="right">
               <button
                 onClick={() => handleItemClick(index, item.onClick)}
-                className={`sidebar__menu-item`}
+                className="sidebar__menu-item"
               >
-
                 {item.icon && <span className="sidebar__icon">{item.icon}</span>}
-                {/* <span>{item.label}</span> */}
               </button>
-            </li>
-          ))}
+            </Tooltip>
+          </li>
+        ))}
         </ul>
       </div>
     </aside>

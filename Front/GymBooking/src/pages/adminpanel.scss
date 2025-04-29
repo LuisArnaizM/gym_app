@@ -7,6 +7,33 @@
         top: 0;
         left: 50px;
         width:calc(100% - 50px);
+        padding: 2rem;
+
+        .admin-panel-user-row {
+
+            .user-row-options{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                span{
+                    padding: 0.25rem;
+                    cursor: pointer;
+                    svg {
+                        font-size: large;
+                        color: gray;
+                        transition: color 0.3s;
+                    }
+                    
+                    &:hover{
+                        svg{
+                            color: var(--c-primary) !important;
+                        }
+                    }
+                }
+            
+            }
+        }  
     }
 }
 
