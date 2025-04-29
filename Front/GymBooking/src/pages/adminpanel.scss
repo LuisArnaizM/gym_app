@@ -1,0 +1,19 @@
+.admin-panel{
+    position: relative;
+    background-color: white;
+
+    .admin-panel-content{
+        position: absolute;
+        top: 0;
+        left: 50px;
+        width:calc(100% - 50px);
+    }
+}
+
+.ant-tabs-tab{
+    padding: 12px !important;
+}
+
+.ant-tabs-tab-active{
+    color: var(--c-primary);
+}
