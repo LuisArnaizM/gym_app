@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from app import models, schemas
-from app.utils.auth import hash_password
+from app.utils.security import hash_password
 from app.models import User
 from app.schemas import UserCreate, UserUpdate
 from sqlalchemy.orm.exc import NoResultFound
@@ -8,13 +8,14 @@ from sqlalchemy.orm.exc import NoResultFound
 def get_user_by_email(db: Session, email: str):
     return db.query(models.User).filter(models.User.user_email == email).first()
 
-def create_user(db: Session, user: schemas.UserCreate):
+def create_user(db: Session, user: UserCreate):
     hashed_pw = hash_password(user.password)
-    db_user = models.User(
+    db_user = User(
         user_name=user.user_name,
         user_email=user.user_email,
         user_phone=user.user_phone,
         hashed_password=hashed_pw,
+        role=user.role,
     )
     db.add(db_user)
     db.commit()

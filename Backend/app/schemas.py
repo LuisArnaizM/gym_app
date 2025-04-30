@@ -1,6 +1,7 @@
 from pydantic import BaseModel, EmailStr
 from typing import Optional
 from datetime import datetime
+from app.utils.enums import UserRole
 
 # Services
 
@@ -30,6 +31,7 @@ class UserBase(BaseModel):
     user_name: str
     user_email: EmailStr
     user_phone: str
+    role: UserRole = UserRole.USER
 
 class UserCreate(UserBase):
     password: str
@@ -37,6 +39,7 @@ class UserCreate(UserBase):
 class UserUpdate(BaseModel):
     user_name: Optional[str] = None
     password: Optional[str] = None
+    role: Optional[UserRole] = None
 
 class User(UserBase):
     user_id: int
@@ -63,6 +66,26 @@ class Booking(BookingBase):
     user_id: int
     booking_status: str
     create_time: datetime
+
+    class Config:
+        from_attributes = True
+
+# class Appointment
+
+class AppointmentBase(BaseModel):
+    service_id: int
+    start: datetime
+    end: datetime
+
+class AppointmentCreate(AppointmentBase):
+    pass
+
+class AppointmentUpdate(BaseModel):
+    start: datetime | None = None
+    end: datetime | None = None
+
+class Appointment(AppointmentBase):
+    id: int
 
     class Config:
         from_attributes = True

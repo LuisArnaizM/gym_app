@@ -2,6 +2,10 @@ from fastapi import FastAPI
 from .routers import services
 from .routers import users
 from .routers import bookings
+from .routers import appointments
+from app.database import engine
+from app.models import Base
+from app.init_db import create_superuser
 
 app = FastAPI(
     title="Gym API",
@@ -12,3 +16,7 @@ app = FastAPI(
 app.include_router(services.router)
 app.include_router(users.router)
 app.include_router(bookings.router)
+app.include_router(appointments.router)
+
+Base.metadata.create_all(bind=engine)
+create_superuser()
