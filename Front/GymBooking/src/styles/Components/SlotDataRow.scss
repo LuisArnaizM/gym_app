@@ -1,0 +1,50 @@
+.slot-data-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #eee;
+    gap: 16px;
+  
+    &__image img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  
+    &__info {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 120px;
+    }
+  
+    &__title {
+      font-weight: bold;
+      font-size: 16px;
+    }
+  
+    &__subtitle {
+      font-size: 13px;
+      color: #888;
+    }
+  
+    &__extra {
+      margin-left: auto;
+      margin-right: 12px;
+      font-size: 14px;
+      color: #444;
+    }
+  
+    &__actions button {
+      background: none;
+      border: none;
+      margin-left: 8px;
+      cursor: pointer;
+  
+      &:hover {
+        color: var(--c-primary, #1890ff);
+      }
+    }
+  }
+  

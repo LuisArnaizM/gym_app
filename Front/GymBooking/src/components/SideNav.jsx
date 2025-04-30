@@ -1,15 +1,11 @@
-import React, { useState } from "react";
+import { Link, useLocation } from 'react-router-dom';
 import { Tooltip } from 'antd';
 
 import '../styles/Components/SideNav.scss'
 
 const SideNav = ({ logo, menuItems, menuFooterItems }) => {
-  const [activeIndex, setActiveIndex] = useState(null); 
+  const location = useLocation();
 
-  const handleItemClick = (index, onClick) => {
-    setActiveIndex(index); 
-    if (onClick) onClick(); 
-  };
 
   return (
     <aside className="sidebar">
@@ -23,14 +19,15 @@ const SideNav = ({ logo, menuItems, menuFooterItems }) => {
         <ul>
           {menuItems?.map((item, index) => (
           <li key={index}>
-            <Tooltip title={item.label} placement="right">
-              <button
-                onClick={() => handleItemClick(index, item.onClick)}
-                className={`sidebar__menu-item ${activeIndex === index ? "nav_active" : ""}`}
-              >
-                {item.icon && <span className="sidebar__icon">{item.icon}</span>}
-              </button>
-            </Tooltip>
+           <Tooltip title={item.label} placement="right">
+            <Link
+              to={item.path}
+              onClick={item.onClick}
+              className={`sidebar__menu-item ${location.pathname === item.path ? "nav_active" : ""}`}
+            >
+              {item.icon && <span className="sidebar__icon">{item.icon}</span>}
+            </Link>
+          </Tooltip>
           </li>
         ))}
         </ul>
