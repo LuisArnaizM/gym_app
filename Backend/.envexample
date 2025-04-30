@@ -1,0 +1,6 @@
+DATABASE_URL=mysql+pymysql://root:mypass@ip:3306/db
+SECRET_KEY=s3cr3t_k3y_gym
+SUPERUSER_NAME=Admin
+SUPERUSER_EMAIL=admin@example.com
+SUPERUSER_PASSWORD=Admin
+SUPERUSER_PHONE=123456789
