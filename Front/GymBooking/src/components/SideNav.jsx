@@ -40,7 +40,7 @@ const SideNav = ({ logo, menuItems, menuFooterItems }) => {
           <li key={index}>
             <Tooltip title={item.label} placement="right">
               <button
-                onClick={() => handleItemClick(index, item.onClick)}
+                onClick={() => item.onClick(index)}
                 className="sidebar__menu-item"
               >
                 {item.icon && <span className="sidebar__icon">{item.icon}</span>}
