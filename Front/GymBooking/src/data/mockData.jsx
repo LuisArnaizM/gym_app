@@ -1,4 +1,6 @@
 import { Pencil, Trash2 } from 'lucide-react';
+import DataAdapter from '../manager/DataAdapter';
+import Tables from '../manager/Global.js';
 
   export const serviceData = [
     {
@@ -18,7 +20,7 @@ import { Pencil, Trash2 } from 'lucide-react';
       extraData: '15 inscritos',
       actions: [
         { icon: <Pencil size={18} />, label: 'Editar', onClick: () => console.log('Editar Yoga') },
-        { icon: <Trash2 size={18} />, label: 'Eliminar', onClick: () => console.log('Eliminar Yoga') },
+        { icon: <Trash2 size={18} />, label: 'Eliminar', onClick: () => DataAdapter.openDeleteConfirm(Tables.SERVICES, 1) },
       ],
     },
   ];

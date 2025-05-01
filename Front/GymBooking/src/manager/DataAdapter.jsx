@@ -1,14 +1,14 @@
 import { Pencil, Trash2 } from 'lucide-react';
-import { TABLES } from './ENUMData';
-import CRUD from './CRUD';
-import AlertManager from './AlertManager';
+import Tables from './Global.js';
+import DatabaseAPI from './DatabaseAPI.js';
+import AlertManager from './AlertManager.js';
 
 class DataAdapter {
   static toSlotData(tableConfig, rawData = [], onAction = () => {}) {
     const { table, id: idKey } = tableConfig;
 
     switch (table) {
-      case TABLES.USERS.table:
+      case Tables.USERS.table:
         return rawData.map((user) => ({
           image: 'https://via.placeholder.com/48',
           title: user.user_name,
@@ -23,12 +23,12 @@ class DataAdapter {
             {
               icon: <Trash2 size={18} />,
               label: 'Eliminar',
-              onClick: () => DataAdapter.#openDeleteConfirm(table, user[idKey]),
+              onClick: () => DataAdapter.openDeleteConfirm(idKey, user[idKey]),
             },
           ],
         }));
 
-      case TABLES.SERVICES.table:
+      case Tables.SERVICES.table:
         return rawData.map((service) => ({
           image: service.url_profile || 'https://via.placeholder.com/48',
           title: service.service_name,
@@ -43,12 +43,12 @@ class DataAdapter {
             {
               icon: <Trash2 size={18} />,
               label: 'Eliminar',
-              onClick: () => DataAdapter.#openDeleteConfirm(table, service[idKey]),
+              onClick: () => DataAdapter.openDeleteConfirm(idKey, service[idKey]),
             },
           ],
         }));
 
-      case TABLES.TAGS.table:
+      case Tables.TAGS.table:
         return rawData.map((tag) => ({
           image: 'https://via.placeholder.com/48',
           title: tag.tag_name,
@@ -63,7 +63,7 @@ class DataAdapter {
             {
               icon: <Trash2 size={18} />,
               label: 'Eliminar',
-              onClick: () => DataAdapter.#openDeleteConfirm(table, tag[idKey]),
+              onClick: () => DataAdapter.openDeleteConfirm(idKey, tag[idKey]),
             },
           ],
         }));
@@ -73,12 +73,37 @@ class DataAdapter {
     }
   }
 
-  static #openDeleteConfirm(table, id) {
+  static async insertItem(tableId, data) {
+    const res = await DatabaseAPI.insert(tableId, data);
+      if (res.success) {
+        AlertManager.toast('success', res.message);
+      } else {
+        AlertManager.toast('error', res.message);
+      }
+  }
+
+  static openDeleteConfirm(tableId, id) {
     AlertManager.confirm({
-      title: '¿Eliminar registro?',
+      title: `¿Eliminar registro de ${id}?`,
       content: 'Esta acción no se puede deshacer.',
       onOk: async () => {
-        const res = await CRUD.delete(table, id);
+        const res = await DatabaseAPI.delete(tableId, id);
+        if (res.success) {
+          AlertManager.toast('success', res.message);
+        } else {
+          AlertManager.toast('error', res.message);
+        }
+      },
+      onCancel: () => console.log('Cancelado'),
+    });
+  }
+
+  static openUpdateConfirm(tableId, id, data) {
+    AlertManager.confirm({
+      title: `¿Actualizar registro de ${id}?`,
+      content: 'Esta acción no se puede deshacer.',
+      onOk: async () => {
+        const res = await DatabaseAPI.update(tableId, id, data);
         if (res.success) {
           AlertManager.toast('success', res.message);
         } else {

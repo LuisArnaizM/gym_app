@@ -1,4 +1,4 @@
-export const Tables = {
+const Tables = {
   SERVICES: {
     table: 'fv_services',
     id: 'service_id',
@@ -28,3 +28,5 @@ export const Tables = {
     id: null, // tabla puente sin id único
   },
 };
+
+export default Tables;

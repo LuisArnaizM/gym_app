@@ -5,7 +5,7 @@ import { SettingOutlined, LogoutOutlined } from "@ant-design/icons";
 import { menu, footerMenu } from "../data/adminMenusData";
 import SideNav from "../components/SideNav";
 import UserAvatar from "../components/UserAvatar";
-import "./adminpanel.scss";
+import "../styles/Pages/AdminPanel.scss";
 
 function AdminPanel({ title = "Panel", children }) {
   return (
