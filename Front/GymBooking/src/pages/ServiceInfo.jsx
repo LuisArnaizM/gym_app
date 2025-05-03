@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { serviceData } from '../data/serviceData';
 import ServiceData from '../components/ServiceData';
 
+
 function ServiceInfo() {
   const { id } = useParams();
   const service = serviceData.find((item) => item.id === parseInt(id));

@@ -1,0 +1,16 @@
+.slot-data-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    overflow: auto;
+  }
+  
+  .slot-data-list__empty {
+    padding: 24px;
+    text-align: center;
+    color: #999;
+  }
+  
