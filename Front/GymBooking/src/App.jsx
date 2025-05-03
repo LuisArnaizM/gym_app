@@ -10,7 +10,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Login from './pages/Login'
 
-import {usersTabs, servicesTabs, bookingTabs, tagsTabs} from "./data/adminMenusData";
+import {usersTabs, servicesTabs, bookingTabs, tagsTabs} from "./data/adminMenus";
 import 'antd/dist/reset.css';
 import { Tabs } from 'antd';
 import './styles/Global.scss'

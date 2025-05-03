@@ -1,5 +1,7 @@
-import '../styles/Components/Footer.scss'
+import { Link } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, Linkedin, Youtube, Github } from 'lucide-react';
+
+import '../styles/Components/Footer.scss'
 
 
 export default function Footer() {
@@ -15,18 +17,18 @@ export default function Footer() {
             <div className="footer-nav">
                 <div className="footer-column">
                     <p className="footer-topic">Home</p>
-                    <a href="#">Inicio</a>
+                    <Link to="#">Inicio</Link>
                 </div>
                 <div className="footer-column">
                     <p className="footer-topic">Servicios</p>
-                    <a href="#">Pilates</a>
-                    <a href="#">Zumba</a>
-                    <a href="#">Karate</a>
+                    <Link to="#">Pilates</Link>
+                    <Link to="#">Zumba</Link>
+                    <Link to="#">Karate</Link>
                 </div>
                 <div className="footer-column">
                     <p className="footer-topic">Nosotros</p>
-                    <a href="#">Mas informacion</a>
-                    <a href="#">Contacto</a>
+                    <Link to="#">Mas informacion</Link>
+                    <Link to="#">Contacto</Link>
                 </div>
             </div>
         </div>
@@ -35,24 +37,24 @@ export default function Footer() {
             <div className='footer-social-container'>
 
             <div className='footer-social-media'>
-                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                <Link to="https://facebook.com" target="_blank" rel="noopener noreferrer">
                     <Facebook size={28} className="text-blue-600 hover:text-blue-800 transition" />
-                </a>
-                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">
+                </Link>
+                <Link to="https://twitter.com" target="_blank" rel="noopener noreferrer">
                     <Twitter size={28} className="text-sky-500 hover:text-sky-700 transition" />
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                </Link>
+                <Link to="https://instagram.com" target="_blank" rel="noopener noreferrer">
                     <Instagram size={28} className="text-pink-500 hover:text-pink-700 transition" />
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
+                </Link>
+                <Link to="https://linkedin.com" target="_blank" rel="noopener noreferrer">
                     <Linkedin size={28} className="text-blue-700 hover:text-blue-900 transition" />
-                </a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                </Link>
+                <Link to="https://youtube.com" target="_blank" rel="noopener noreferrer">
                     <Youtube size={28} className="text-red-600 hover:text-red-800 transition" />
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                </Link>
+                <Link to="https://github.com" target="_blank" rel="noopener noreferrer">
                     <Github size={28} className="text-gray-800 hover:text-black transition" />
-                </a>
+                </Link>
             </div>
             <p>©Copyright All right reserved</p>
 

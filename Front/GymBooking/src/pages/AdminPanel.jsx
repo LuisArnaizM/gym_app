@@ -2,7 +2,7 @@ import { HomeIcon } from "lucide-react";
 import { Tooltip } from "antd";
 import { SettingOutlined, LogoutOutlined } from "@ant-design/icons";
 
-import { menu, footerMenu } from "../data/adminMenusData";
+import { menu, footerMenu } from "../data/adminMenus";
 import SideNav from "../components/SideNav";
 import UserAvatar from "../components/UserAvatar";
 import "../styles/Pages/AdminPanel.scss";
