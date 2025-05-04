@@ -1,45 +1,101 @@
-import React from 'react';
-import SlotDataRow from './SlotDataRow';
+import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
+import { useLocation } from 'react-router-dom';
+
+import NameSearchFilter from './NameSearchFilter';
+import PaginationControl from './PaginationControl';
+import SlotDataRow from './SlotDataRow';
 import '../styles/Components/SlotDataList.scss';
 
-const SlotDataList = ({ data }) => {
+import Tables from '../manager/Global';
+import DatabaseAPI from '../manager/DatabaseAPI';
+import DataAdapter from '../manager/DataAdapter';
+
+
+const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
+  const tableConfig = Tables[id];
+  const [data, setData] = useState([]);
+  const [query, setQuery] = useState('');
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+
+  const location = useLocation(); 
+  useEffect(() => {
+    fetchData();
+  }, [page, query, location.pathname]);
+
+  const fetchData = async () => {
+    const res = await DatabaseAPI.getAll(tableConfig.id);
+    if (res.success) {
+      const adapted = DataAdapter.toSlotData(tableConfig, res.data, handleAction);
+      setData(adapted);
+      setTotal(50); // TODO: actualizar cuando la API devuelva `total`
+    }
+  };
+
+  const handleAction = (typeAction, idItem, nameItem, item, tableId) => {
+    console.log(typeAction, idItem, nameItem, item, tableId);
+    if (typeAction === 'edit') onEdit(item);
+    if (typeAction === 'delete') onDelete(tableId, idItem, nameItem);
+  };
+
+  const handleSearch = (value) => {
+    setQuery(value);
+    setPage(1);
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, [page, query]);
+
   return (
-    <div className="slot-data-list">
-      {data.length === 0 ? (
-        <div className="slot-data-list__empty">No hay elementos para mostrar.</div>
-      ) : (
-        data.map((item, index) => (
-          <SlotDataRow
-            key={index}
-            image={item.image}
-            title={item.title}
-            subtitle={item.subtitle}
-            extraData={item.extraData}
-            actions={item.actions}
-          />
-        ))
-      )}
+    <div>
+      {/* Filtros dinámicos */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'end',
+          alignItems: 'end',
+          gap: '0.5rem',
+          marginBottom: '1rem',
+        }}
+      >
+        {filters.includes('name') && (
+          <NameSearchFilter onSearch={handleSearch} placeholder="Buscar por nombre" />
+        )}
+        {/* Puedes agregar más filtros aquí si los implementas */}
+      </div>
+
+      <div className="slot-data-list">
+        {data.length === 0 ? (
+          <div className="slot-data-list__empty">No hay elementos para mostrar.</div>
+        ) : (
+          data.map((item, index) => (
+            <SlotDataRow
+              key={index}
+              image={item.image}
+              title={item.title}
+              subtitle={item.subtitle}
+              extraData={item.extraData}
+              actions={item.actions}
+            />
+          ))
+        )}
+      </div>
+
+      <PaginationControl
+        current={page}
+        total={total}
+        pageSize={10}
+        onChange={(newPage) => setPage(newPage)}
+      />
     </div>
   );
 };
 
 SlotDataList.propTypes = {
-  data: PropTypes.arrayOf(
-    PropTypes.shape({
-      image: PropTypes.string,
-      title: PropTypes.string,
-      subtitle: PropTypes.string,
-      extraData: PropTypes.node,
-      actions: PropTypes.arrayOf(
-        PropTypes.shape({
-          icon: PropTypes.node,
-          label: PropTypes.string,
-          onClick: PropTypes.func,
-        })
-      ),
-    })
-  ).isRequired,
+  id: PropTypes.string.isRequired, // debe ser una clave de Tables, como 'USERS'
+  filters: PropTypes.array, // ['name', 'date', ...]
 };
 
 export default SlotDataList;

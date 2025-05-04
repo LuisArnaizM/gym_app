@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar } from 'antd';
+import { Avatar, Tooltip } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import '../styles/Components/SlotDataRow.scss';
 
@@ -27,9 +27,11 @@ const SlotDataRow = ({ image, title, subtitle, extraData, actions = [] }) => {
       {/* Acciones */}
       <div className="slot-data-row__actions">
         {actions.map((action, index) => (
-          <button key={index} onClick={action.onClick} title={action.label}>
-            {action.icon}
-          </button>
+          <Tooltip key={index} title={action.label} placement="top">
+            <button onClick={action.onClick}>
+              {action.icon}
+            </button>
+          </Tooltip>
         ))}
       </div>
     </div>

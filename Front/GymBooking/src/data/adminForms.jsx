@@ -4,14 +4,14 @@ import { InboxOutlined } from '@ant-design/icons';
 
 export const userFormInputs = [
     {
-      name: 'nombre',
+      name: 'user_name',
       label: 'Nombre',
       type: 'input',
       placeholder: 'Introduce el nombre',
       rules: [{ required: true, message: 'El nombre es obligatorio' }],
     },
     {
-      name: 'email',
+      name: 'user_email',
       label: 'Email',
       type: 'input',
       placeholder: 'Introduce el email',
@@ -21,7 +21,7 @@ export const userFormInputs = [
       ],
     },
     {
-      name: 'telefono',
+      name: 'user_phone',
       label: 'Teléfono',
       type: 'input',
       placeholder: 'Introduce el número de teléfono',
@@ -41,59 +41,96 @@ export const userFormInputs = [
       props: { type: 'password' },
       rules: [{ required: true, message: 'La contraseña es obligatoria' }],
     },
+    {
+      name: 'role',
+      label: 'Rol',
+      type: 'input',
+      placeholder: 'Introduce Rol',
+      rules: [{ required: true, message: 'El nombre es obligatorio' }],
+    },
   ];
 
 const { Dragger } = Upload;
 
 export const serviceFormInputs = [
   {
-    name: 'nombre',
+    name: 'service_name',
     label: 'Nombre del servicio',
     type: 'input',
     placeholder: 'Ej. Spinning, Yoga...',
     rules: [{ required: true, message: 'El nombre es obligatorio' }],
   },
   {
-    name: 'descripcion',
+    name: 'service_desc',
     label: 'Descripción',
     type: 'textarea',
     placeholder: 'Describe el servicio...',
     rules: [{ required: true, message: 'La descripción es obligatoria' }],
   },
   {
-    name: 'status',
+    name: 'service_status',
     label: 'Estado',
-    type: 'select',
-    placeholder: 'Selecciona el estado',
-    options: [
-      { value: 'activo', label: 'Activo' },
-      { value: 'inactivo', label: 'Inactivo' },
-    ],
-    rules: [{ required: true, message: 'El estado es obligatorio' }],
+    type: 'checkbox',
+    props: {}, // opcional
   },
   {
-    name: 'capacidad',
+    name: 'has_tickets',
+    label: 'Tickets',
+    type: 'checkbox',
+    props: {}, // opcional
+  },
+  {
+    name: 'price',
+    label: 'Capacidad máxima',
+    type: 'number',
+    props: { min: 1 },
+    rules: [{ required: true, message: 'Precio es obligatorio' }],
+  },
+  {
+    name: 'capacity',
     label: 'Capacidad máxima',
     type: 'number',
     props: { min: 1 },
     rules: [{ required: true, message: 'La capacidad es obligatoria' }],
   },
   {
-    name: 'disponibilidad',
-    label: 'Límite de reserva (dias)',
-    type: 'number',
-    props: { min: 1 },
-    rules: [{ required: true, message: 'La disponibilidad es obligatoria' }],
-  },
-  {
-    name: 'duracion',
+    name: 'duration_seg',
     label: 'Duración (minutos)',
     type: 'number',
     props: { min: 1 },
     rules: [{ required: true, message: 'La duración es obligatoria' }],
   },
   {
-    name: 'imagenes',
+    name: 'url_image',
+    label: 'Imágen de servicio',
+    type: 'custom',
+    render: () => (
+      <Dragger
+        name="file"
+        multiple
+        accept="image/*"
+        customRequest={({ file, onSuccess }) => {
+          setTimeout(() => {
+            message.success(`${file.name} cargado`);
+            onSuccess("ok");
+          }, 500);
+        }}
+        onChange={(info) => {
+          if (info.file.status === 'done') {
+            console.log('Archivo subido:', info.file);
+          }
+        }}
+      >
+        <p className="ant-upload-drag-icon">
+          <InboxOutlined />
+        </p>
+        <p className="ant-upload-text">Haz clic o arrastra las imágenes aquí</p>
+        <p className="ant-upload-hint">Formatos permitidos: JPG, PNG, WEBP...</p>
+      </Dragger>
+    ),
+  },
+  {
+    name: 'url_profile',
     label: 'Imágenes del servicio',
     type: 'custom',
     render: () => (

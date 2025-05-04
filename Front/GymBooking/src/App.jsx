@@ -6,11 +6,11 @@ import Footer from './components/Footer'
 import ServiceInfo from './pages/ServiceInfo'
 import Services from './pages/Services'
 import AdminPanel from './pages/AdminPanel'
+import TabsRenderer from './components/TabsRenderer';
 import Home from './pages/Home'
 import About from './pages/About'
 import Login from './pages/Login'
 
-import {usersTabs, servicesTabs, bookingTabs, tagsTabs} from "./data/adminMenus";
 import 'antd/dist/reset.css';
 import { Tabs } from 'antd';
 import './styles/Global.scss'
@@ -31,33 +31,33 @@ function App() {
         <Route path="/login" element={<Login />} />
 
         <Route path="/admin" element={    
-          <AdminPanel title="Dashboard">
-            <Tabs defaultActiveKey="1" items={servicesTabs} />
+          <AdminPanel title="Dashboard" key={location.pathname}>
+             <TabsRenderer tableId="USERS" />
           </AdminPanel>} 
         />
         <Route path="/admin/dashboard" element={          
-          <AdminPanel title="Dashboard">
-            <Tabs defaultActiveKey="1" items={servicesTabs} />
+          <AdminPanel title="Dashboard" key={location.pathname}>
+             <TabsRenderer tableId="USERS" />
           </AdminPanel>}  
         />
         <Route path="/admin/servicios" element={
-          <AdminPanel title="Servicios">
-            <Tabs defaultActiveKey="1" items={servicesTabs} />
+          <AdminPanel title="Servicios" key={location.pathname}>
+            <TabsRenderer tableId="SERVICES" />
           </AdminPanel>}   
         />
         <Route path="/admin/reservas" element={          
-          <AdminPanel title="Reservas">
-            <Tabs defaultActiveKey="1" items={bookingTabs} />
+          <AdminPanel title="Reservas" key={location.pathname}>
+            <TabsRenderer tableId="USERS" />
           </AdminPanel>}  
         />
         <Route path="/admin/usuarios" element={          
-          <AdminPanel title="Usuarios">
-            <Tabs defaultActiveKey="1" items={usersTabs} />
+          <AdminPanel title="Usuarios" key={location.pathname}>
+            <TabsRenderer tableId="USERS" />
           </AdminPanel>}  
         />
         <Route path="/admin/tags" element={          
-          <AdminPanel title="Tags">
-            <Tabs defaultActiveKey="1" items={tagsTabs} />
+          <AdminPanel title="Tags" key={location.pathname}>
+            <TabsRenderer tableId="TAGS" />
           </AdminPanel>}  
         />
       </Routes>

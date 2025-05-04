@@ -1,5 +1,5 @@
-import React from 'react';
-import { Form, Input, Button, Select, DatePicker, InputNumber } from 'antd';
+import { useEffect } from 'react';
+import { Form, Input, Button, Select, DatePicker, InputNumber, Checkbox  } from 'antd';
 import PropTypes from 'prop-types';
 
 const componentMap = {
@@ -8,6 +8,7 @@ const componentMap = {
   select: Select,
   date: DatePicker,
   number: InputNumber,
+  checkbox: Checkbox, 
 };
 
 const DynamicForm = ({
@@ -19,9 +20,16 @@ const DynamicForm = ({
 }) => {
   const [form] = Form.useForm();
 
-  const handleFinish = (values) => {
-    onSubmit(values);
+  const handleFinish = async (values) => {
+    const result = await onSubmit(values); 
+    if (result !== false) {
+      form.resetFields(); 
+    }
   };
+  
+  useEffect(() => {
+    form.setFieldsValue(initialValues);
+  }, [initialValues]);
 
   return (
     <Form
@@ -36,9 +44,10 @@ const DynamicForm = ({
         return (
           <Form.Item
             key={field.name}
-            label={field.label}
+            label={field.type === 'checkbox' ? null : field.label}
             name={field.name}
             rules={field.rules || []}
+            valuePropName={field.type === 'checkbox' ? 'checked' : 'value'} 
           >
             {field.type === 'select' ? (
               <Select placeholder={field.placeholder}>
@@ -48,6 +57,8 @@ const DynamicForm = ({
                   </Select.Option>
                 ))}
               </Select>
+            ) : field.type === 'checkbox' ? (
+              <Checkbox {...field.props}>{field.label}</Checkbox>
             ) : (
               <Component placeholder={field.placeholder} {...field.props} />
             )}

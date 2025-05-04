@@ -1,11 +1,11 @@
 const Tables = {
   SERVICES: {
     table: 'fv_services',
-    id: 'service_id',
+    id: 'services',
   },
   USERS: {
     table: 'fv_users',
-    id: 'user_id',
+    id: 'users',
   },
   TAGS: {
     table: 'fv_tags',

@@ -10,20 +10,20 @@ class DataAdapter {
     switch (table) {
       case Tables.USERS.table:
         return rawData.map((user) => ({
-          image: 'https://via.placeholder.com/48',
+          image: null,
           title: user.user_name,
-          subtitle: `Cliente desde ${new Date().getFullYear()}`,
-          extraData: user.user_email,
+          subtitle: user.user_email,
+          extraData: user.role,
           actions: [
             {
               icon: <Pencil size={18} />,
               label: 'Editar',
-              onClick: () => onAction('edit', user),
+              onClick: () => onAction('edit', user, user,user, idKey),
             },
             {
               icon: <Trash2 size={18} />,
               label: 'Eliminar',
-              onClick: () => DataAdapter.openDeleteConfirm(idKey, user[idKey]),
+              onClick: () => onAction('delete', user.user_id, user.user_name, null, idKey),
             },
           ],
         }));
@@ -38,12 +38,12 @@ class DataAdapter {
             {
               icon: <Pencil size={18} />,
               label: 'Editar',
-              onClick: () => onAction('edit', service),
+              onClick: () => onAction('edit', service, service,service, idKey),
             },
             {
               icon: <Trash2 size={18} />,
               label: 'Eliminar',
-              onClick: () => DataAdapter.openDeleteConfirm(idKey, service[idKey]),
+              onClick: () => onAction('delete', service.service_id, service.service_name, null, idKey),
             },
           ],
         }));
@@ -82,14 +82,15 @@ class DataAdapter {
       }
   }
 
-  static openDeleteConfirm(tableId, id) {
+  static openDeleteConfirm(tableId, id, name, onSuccess) {
     AlertManager.confirm({
-      title: `¿Eliminar registro de ${id}?`,
+      title: `¿Eliminar registro de ${name}?`,
       content: 'Esta acción no se puede deshacer.',
       onOk: async () => {
         const res = await DatabaseAPI.delete(tableId, id);
         if (res.success) {
           AlertManager.toast('success', res.message);
+          if (onSuccess) onSuccess(); 
         } else {
           AlertManager.toast('error', res.message);
         }
@@ -98,7 +99,7 @@ class DataAdapter {
     });
   }
 
-  static openUpdateConfirm(tableId, id, data) {
+  static openUpdateConfirm(tableId, id, data, onSuccess) {
     AlertManager.confirm({
       title: `¿Actualizar registro de ${id}?`,
       content: 'Esta acción no se puede deshacer.',
@@ -106,6 +107,7 @@ class DataAdapter {
         const res = await DatabaseAPI.update(tableId, id, data);
         if (res.success) {
           AlertManager.toast('success', res.message);
+          if (onSuccess) onSuccess(); 
         } else {
           AlertManager.toast('error', res.message);
         }

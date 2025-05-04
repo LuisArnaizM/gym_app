@@ -1,7 +1,7 @@
 import axios from 'axios';
 import ApiResponse from './ApiResponse.js';
 
-const urlAPI = "http://localhost:4000/api";
+const urlAPI = "http://localhost:8000";
 
 class DatabaseAPI {
   static async get(tableId, id) {
@@ -13,17 +13,26 @@ class DatabaseAPI {
     }
   }
 
-  static async getAll(tableId, query = '', page = 1) {
+  static async getAll(tableId) {
     try {
-      const res = await axios.get(`${urlAPI}/${tableId}?q=${query}&page=${page}`);
+      const res = await axios.get(`${urlAPI}/${tableId}/`);
       return ApiResponse.success(res.data, `Registros obtenidos de ${tableId}`);
     } catch (err) {
       return ApiResponse.error(err, `Error al obtener todos los registros de ${tableId}`);
     }
   }
+  // static async getAll(tableId, query = '', page = 1) {
+  //   try {
+  //     const res = await axios.get(`${urlAPI}/${tableId}?q=${query}&page=${page}`);
+  //     return ApiResponse.success(res.data, `Registros obtenidos de ${tableId}`);
+  //   } catch (err) {
+  //     return ApiResponse.error(err, `Error al obtener todos los registros de ${tableId}`);
+  //   }
+  // }
 
   static async insert(tableId, data) {
     try {
+      tableId = tableId == "users" ? "users/register" : tableId;
       const res = await axios.post(`${urlAPI}/${tableId}`, data);
       return ApiResponse.success(res.data, `Registro insertado en ${tableId}`);
     } catch (err) {
