@@ -29,7 +29,7 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
     if (res.success) {
       const adapted = DataAdapter.toSlotData(tableConfig, res.data, handleAction);
       setData(adapted);
-      setTotal(50); // TODO: actualizar cuando la API devuelva `total`
+      setTotal(adapted.length); // TODO: actualizar cuando la API devuelva `total`
     }
   };
 

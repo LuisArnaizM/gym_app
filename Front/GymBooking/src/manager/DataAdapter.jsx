@@ -101,7 +101,7 @@ class DataAdapter {
 
   static openUpdateConfirm(tableId, id, data, onSuccess) {
     AlertManager.confirm({
-      title: `¿Actualizar registro de ${id}?`,
+      title: `¿Actualizar registro de ${tableId}?`,
       content: 'Esta acción no se puede deshacer.',
       onOk: async () => {
         const res = await DatabaseAPI.update(tableId, id, data);

@@ -44,9 +44,14 @@ export const userFormInputs = [
     {
       name: 'role',
       label: 'Rol',
-      type: 'input',
-      placeholder: 'Introduce Rol',
-      rules: [{ required: true, message: 'El nombre es obligatorio' }],
+      type: 'select',
+      placeholder: 'Selecciona el Rol',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
     },
   ];
 

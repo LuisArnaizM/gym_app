@@ -14,6 +14,12 @@ const formMap = {
   TAGS: tagsFormInputs,
 };
 
+const idMap = {
+  USERS: "user_id",
+  SERVICES: "service_id",
+  TAGS: "tags_id",
+};
+
 const TabsRenderer = ({ tableId }) => {
   const formInputs = formMap[tableId] || [];
   const [refreshKey, setRefreshKey] = useState(0);
@@ -21,12 +27,31 @@ const TabsRenderer = ({ tableId }) => {
   const [editData, setEditData] = useState(null);
 
   const handleSubmit = async (data) => {
-    console.log(data);
-    await DataAdapter.insertItem(Tables[tableId].id, data);
-    setRefreshKey(prev => prev + 1); 
-    setEditData(null); 
-    setActiveTab('1');
+    const isEditing = editData; 
+    const recordId = editData?.[idMap[tableId]];
+    console.log(editData);
+    console.log(isEditing);
+    console.log(recordId);
+
+    if (isEditing) {
+      await DataAdapter.openUpdateConfirm(
+        Tables[tableId].id, 
+        recordId,           
+        data,           
+        () => {
+          setRefreshKey(prev => prev + 1);
+          setEditData(null);
+          setActiveTab('1');
+        }
+      );
+    } else {
+      await DataAdapter.insertItem(Tables[tableId].id, data);
+      setRefreshKey(prev => prev + 1);
+      setEditData(null);
+      setActiveTab('1');
+    }
   };
+  
 
   const refreshItems = () => {
     setRefreshKey(prev => prev + 1); 

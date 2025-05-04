@@ -32,12 +32,12 @@ function App() {
 
         <Route path="/admin" element={    
           <AdminPanel title="Dashboard" key={location.pathname}>
-             <TabsRenderer tableId="USERS" />
+             <p>Dashboard</p>
           </AdminPanel>} 
         />
         <Route path="/admin/dashboard" element={          
           <AdminPanel title="Dashboard" key={location.pathname}>
-             <TabsRenderer tableId="USERS" />
+             <p>Dashboard</p>
           </AdminPanel>}  
         />
         <Route path="/admin/servicios" element={
