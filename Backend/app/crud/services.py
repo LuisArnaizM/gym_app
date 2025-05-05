@@ -14,11 +14,11 @@ def create_service(db: Session, service: schemas.ServiceCreate):
     db.refresh(db_service)
     return db_service
 
-def get_service_by_id(db: Session, service_id: int):
-    return db.query(Service).filter(Service.service_id == service_id).first()
+def get_service_by_id(db: Session, id: int):
+    return db.query(Service).filter(Service.id == id).first()
 
-def update_service(db: Session, service_id: int, service_update: ServiceCreate):
-    service = db.query(Service).filter(Service.service_id == service_id).first()
+def update_service(db: Session, id: int, service_update: ServiceCreate):
+    service = db.query(Service).filter(Service.id == id).first()
     if not service:
         raise NoResultFound
     for key, value in service_update.dict(exclude_unset=True).items():
@@ -27,8 +27,8 @@ def update_service(db: Session, service_id: int, service_update: ServiceCreate):
     db.refresh(service)
     return service
 
-def delete_service(db: Session, service_id: int):
-    service = db.query(Service).filter(Service.service_id == service_id).first()
+def delete_service(db: Session, id: int):
+    service = db.query(Service).filter(Service.id == id).first()
     if not service:
         return False
     db.delete(service)
