@@ -12,10 +12,10 @@ def create_superuser():
         if not existing_admin:
             # Crear el superusuario por defecto
             superuser = User(
-                user_name=config("SUPERUSER_NAME"),
-                user_email=config("SUPERUSER_EMAIL"),
-                hashed_password=hash_password(config("SUPERUSER_PASSWORD")),
-                user_phone=config("SUPERUSER_PHONE"),
+                name=config("SUPERUSER_NAME"),
+                email=config("SUPERUSER_EMAIL"),
+                password=hash_password(config("SUPERUSER_PASSWORD")),
+                phone=config("SUPERUSER_PHONE"),
                 role=UserRole.ADMIN,
             )
             db.add(superuser)

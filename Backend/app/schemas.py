@@ -1,26 +1,33 @@
 from pydantic import BaseModel, EmailStr
-from typing import Optional
+from typing import Optional, Generic, List, TypeVar, Dict
 from datetime import datetime
 from app.utils.enums import UserRole
 
+
+T = TypeVar("T")  # Tipo genérico para los resultados paginados
+
+class PaginatedResponse(BaseModel, Generic[T]):
+    total: int  # Total de elementos en la base de datos
+    page_num: int  # Número de la página actual
+    page_size: int  # Tamaño de la página
+    results: List[T] 
 # Services
 
 class ServiceBase(BaseModel):
-    service_name: str
-    service_desc: Optional[str]
-    service_status: bool
+    name: str
+    desc: Optional[str]
+    status: bool
     price: float
     capacity: Optional[int]
     duration_seg: int
     url_image: Optional[str]
     url_profile: Optional[str]
-    has_tickets: bool
 
 class ServiceCreate(ServiceBase):
     pass
 
 class Service(ServiceBase):
-    service_id: int
+    id: int
 
     class Config:
         from_attributes = True
@@ -28,21 +35,21 @@ class Service(ServiceBase):
 # Users
 
 class UserBase(BaseModel):
-    user_name: str
-    user_email: EmailStr
-    user_phone: str
+    name: str
+    email: EmailStr
+    phone: str
     role: UserRole = UserRole.USER
 
 class UserCreate(UserBase):
     password: str
 
 class UserUpdate(BaseModel):
-    user_name: Optional[str] = None
+    name: Optional[str] = None
     password: Optional[str] = None
     role: Optional[UserRole] = None
 
 class User(UserBase):
-    user_id: int
+    id: int
     create_time: datetime
 
     class Config:
@@ -53,6 +60,7 @@ class User(UserBase):
 class BookingBase(BaseModel):
     appointment_id: int
     num_attendees: int
+    custom_fields: Optional[Dict[str, str]] = None
 
 class BookingCreate(BookingBase):
     pass
@@ -62,7 +70,7 @@ class BookingUpdate(BaseModel):
     num_attendees: Optional[int] = None
 
 class Booking(BookingBase):
-    booking_id: int
+    id: int
     user_id: int
     booking_status: str
     create_time: datetime

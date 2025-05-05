@@ -24,49 +24,49 @@ def create(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return create_booking(db, booking, user_id=current_user.user_id)
+    return create_booking(db, booking, user_id=current_user.id)
 
 @router.get("/", response_model=list[schemas.Booking])
 def list_user_bookings(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return get_user_bookings(db, user_id=current_user.user_id)
+    return get_user_bookings(db, user_id=current_user.id)
 
 # Ruta para obtener un booking por ID
-@router.get("/{booking_id}", response_model=schemas.Booking)
+@router.get("/{id}", response_model=schemas.Booking)
 def get_booking(
-    booking_id: int,
+    id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    booking = get_booking_by_id(db, booking_id=booking_id, user_id=current_user.user_id)
+    booking = get_booking_by_id(db, id=id, user_id=current_user.id)
     if not booking:
         raise HTTPException(status_code=404, detail="Booking not found")
     return booking
 
 # Ruta para actualizar un booking
-@router.put("/{booking_id}", response_model=schemas.Booking)
+@router.put("/{id}", response_model=schemas.Booking)
 def update(
-    booking_id: int,
+    id: int,
     booking_update: schemas.BookingUpdate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
     try:
-        updated_booking = update_booking(db, booking_id=booking_id, booking_update=booking_update, user_id=current_user.user_id)
+        updated_booking = update_booking(db, id=id, booking_update=booking_update, user_id=current_user.id)
         return updated_booking
     except NoResultFound:
         raise HTTPException(status_code=404, detail="Booking not found")
 
 # Ruta para eliminar un booking
-@router.delete("/{booking_id}", response_model=dict)
+@router.delete("/{id}", response_model=dict)
 def delete(
-    booking_id: int,
+    id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    success = delete_booking(db, booking_id=booking_id, user_id=current_user.user_id)
+    success = delete_booking(db, id=id, user_id=current_user.id)
     if not success:
         raise HTTPException(status_code=404, detail="Booking not found")
     return {"message": "Booking deleted successfully"}
@@ -77,5 +77,5 @@ def get_active_bookings(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    active_bookings = get_active_bookings(db, user_id=current_user.user_id)
+    active_bookings = get_active_bookings(db, user_id=current_user.id)
     return active_bookings

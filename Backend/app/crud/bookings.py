@@ -6,11 +6,11 @@ from app.models import Booking
 from app.schemas import BookingCreate, BookingUpdate
 from sqlalchemy.orm.exc import NoResultFound
 
-def get_booking_by_id(db: Session, booking_id: int, user_id: int):
-    return db.query(Booking).filter(Booking.booking_id == booking_id, Booking.user_id == user_id).first()
+def get_booking_by_id(db: Session, id: int, user_id: int):
+    return db.query(Booking).filter(Booking.id == id, Booking.user_id == user_id).first()
 
-def update_booking(db: Session, booking_id: int, booking_update: BookingUpdate, user_id: int):
-    booking = db.query(Booking).filter(Booking.booking_id == booking_id, Booking.user_id == user_id).first()
+def update_booking(db: Session, id: int, booking_update: BookingUpdate, user_id: int):
+    booking = db.query(Booking).filter(Booking.id == id, Booking.user_id == user_id).first()
     if not booking:
         raise NoResultFound
     for key, value in booking_update.dict(exclude_unset=True).items():
@@ -19,8 +19,8 @@ def update_booking(db: Session, booking_id: int, booking_update: BookingUpdate, 
     db.refresh(booking)
     return booking
 
-def delete_booking(db: Session, booking_id: int, user_id: int):
-    booking = db.query(Booking).filter(Booking.booking_id == booking_id, Booking.user_id == user_id).first()
+def delete_booking(db: Session, id: int, user_id: int):
+    booking = db.query(Booking).filter(Booking.id == id, Booking.user_id == user_id).first()
     if not booking:
         return False
     db.delete(booking)
