@@ -21,10 +21,10 @@ def get_db():
 @router.post("/", response_model=schemas.Booking)
 def create(
     booking: schemas.BookingCreate,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
-    return create_booking(db, booking, user_id=current_user.user_id)
+    return create_booking(db, booking, user_id=booking.user_id)
+
 
 @router.get("/", response_model=list[schemas.Booking])
 def list_user_bookings(

@@ -29,7 +29,11 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
     if (res.success) {
       const adapted = DataAdapter.toSlotData(tableConfig, res.data, handleAction);
       setData(adapted);
-      setTotal(adapted.length); // TODO: actualizar cuando la API devuelva `total`
+      setTotal(adapted.length); 
+    }
+    else{
+      setData([]);
+      setTotal(0);
     }
   };
 
@@ -40,6 +44,7 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
   };
 
   const handleSearch = (value) => {
+    console.log("Buscando...");
     setQuery(value);
     setPage(1);
   };
@@ -78,8 +83,14 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
               subtitle={item.subtitle}
               extraData={item.extraData}
               actions={item.actions}
-            />
-          ))
+            >
+              {item.children && item.children.length > 0 && (
+                <div className="slot-data-row__children-wrapper">
+                  {item.children}
+                </div>
+              )}
+            </SlotDataRow>
+          ))          
         )}
       </div>
 

@@ -55,7 +55,11 @@ class BookingBase(BaseModel):
     num_attendees: int
 
 class BookingCreate(BookingBase):
-    pass
+    appointment_id: int
+    user_id: int          
+    booking_status: Optional[str] = None
+    custom_fields: Optional[str] = None
+    num_attendees: int
 
 class BookingUpdate(BaseModel):
     booking_status: Optional[str] = None

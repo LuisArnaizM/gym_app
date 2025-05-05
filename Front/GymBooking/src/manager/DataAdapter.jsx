@@ -1,7 +1,8 @@
-import { Pencil, Trash2 } from 'lucide-react';
+import { Pencil, Trash2, CirclePlus } from 'lucide-react';
 import Tables from './Global.js';
 import DatabaseAPI from './DatabaseAPI.js';
 import AlertManager from './AlertManager.js';
+import SlotDataRow from '../components/SlotDataRow';
 
 class DataAdapter {
   static toSlotData(tableConfig, rawData = [], onAction = () => {}) {
@@ -47,6 +48,79 @@ class DataAdapter {
             },
           ],
         }));
+
+        case Tables.APPOINTMENTS.table:
+          return rawData.map((appointment) => {
+            // const bookingRows = (appointment.bookings || []).map((booking) => ({
+            //   image: 'https://via.placeholder.com/48',
+            //   title: booking.user_name || `Usuario ${booking.user_id}`,
+            //   subtitle: `Reserva ID ${booking.id}`,
+            //   extraData: booking.status || '',
+            //   actions: [
+            //     {
+            //       icon: <Trash2 size={18} />,
+            //       label: 'Eliminar',
+            //       onClick: () => onAction('delete-booking', booking.id, booking.user_id, null, 'booking_id'),
+            //     },
+            //   ],
+            // }));
+
+            const bookingRows = [
+              {
+                image: 'https://via.placeholder.com/48',
+                title: 'Laura Gómez',
+                subtitle: 'Reserva ID 101',
+                extraData: 'Confirmado',
+                actions: [
+                  {
+                    icon: <Trash2 size={18} />,
+                    label: 'Eliminar',
+                    onClick: () => onAction('delete-booking', 101, 12, null, 'booking_id'),
+                  },
+                ],
+              },
+              {
+                image: 'https://via.placeholder.com/48',
+                title: 'Carlos Ruiz',
+                subtitle: 'Reserva ID 102',
+                extraData: 'Pendiente',
+                actions: [
+                  {
+                    icon: <Trash2 size={18} />,
+                    label: 'Eliminar',
+                    onClick: () => onAction('delete-booking', 102, 13, null, 'booking_id'),
+                  },
+                ],
+              },
+            ];
+            
+        
+            return {
+              image: 'https://via.placeholder.com/48',
+              title: `${appointment.start} - ${appointment.end}`,
+              subtitle: `Servicio: ${appointment.service_id}`,
+              extraData: '',
+              actions: [
+                {
+                  icon: <CirclePlus size={18} />,
+                  label: 'Añadir',
+                  onClick: () => onAction('edit', appointment, appointment, appointment, idKey),
+                },
+                {
+                  icon: <Trash2 size={18} />,
+                  label: 'Eliminar',
+                  onClick: () => onAction('delete', appointment.id, appointment.service_id, null, idKey),
+                },
+              ],
+              children: bookingRows.map((booking, idx) => (
+                <SlotDataRow
+                  key={`booking-${idx}`}
+                  {...booking}
+                />
+              )),
+            };
+          });
+        
 
       case Tables.TAGS.table:
         return rawData.map((tag) => ({

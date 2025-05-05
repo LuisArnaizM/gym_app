@@ -17,7 +17,7 @@ const Tables = {
   },
   APPOINTMENTS: {
     table: 'fv_appointments',
-    id: 'appointment_id',
+    id: 'appointments',
   },
   TIMETABLE: {
     table: 'fv_timetable',

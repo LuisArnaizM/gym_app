@@ -4,7 +4,7 @@ import SlotDataList from '../components/SlotDataList';
 import DynamicForm from '../components/DynamicForm';
 
 import Tables  from '../manager/Global';
-import { userFormInputs, serviceFormInputs, tagsFormInputs } from '../data/adminForms';
+import { userFormInputs, serviceFormInputs, tagsFormInputs, appointmentFormInputs } from '../data/adminForms';
 
 import DataAdapter from '../manager/DataAdapter';
 
@@ -12,6 +12,7 @@ const formMap = {
   USERS: userFormInputs,
   SERVICES: serviceFormInputs,
   TAGS: tagsFormInputs,
+  APPOINTMENTS: appointmentFormInputs,
 };
 
 const idMap = {
@@ -72,8 +73,6 @@ const TabsRenderer = ({ tableId }) => {
       filters={['name']}
       onDelete={handleDelete}
       onEdit={(item) => {
-        console.log("DATA");
-        console.log(item);
         setEditData(item);
         setActiveTab('2');
       }}

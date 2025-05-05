@@ -47,7 +47,7 @@ function App() {
         />
         <Route path="/admin/reservas" element={          
           <AdminPanel title="Reservas" key={location.pathname}>
-            <TabsRenderer tableId="USERS" />
+            <TabsRenderer tableId="APPOINTMENTS" />
           </AdminPanel>}  
         />
         <Route path="/admin/usuarios" element={          

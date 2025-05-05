@@ -55,6 +55,58 @@ export const userFormInputs = [
     },
   ];
 
+export const appointmentFormInputs = [
+    {
+      name: 'service_id',
+      label: 'Service',
+      type: 'select',
+      placeholder: 'Selecciona el Servicio',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+    },
+    {
+      name: 'user_id',
+      label: 'Service',
+      type: 'select',
+      placeholder: 'Selecciona el Servicio',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+    },
+    {
+      name: 'time',
+      label: 'Tiempos y dia',
+      type: 'select',
+      placeholder: 'Selecciona el Servicio',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+    },
+    {
+      name: 'booking_status',
+      label: 'Status',
+      type: 'select',
+      placeholder: 'Selecciona el Servicio',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+    },
+    
+  ];
+
 const { Dragger } = Upload;
 
 export const serviceFormInputs = [

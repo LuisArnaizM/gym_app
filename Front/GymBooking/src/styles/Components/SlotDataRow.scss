@@ -47,4 +47,29 @@
       }
     }
   }
+
+  .slot-data-row-wrapper {
+    border-bottom: 1px solid #eee;
+  
+    .slot-data-row__expand-btn {
+      border: none;
+      background: transparent;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+  
+    .slot-data-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+    }
+  
+    .slot-data-row__children {
+      padding-left: 3rem;
+      padding-bottom: 1rem;
+      background-color: #fafafa;
+    }
+  }
+  
   
