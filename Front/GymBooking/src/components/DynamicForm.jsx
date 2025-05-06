@@ -49,7 +49,17 @@ const DynamicForm = ({
             rules={field.rules || []}
             valuePropName={field.type === 'checkbox' ? 'checked' : 'value'} 
           >
-            {field.type === 'select' ? (
+            {field.type === 'date' ? (
+              <DatePicker
+                placeholder={field.placeholder}
+                {...field.props}
+                disabledDate={(current) => {
+                  if (!field.availableDates) return false;
+                  const formatted = current.format('YYYY-MM-DD');
+                  return !field.availableDates.includes(formatted);
+                }}
+              />
+            ) : field.type === 'select' ? (
               <Select placeholder={field.placeholder}>
                 {(field.options || []).map((opt) => (
                   <Select.Option key={opt.value} value={opt.value}>

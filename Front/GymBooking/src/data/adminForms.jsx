@@ -55,12 +55,13 @@ export const userFormInputs = [
     },
   ];
 
+  //TODO todos los elementos de aqui se extraen de api
 export const appointmentFormInputs = [
     {
       name: 'service_id',
-      label: 'Service',
+      label: 'Servicio',
       type: 'select',
-      placeholder: 'Selecciona el Servicio',
+      placeholder: 'Selecciona un servicio',
       options: [
         { value: 'User', label: 'Usuario' },
         { value: 'Admin', label: 'Admin' },
@@ -70,7 +71,7 @@ export const appointmentFormInputs = [
     },
     {
       name: 'user_id',
-      label: 'Service',
+      label: 'Usuario',
       type: 'select',
       placeholder: 'Selecciona el Servicio',
       options: [
@@ -81,16 +82,24 @@ export const appointmentFormInputs = [
       rules: [{ required: true, message: 'El Rol es obligatorio' }],
     },
     {
+      name: 'day',
+      label: 'Día',
+      type: 'date',
+      placeholder: 'Selecciona el dia',
+      rules: [{ required: true, message: 'Es necesario inserar el día' }],
+      availableDates: ['2025-05-10', '2025-05-12', '2025-05-15'],
+    },
+    {
       name: 'time',
-      label: 'Tiempos y dia',
+      label: 'Horarios',
       type: 'select',
-      placeholder: 'Selecciona el Servicio',
+      placeholder: 'Selecciona la hora',
       options: [
         { value: 'User', label: 'Usuario' },
         { value: 'Admin', label: 'Admin' },
         { value: 'Manager', label: 'Manager' }
       ],
-      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+      rules: [{ required: true, message: 'La hora es obligatoria' }],
     },
     {
       name: 'booking_status',
@@ -98,11 +107,11 @@ export const appointmentFormInputs = [
       type: 'select',
       placeholder: 'Selecciona el Servicio',
       options: [
-        { value: 'User', label: 'Usuario' },
-        { value: 'Admin', label: 'Admin' },
-        { value: 'Manager', label: 'Manager' }
+        { value: 'Aprobada', label: 'Aprobada' },
+        { value: 'Pendiente', label: 'Pendiente' },
+        { value: 'Cancelada', label: 'Cancelada' }
       ],
-      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+      rules: [{ required: true, message: 'El estado es obligatorio' }],
     },
     
   ];
