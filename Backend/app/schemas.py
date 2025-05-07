@@ -83,14 +83,12 @@ class Booking(BookingBase):
 class AppointmentBase(BaseModel):
     service_id: int
     start: datetime
-    end: datetime
 
 class AppointmentCreate(AppointmentBase):
     pass
 
 class AppointmentUpdate(BaseModel):
     start: datetime | None = None
-    end: datetime | None = None
 
 class Appointment(AppointmentBase):
     id: int
