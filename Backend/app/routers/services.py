@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app import schemas
-from app.crud.services import get_services, create_service, update_service, delete_service
+from app.crud.services import get_services, create_service, update_service, delete_service, calculate_remaining_capacity
 from app.database import SessionLocal
 from fastapi.exceptions import HTTPException
 from sqlalchemy.orm.exc import NoResultFound
@@ -12,6 +12,11 @@ from fastapi import Query
 from app import models, schemas
 from app.schemas import PaginatedResponse, Service
 from datetime import datetime, timedelta
+from decouple import config
+
+# Cargar las constantes desde el .env
+GYM_OPENING_HOUR = config("GYM_OPENING_HOUR", cast=int, default=8)
+GYM_CLOSING_HOUR = config("GYM_CLOSING_HOUR", cast=int, default=22)
 
 router = APIRouter(prefix="/services", tags=["services"])
 
@@ -53,7 +58,7 @@ def get_service_availability(
     # Determinar la fecha más tardía de los appointments
     if appointments:
         last_appointment_date = max(
-            (appointment.start + timedelta(seconds=service.duration_seg)).date()
+            (appointment.start + timedelta(hours=service.duration_hours)).date()
             for appointment in appointments
         )
     else:
@@ -76,13 +81,13 @@ def get_service_availability(
         day_start = datetime.combine(current_time.date(), datetime.min.time())
         day_end = datetime.combine(current_time.date(), datetime.max.time())
         slot_start = day_start
-        while slot_start + timedelta(seconds=service.duration_seg) <= day_end:
-            slot_end = slot_start + timedelta(seconds=service.duration_seg)
+        while slot_start + timedelta(hours=service.duration_hours) <= day_end:
+            slot_end = slot_start + timedelta(hours=service.duration_hours)
 
             # Verificar si la franja está ocupada
             is_available = True
             for appointment in appointments:
-                appointment_end = appointment.start + timedelta(seconds=service.duration_seg)
+                appointment_end = appointment.start + timedelta(hours=service.duration_hours)
                 if not (slot_end <= appointment.start or slot_start >= appointment_end):
                     is_available = False
                     break
@@ -98,6 +103,18 @@ def get_service_availability(
         current_time += timedelta(days=1)
 
     return {"service_id": id, "availability": availability}
+
+@router.get("/{id}/remaining-capacity", response_model=dict)
+def get_remaining_capacity(
+    id: int,
+    date: datetime = Query(..., description="Fecha para calcular la capacidad restante (YYYY-MM-DD)"),
+    db: Session = Depends(get_db),
+):
+    try:
+        remaining_capacity = calculate_remaining_capacity(db, service_id=id, date=date)
+        return {"service_id": id, "date": date.strftime("%Y-%m-%d"), "remaining_capacity": remaining_capacity}
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
 @router.post("/", response_model=schemas.Service)
 def post_service(
     service: schemas.ServiceCreate, 

@@ -1,5 +1,7 @@
 from sqlalchemy.orm import Session
 from app import models, schemas
+from app.models import Appointment, Service
+from datetime import timedelta, datetime
 
 def get_appointment_by_id(db: Session,id: int):
     return db.query(models.Appointment).filter(models.Appointment.id == id).first()
@@ -37,3 +39,51 @@ def delete_appointment(db: Session, id: int):
     db.delete(db_appointment)
     db.commit()
     return True
+def is_time_slot_available(db: Session, service_id: int, start: datetime):
+    # Obtener la duración del servicio
+    service = db.query(Service).filter(Service.id == service_id).first()
+    if not service:
+        raise ValueError("Service not found")
+
+    # Calcular el final del appointment
+    end = start + timedelta(hours=service.duration_hours)
+
+    # Verificar si hay solapamientos
+    overlapping_appointments = db.query(Appointment).filter(
+        Appointment.service_id == service_id,
+        Appointment.start < end,  # Empieza antes de que termine el nuevo appointment
+        (Appointment.start + timedelta(hours=service.duration_hours)) > start  # Termina después de que empiece el nuevo appointment
+    ).first()
+
+    return overlapping_appointments is None
+
+def create_appointment(db: Session, service_id: int, start: datetime):
+    # Verificar disponibilidad
+    if not is_time_slot_available(db, service_id, start):
+        raise ValueError("The selected time slot is not available")
+
+    # Crear el appointment
+    appointment = Appointment(
+        service_id=service_id,
+        start=start,
+    )
+    db.add(appointment)
+    db.commit()
+    db.refresh(appointment)
+    return appointment
+
+def update_appointment(db: Session, appointment_id: int, new_start: datetime):
+    # Obtener el appointment existente
+    appointment = db.query(Appointment).filter(Appointment.id == appointment_id).first()
+    if not appointment:
+        raise ValueError("Appointment not found")
+
+    # Verificar disponibilidad para la nueva franja horaria
+    if not is_time_slot_available(db, appointment.service_id, new_start):
+        raise ValueError("The selected time slot is not available")
+
+    # Actualizar el appointment
+    appointment.start = new_start
+    db.commit()
+    db.refresh(appointment)
+    return appointment

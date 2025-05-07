@@ -53,7 +53,7 @@ def seed_data(db: Session):
                 status=True if i % 2 == 0 else False,
                 price=random.uniform(10.0, 100.0),
                 capacity=random.randint(5, 30),
-                duration_seg=random.randint(1800, 7200),
+                duration_hours=random.randint(1, 2),
                 url_image=f"https://example.com/service{i}.jpg",
                 url_profile=f"https://example.com/service{i}-profile.jpg",
             )

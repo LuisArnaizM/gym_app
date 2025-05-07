@@ -6,18 +6,17 @@ from sqlalchemy.orm import relationship
 from datetime import datetime
 from app.utils.enums import UserRole
 import enum
-import json
 
 class Service(Base):
     __tablename__ = "services"
-
+    
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(200), nullable=False)
     desc = Column(Text)
     status = Column(Boolean, default=False)
     price = Column(DECIMAL(10, 2), nullable=False)
     capacity = Column(Integer)
-    duration_seg = Column(Integer, nullable=False)
+    duration_hours = Column(Integer, nullable=False)
     url_image = Column(Text)
     url_profile = Column(Text)
     appointments = relationship("Appointment", back_populates="service")

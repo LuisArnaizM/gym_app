@@ -19,7 +19,7 @@ class ServiceBase(BaseModel):
     status: bool
     price: float
     capacity: Optional[int]
-    duration_seg: int
+    duration_hours: int
     url_image: Optional[str]
     url_profile: Optional[str]
 
