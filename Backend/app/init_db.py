@@ -3,6 +3,8 @@ from app.models import User
 from app.utils.security import hash_password
 from app.utils.enums import UserRole
 from decouple import config
+from app.database import SessionLocal, Base, engine
+from app.seed_data import seed_data
 
 def create_superuser():
     db = SessionLocal()
@@ -12,10 +14,10 @@ def create_superuser():
         if not existing_admin:
             # Crear el superusuario por defecto
             superuser = User(
-                user_name=config("SUPERUSER_NAME"),
-                user_email=config("SUPERUSER_EMAIL"),
-                hashed_password=hash_password(config("SUPERUSER_PASSWORD")),
-                user_phone=config("SUPERUSER_PHONE"),
+                name=config("SUPERUSER_NAME"),
+                email=config("SUPERUSER_EMAIL"),
+                password=hash_password(config("SUPERUSER_PASSWORD")),
+                phone=config("SUPERUSER_PHONE"),
                 role=UserRole.ADMIN,
             )
             db.add(superuser)
@@ -27,3 +29,16 @@ def create_superuser():
         print(f"Error creating superuser: {e}")
     finally:
         db.close()
+
+
+
+print("Creando tablas en la base de datos...")
+Base.metadata.create_all(bind=engine)
+print("¡Tablas creadas!")
+
+# Insertar datos de ejemplo
+db = SessionLocal()
+try:
+    seed_data(db)
+finally:
+    db.close()
