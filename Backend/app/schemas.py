@@ -19,7 +19,7 @@ class ServiceBase(BaseModel):
     status: bool
     price: float
     capacity: Optional[int]
-    duration_seg: int
+    duration_hours: int
     url_image: Optional[str]
     url_profile: Optional[str]
 
@@ -83,14 +83,12 @@ class Booking(BookingBase):
 class AppointmentBase(BaseModel):
     service_id: int
     start: datetime
-    end: datetime
 
 class AppointmentCreate(AppointmentBase):
     pass
 
 class AppointmentUpdate(BaseModel):
     start: datetime | None = None
-    end: datetime | None = None
 
 class Appointment(AppointmentBase):
     id: int

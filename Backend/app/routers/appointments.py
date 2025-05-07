@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app import schemas
+from datetime import datetime
 from app.crud.appointments import (
     get_appointment_by_id,
     get_all_appointments,
@@ -31,17 +32,22 @@ def read_appointment(id: int, db: Session = Depends(get_db)):
     return appointment
 
 @router.post("/", response_model=schemas.Appointment)
-def create_new_appointment(appointment: schemas.AppointmentCreate, db: Session = Depends(get_db)):
-    return create_appointment(db, appointment)
+def create_new_appointment(
+    appointment: schemas.AppointmentCreate, db: Session = Depends(get_db)
+):
+    try:
+        return create_appointment(db, service_id=appointment.service_id, start=appointment.start)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 @router.put("/{id}", response_model=schemas.Appointment)
 def update_existing_appointment(
-    id: int, appointment_update: schemas.AppointmentUpdate, db: Session = Depends(get_db)
+    id: int, new_start: datetime, db: Session = Depends(get_db)
 ):
-    updated_appointment = update_appointment(db, id, appointment_update)
-    if not updated_appointment:
-        raise HTTPException(status_code=404, detail="Appointment not found")
-    return updated_appointment
+    try:
+        return update_appointment(db, appointment_id=id, new_start=new_start)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 @router.delete("/{id}", response_model=dict)
 def delete_existing_appointment(id: int, db: Session = Depends(get_db)):

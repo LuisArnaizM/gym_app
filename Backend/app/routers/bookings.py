@@ -26,12 +26,16 @@ def create(
 ):
     return create_booking(db, booking, user_id=current_user.id)
 
-@router.get("/", response_model=list[schemas.Booking])
-def list_user_bookings(
+@router.post("/", response_model=schemas.Booking)
+def create(
+    booking: schemas.BookingCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return get_user_bookings(db, user_id=current_user.id)
+    try:
+        return create_booking(db, booking, user_id=current_user.id)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 # Ruta para obtener un booking por ID
 @router.get("/{id}", response_model=schemas.Booking)
