@@ -3,6 +3,7 @@ from .routers import services
 from .routers import users
 from .routers import bookings
 from .routers import appointments
+from .routers import timetable
 from app.database import engine
 from app.models import Base
 from app.init_db import create_superuser
@@ -17,6 +18,7 @@ app.include_router(services.router)
 app.include_router(users.router)
 app.include_router(bookings.router)
 app.include_router(appointments.router)
+app.include_router(timetable.router)
 
 Base.metadata.create_all(bind=engine)
 create_superuser()

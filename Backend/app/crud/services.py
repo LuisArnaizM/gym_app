@@ -3,6 +3,10 @@ from app import models, schemas
 from app.models import Service
 from app.schemas import ServiceCreate
 from sqlalchemy.orm.exc import NoResultFound
+from decouple import config
+
+GYM_OPENING_HOUR = config("GYM_OPENING_HOUR", cast=int, default=8)
+GYM_CLOSING_HOUR = config("GYM_CLOSING_HOUR", cast=int, default=22)
 
 def get_services(db: Session, skip: int = 0, limit: int = 100):
     return db.query(models.Service).offset(skip).limit(limit).all()
@@ -42,19 +46,31 @@ def calculate_remaining_capacity(db: Session, service_id: int, date: datetime):
     if not service:
         raise ValueError("Service not found")
 
+    # Obtener el horario del servicio
+    day_of_week = date.isoweekday()
+    timetable = db.query(models.Timetable).filter(
+        models.Timetable.service_id == service_id,
+        models.Timetable.day_of_week == day_of_week
+    ).first()
+    if not timetable:
+        raise ValueError("No timetable defined for this service on the given day")
+
+    start_time = datetime.strptime(timetable.start_time, "%H:%M").time()
+    end_time = datetime.strptime(timetable.end_time, "%H:%M").time()
+
     # Obtener todas las reservas para las citas del servicio en la fecha especificada
     appointments = db.query(models.Appointment).filter(
         models.Appointment.service_id == service_id,
-        models.Appointment.start >= datetime.combine(date, datetime.min.time()),
-        models.Appointment.start < datetime.combine(date, datetime.max.time())
+        models.Appointment.start >= datetime.combine(date, start_time),
+        models.Appointment.start < datetime.combine(date, end_time)
     ).all()
 
     # Crear un diccionario para almacenar la capacidad restante por franja horaria
     remaining_capacity = {}
 
     # Iterar por cada franja horaria del día
-    current_time = datetime.combine(date, datetime.min.time()).replace(hour=GYM_OPENING_HOUR)
-    closing_time = datetime.combine(date, datetime.min.time()).replace(hour=GYM_CLOSING_HOUR)
+    current_time = datetime.combine(date, start_time)
+    closing_time = datetime.combine(date, end_time)
 
     while current_time < closing_time:
         slot_end = current_time + timedelta(hours=service.duration_hours)

@@ -28,14 +28,10 @@ def delete_booking(db: Session, id: int, user_id: int):
     db.commit()
     return True
 
-def get_active_bookings(db: Session, user_id: int):
-    return db.query(Booking).filter(Booking.user_id == user_id, Booking.booking_status == "Active").all()
-
 def create_booking(db: Session, booking: schemas.BookingCreate, user_id: int):
     db_booking = models.Booking(
         appointment_id=booking.appointment_id,
         user_id=user_id,
-        booking_status=models.BookingStatus.Pendiente,
         num_attendees=booking.num_attendees,
         custom_fields=json.dumps(booking.custom_fields) if booking.custom_fields else None,
     )
@@ -73,7 +69,6 @@ def create_booking(db: Session, booking: schemas.BookingCreate, user_id: int):
     db_booking = models.Booking(
         appointment_id=booking.appointment_id,
         user_id=user_id,
-        booking_status=models.BookingStatus.Pendiente,
         num_attendees=booking.num_attendees,
         custom_fields=json.dumps(booking.custom_fields) if booking.custom_fields else None,
     )

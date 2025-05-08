@@ -1,13 +1,16 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app import schemas
-from app.crud.bookings import create_booking, get_user_bookings, get_booking_by_id, update_booking, delete_booking, get_active_bookings
+from app.crud.bookings import create_booking, get_user_bookings, get_booking_by_id, update_booking, delete_booking
 from app.database import SessionLocal
 from app.utils.auth import get_current_user
 from app.models import User
 from sqlalchemy.orm.exc import NoResultFound
 from fastapi.exceptions import HTTPException
-
+from app.models import UserRole
+from app.utils.auth import require_role
+from app.utils.auth import get_current_user
+from app import models
 
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
@@ -17,16 +20,7 @@ def get_db():
         yield db
     finally:
         db.close()
-
-@router.post("/", response_model=schemas.Booking)
-def create(
-    booking: schemas.BookingCreate,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    return create_booking(db, booking, user_id=current_user.id)
-
-@router.post("/", response_model=schemas.Booking)
+@router.post("/", response_model=schemas.Booking, description="Crea una nueva reserva para el usuario autenticado.")
 def create(
     booking: schemas.BookingCreate,
     db: Session = Depends(get_db),
@@ -37,8 +31,29 @@ def create(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+# Ruta para obtener todos los bookings (solo para administradores)
+@router.get("/", response_model=list[schemas.Booking], description="Obtiene todas las reservas. Solo accesible para administradores o managers.")
+def get_all_bookings(
+    db: Session = Depends(get_db),
+    _: User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),
+):
+
+    # Obtener todos los bookings
+    bookings = db.query(models.Booking).all()
+    return bookings
+
+# Ruta para obtener los bookings del usuario actual
+@router.get("/currentuserbookings", response_model=list[schemas.Booking], description="Obtiene todas las reservas del usuario autenticado.")
+def get_user_bookings(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    # Obtener los bookings del usuario actual
+    user_bookings = db.query(models.Booking).filter(models.Booking.user_id == current_user.id).all()
+    return user_bookings
+
 # Ruta para obtener un booking por ID
-@router.get("/{id}", response_model=schemas.Booking)
+@router.get("/{id}", response_model=schemas.Booking, description="Obtiene una reserva por ID para el usuario autenticado.")
 def get_booking(
     id: int,
     db: Session = Depends(get_db),
@@ -50,7 +65,7 @@ def get_booking(
     return booking
 
 # Ruta para actualizar un booking
-@router.put("/{id}", response_model=schemas.Booking)
+@router.put("/{id}", response_model=schemas.Booking,  description="Actualiza una reserva existente por ID para el usuario autenticado.")
 def update(
     id: int,
     booking_update: schemas.BookingUpdate,
@@ -64,22 +79,23 @@ def update(
         raise HTTPException(status_code=404, detail="Booking not found")
 
 # Ruta para eliminar un booking
-@router.delete("/{id}", response_model=dict)
+@router.delete("/{id}", response_model=dict, description="Elimina una reserva existente por ID para el usuario autenticado.")
 def delete(
     id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
     success = delete_booking(db, id=id, user_id=current_user.id)
+
+    # Permitir acceso a ADMIN y MANAGER
+    if not success and current_user.role in [UserRole.ADMIN, UserRole.MANAGER]:
+        booking = db.query(models.Booking).filter(models.Booking.id == id).first()
+        if booking:
+            db.delete(booking)
+            db.commit()
+            success = True
+
     if not success:
         raise HTTPException(status_code=404, detail="Booking not found")
     return {"message": "Booking deleted successfully"}
 
-# Ruta útil: Obtener todas las citas activas de un usuario
-@router.get("/active", response_model=list[schemas.Booking])
-def get_active_bookings(
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    active_bookings = get_active_bookings(db, user_id=current_user.id)
-    return active_bookings

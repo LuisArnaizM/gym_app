@@ -20,18 +20,18 @@ def get_db():
     finally:
         db.close()
 
-@router.get("/", response_model=list[schemas.Appointment])
+@router.get("/", response_model=list[schemas.Appointment], description="Obtiene todas las citas registradas.")
 def list_appointments(db: Session = Depends(get_db)):
     return get_all_appointments(db)
 
-@router.get("/{id}", response_model=schemas.Appointment)
+@router.get("/{id}", response_model=schemas.Appointment, description="Obtiene una cita por ID.")
 def read_appointment(id: int, db: Session = Depends(get_db)):
     appointment = get_appointment_by_id(db, id)
     if not appointment:
         raise HTTPException(status_code=404, detail="Appointment not found")
     return appointment
 
-@router.post("/", response_model=schemas.Appointment)
+@router.post("/", response_model=schemas.Appointment, description="Crea una nueva cita.")
 def create_new_appointment(
     appointment: schemas.AppointmentCreate, db: Session = Depends(get_db)
 ):
@@ -40,7 +40,7 @@ def create_new_appointment(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-@router.put("/{id}", response_model=schemas.Appointment)
+@router.put("/{id}", response_model=schemas.Appointment, description="Actualiza una cita existente por ID.")
 def update_existing_appointment(
     id: int, new_start: datetime, db: Session = Depends(get_db)
 ):
@@ -49,7 +49,7 @@ def update_existing_appointment(
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
-@router.delete("/{id}", response_model=dict)
+@router.delete("/{id}", response_model=dict, description="Elimina una cita existente por ID.")
 def delete_existing_appointment(id: int, db: Session = Depends(get_db)):
     success = delete_appointment(db, id)
     if not success:
