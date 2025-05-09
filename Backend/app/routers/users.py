@@ -8,6 +8,8 @@ from app.utils.auth import create_access_token
 from app.utils.security import verify_password
 from datetime import timedelta
 from sqlalchemy.orm.exc import NoResultFound
+from fastapi import Query
+from app.schemas import PaginatedResponse, User
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -18,55 +20,71 @@ def get_db():
     finally:
         db.close()
 
-@router.post("/register", response_model=schemas.User)
+@router.post("/register", response_model=schemas.User, description="Registra un nuevo usuario.")
 def register_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
-    db_user = get_user_by_email(db, user.user_email)
+    db_user = get_user_by_email(db, user.email)
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
     return create_user(db, user)
 
-@router.post("/login")
+@router.post("/login", description="Inicia sesión y devuelve un token de acceso.")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    user = get_user_by_email(db, form_data.username)
-    if not user or not verify_password(form_data.password, user.hashed_password):
-        raise HTTPException(status_code=401, detail="Invalid credentials")
+    user = db.query(models.User).filter(
+        (models.User.email == form_data.username) | (models.User.name == form_data.username)
+    ).first()
+
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    if not verify_password(form_data.password, user.password):
+        raise HTTPException(status_code=401, detail="Incorrect password")
 
     access_token = create_access_token(
-        data={"sub": user.user_email},
+        data={"sub": user.email},
         expires_delta=timedelta(minutes=60)
     )
     return {"access_token": access_token, "token_type": "bearer"}
 
+@router.get("/", response_model=PaginatedResponse[User], description="Obtiene una lista paginada de usuarios registrados.")
+def list_users(
+    db: Session = Depends(get_db),
+    page_num: int = Query(1, ge=1),  # Número de página, por defecto 1
+    page_size: int = Query(10, ge=1, le=100),  # Tamaño de página, por defecto 10, máximo 100
+):
+    total_users = db.query(models.User).count()
+    offset = (page_num - 1) * page_size
+    users = db.query(models.User).offset(offset).limit(page_size).all()
+    return PaginatedResponse(
+        total=total_users,
+        page_num=page_num,
+        page_size=page_size,
+        results=users,
+    )
 # Ruta para obtener un usuario por ID
-@router.get("/{user_id}", response_model=schemas.User)
-def get_user_by_id_route(user_id: int, db: Session = Depends(get_db)):
-    user = get_user_by_id(db, user_id=user_id)
+@router.get("/{id}", response_model=schemas.User, description="Obtiene un usuario por ID.")
+def get_user_by_id_route(id: int, db: Session = Depends(get_db)):
+    user = get_user_by_id(db, id=id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
     return user
 
 # Ruta para actualizar un usuario
-@router.put("/{user_id}", response_model=schemas.User)
+@router.put("/{id}", response_model=schemas.User, description="Actualiza un usuario existente por ID.")
 def update(
-    user_id: int,
+    id: int,
     user_update: schemas.UserUpdate,
     db: Session = Depends(get_db),
 ):
     try:
-        updated_user = update_user(db, user_id=user_id, user_update=user_update)
+        updated_user = update_user(db, user_id=id, user_update=user_update)
         return updated_user
     except NoResultFound:
         raise HTTPException(status_code=404, detail="User not found")
 
 # Ruta para eliminar un usuario
-@router.delete("/{user_id}", response_model=dict)
-def delete(user_id: int, db: Session = Depends(get_db)):
-    success = delete_user(db, user_id=user_id)
+@router.delete("/{id}", response_model=dict, description="Elimina un usuario existente por ID.")
+def delete(id: int, db: Session = Depends(get_db)):
+    success = delete_user(db, id=id)
     if not success:
         raise HTTPException(status_code=404, detail="User not found")
     return {"message": "User deleted successfully"}
 
-# Ruta útil: Obtener todos los usuarios registrados
-@router.get("/", response_model=list[schemas.User])
-def list_users(db: Session = Depends(get_db)):
-    return get_all_users(db)

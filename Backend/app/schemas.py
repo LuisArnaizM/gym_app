@@ -1,26 +1,32 @@
 from pydantic import BaseModel, EmailStr
-from typing import Optional
+from typing import Optional, Generic, List, TypeVar, Dict
 from datetime import datetime
 from app.utils.enums import UserRole
 
+
+T = TypeVar("T")  # Tipo genérico para los resultados paginados
+
+class PaginatedResponse(BaseModel, Generic[T]):
+    total: int  # Total de elementos en la base de datos
+    page_num: int  # Número de la página actual
+    page_size: int  # Tamaño de la página
+    results: List[T] 
 # Services
 
 class ServiceBase(BaseModel):
-    service_name: str
-    service_desc: Optional[str]
-    service_status: bool
+    name: str
+    desc: Optional[str]
     price: float
     capacity: Optional[int]
-    duration_seg: int
+    duration_hours: int
     url_image: Optional[str]
     url_profile: Optional[str]
-    has_tickets: bool
 
 class ServiceCreate(ServiceBase):
     pass
 
 class Service(ServiceBase):
-    service_id: int
+    id: int
 
     class Config:
         from_attributes = True
@@ -28,21 +34,21 @@ class Service(ServiceBase):
 # Users
 
 class UserBase(BaseModel):
-    user_name: str
-    user_email: EmailStr
-    user_phone: str
+    name: str
+    email: EmailStr
+    phone: str
     role: UserRole = UserRole.USER
 
 class UserCreate(UserBase):
     password: str
 
 class UserUpdate(BaseModel):
-    user_name: Optional[str] = None
+    name: Optional[str] = None
     password: Optional[str] = None
     role: Optional[UserRole] = None
 
 class User(UserBase):
-    user_id: int
+    id: int
     create_time: datetime
 
     class Config:
@@ -62,13 +68,11 @@ class BookingCreate(BookingBase):
     num_attendees: int
 
 class BookingUpdate(BaseModel):
-    booking_status: Optional[str] = None
     num_attendees: Optional[int] = None
 
 class Booking(BookingBase):
-    booking_id: int
+    id: int
     user_id: int
-    booking_status: str
     create_time: datetime
 
     class Config:
@@ -86,10 +90,31 @@ class AppointmentCreate(AppointmentBase):
 
 class AppointmentUpdate(BaseModel):
     start: datetime | None = None
-    end: datetime | None = None
 
 class Appointment(AppointmentBase):
     id: int
+
+    class Config:
+        from_attributes = True
+
+# class Timetable
+
+class TimetableBase(BaseModel):
+    day_of_week: int  # Día de la semana (1 = Lunes, 7 = Domingo)
+    start_time: str  # Hora de inicio en formato HH:MM
+    end_time: str  # Hora de fin en formato HH:MM
+
+class TimetableCreate(TimetableBase):
+    service_id: int  # ID del servicio
+
+class TimetableUpdate(BaseModel):
+    day_of_week: Optional[int] = None
+    start_time: Optional[str] = None
+    end_time: Optional[str] = None
+
+class Timetable(TimetableBase):
+    id: int
+    service_id: int
 
     class Config:
         from_attributes = True
