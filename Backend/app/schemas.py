@@ -16,7 +16,6 @@ class PaginatedResponse(BaseModel, Generic[T]):
 class ServiceBase(BaseModel):
     name: str
     desc: Optional[str]
-    status: bool
     price: float
     capacity: Optional[int]
     duration_hours: int
@@ -60,19 +59,16 @@ class User(UserBase):
 class BookingBase(BaseModel):
     appointment_id: int
     num_attendees: int
-    custom_fields: Optional[Dict[str, str]] = None
 
 class BookingCreate(BookingBase):
     pass
 
 class BookingUpdate(BaseModel):
-    booking_status: Optional[str] = None
     num_attendees: Optional[int] = None
 
 class Booking(BookingBase):
     id: int
     user_id: int
-    booking_status: str
     create_time: datetime
 
     class Config:
@@ -83,6 +79,7 @@ class Booking(BookingBase):
 class AppointmentBase(BaseModel):
     service_id: int
     start: datetime
+    end: datetime
 
 class AppointmentCreate(AppointmentBase):
     pass
@@ -92,6 +89,28 @@ class AppointmentUpdate(BaseModel):
 
 class Appointment(AppointmentBase):
     id: int
+
+    class Config:
+        from_attributes = True
+
+# class Timetable
+
+class TimetableBase(BaseModel):
+    day_of_week: int  # Día de la semana (1 = Lunes, 7 = Domingo)
+    start_time: str  # Hora de inicio en formato HH:MM
+    end_time: str  # Hora de fin en formato HH:MM
+
+class TimetableCreate(TimetableBase):
+    service_id: int  # ID del servicio
+
+class TimetableUpdate(BaseModel):
+    day_of_week: Optional[int] = None
+    start_time: Optional[str] = None
+    end_time: Optional[str] = None
+
+class Timetable(TimetableBase):
+    id: int
+    service_id: int
 
     class Config:
         from_attributes = True

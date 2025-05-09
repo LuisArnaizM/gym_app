@@ -1,9 +1,10 @@
 from sqlalchemy.orm import Session
-from app.models import User, Service, Appointment, Booking, BookingStatus
+from app.models import User, Service, Appointment, Booking, Timetable
 from app.utils.security import hash_password
 from datetime import datetime, timedelta
 import random
 from decouple import config
+
 def seed_data(db: Session):
     # Crear usuarios de ejemplo
     if not db.query(User).first():
@@ -50,7 +51,6 @@ def seed_data(db: Session):
             Service(
                 name=f"Service {i}",
                 desc=f"Description for service {i}",
-                status=True if i % 2 == 0 else False,
                 price=random.uniform(10.0, 100.0),
                 capacity=random.randint(5, 30),
                 duration_hours=random.randint(1, 2),
@@ -62,12 +62,29 @@ def seed_data(db: Session):
         db.add_all(services)
         db.commit()
 
+    # Crear horarios (Timetable) de ejemplo
+    if not db.query(Timetable).first():
+        timetables = []
+        for service_id in range(1, 11):  # Para cada servicio
+            for day_of_week in range(1, 8):  # Para cada día de la semana (1 = Lunes, 7 = Domingo)
+                timetables.append(
+                    Timetable(
+                        service_id=service_id,
+                        day_of_week=day_of_week,
+                        start_time="08:00",
+                        end_time="18:00",  # Horario de 8:00 a 18:00
+                    )
+                )
+        db.add_all(timetables)
+        db.commit()
+
     # Crear citas de ejemplo
     if not db.query(Appointment).first():
         appointments = [
             Appointment(
                 service_id=random.randint(1, 10),  # Asegúrate de que el ID esté dentro del rango de servicios creados
                 start=datetime.now() + timedelta(days=i),
+                end=datetime.now() + timedelta(days=i, hours=random.randint(1, 2)),
             )
             for i in range(1, 31)  # Crear 30 citas
         ]
@@ -80,9 +97,6 @@ def seed_data(db: Session):
             Booking(
                 appointment_id=random.randint(1, 30),
                 user_id=random.randint(1, 4),  # Asegúrate de que el ID esté dentro del rango de usuarios creados
-                booking_status=random.choice(
-                    [BookingStatus.Aprobada, BookingStatus.Pendiente, BookingStatus.Cancelada]
-                ),
                 num_attendees=random.randint(1, 5),
             )
             for i in range(1, 51)  # Crear 50 reservas
