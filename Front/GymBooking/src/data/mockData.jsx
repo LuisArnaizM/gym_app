@@ -70,27 +70,3 @@ export const reservationData = [
       ],
     },
   ];
-
-
-  export const tagData = [
-    {
-      image: 'https://via.placeholder.com/48',
-      title: 'Cardio',
-      subtitle: 'Etiqueta general',
-      extraData: 'Usada en 8 clases',
-      actions: [
-        { icon: <Pencil size={18} />, label: 'Editar', onClick: () => console.log('Editar tag Cardio') },
-        { icon: <Trash2 size={18} />, label: 'Eliminar', onClick: () => console.log('Eliminar tag Cardio') },
-      ],
-    },
-    {
-      image: 'https://via.placeholder.com/48',
-      title: 'Nivel Avanzado',
-      subtitle: 'Clasificación por dificultad',
-      extraData: 'Aplicado en 5 servicios',
-      actions: [
-        { icon: <Pencil size={18} />, label: 'Editar', onClick: () => console.log('Editar tag Nivel Avanzado') },
-        { icon: <Trash2 size={18} />, label: 'Eliminar', onClick: () => console.log('Eliminar tag Nivel Avanzado') },
-      ],
-    },
-  ];

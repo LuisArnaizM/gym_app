@@ -55,11 +55,6 @@ function App() {
             <TabsRenderer tableId="USERS" />
           </AdminPanel>}  
         />
-        <Route path="/admin/tags" element={          
-          <AdminPanel title="Tags" key={location.pathname}>
-            <TabsRenderer tableId="TAGS" />
-          </AdminPanel>}  
-        />
       </Routes>
       <Footer />
     </>

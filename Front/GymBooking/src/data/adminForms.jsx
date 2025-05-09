@@ -4,14 +4,14 @@ import { InboxOutlined } from '@ant-design/icons';
 
 export const userFormInputs = [
     {
-      name: 'user_name',
+      name: 'name',
       label: 'Nombre',
       type: 'input',
       placeholder: 'Introduce el nombre',
       rules: [{ required: true, message: 'El nombre es obligatorio' }],
     },
     {
-      name: 'user_email',
+      name: 'email',
       label: 'Email',
       type: 'input',
       placeholder: 'Introduce el email',
@@ -21,7 +21,7 @@ export const userFormInputs = [
       ],
     },
     {
-      name: 'user_phone',
+      name: 'phone',
       label: 'Teléfono',
       type: 'input',
       placeholder: 'Introduce el número de teléfono',
@@ -120,21 +120,21 @@ const { Dragger } = Upload;
 
 export const serviceFormInputs = [
   {
-    name: 'service_name',
+    name: 'name',
     label: 'Nombre del servicio',
     type: 'input',
     placeholder: 'Ej. Spinning, Yoga...',
     rules: [{ required: true, message: 'El nombre es obligatorio' }],
   },
   {
-    name: 'service_desc',
+    name: 'desc',
     label: 'Descripción',
     type: 'textarea',
     placeholder: 'Describe el servicio...',
     rules: [{ required: true, message: 'La descripción es obligatoria' }],
   },
   {
-    name: 'service_status',
+    name: 'status',
     label: 'Estado',
     type: 'checkbox',
     props: {}, // opcional
@@ -225,13 +225,3 @@ export const serviceFormInputs = [
     ),
   },
 ];
-
-export const tagsFormInputs = [
-  {
-    name: 'nombre',
-    label: 'Nombre',
-    type: 'input',
-    placeholder: 'Introduce el nombre',
-    rules: [{ required: true, message: 'El nombre es obligatorio' }],
-  }
-]

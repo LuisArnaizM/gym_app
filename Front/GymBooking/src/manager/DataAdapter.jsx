@@ -1,4 +1,5 @@
 import { Pencil, Trash2, CirclePlus } from 'lucide-react';
+import {extractDateAndHours} from './utils.js';
 import Tables from './Global.js';
 import DatabaseAPI from './DatabaseAPI.js';
 import AlertManager from './AlertManager.js';
@@ -10,10 +11,11 @@ class DataAdapter {
 
     switch (table) {
       case Tables.USERS.table:
+        console.log(rawData);
         return rawData.map((user) => ({
           image: null,
-          title: user.user_name,
-          subtitle: user.user_email,
+          title: user.name,
+          subtitle: user.email,
           extraData: user.role,
           actions: [
             {
@@ -24,7 +26,7 @@ class DataAdapter {
             {
               icon: <Trash2 size={18} />,
               label: 'Eliminar',
-              onClick: () => onAction('delete', user.user_id, user.user_name, null, idKey),
+              onClick: () => onAction('delete', user.id, user.name, null, idKey),
             },
           ],
         }));
@@ -32,8 +34,8 @@ class DataAdapter {
       case Tables.SERVICES.table:
         return rawData.map((service) => ({
           image: service.url_profile || 'https://via.placeholder.com/48',
-          title: service.service_name,
-          subtitle: service.service_desc,
+          title: service.name,
+          subtitle: service.desc,
           extraData: `${service.capacity} plazas`,
           actions: [
             {
@@ -44,7 +46,7 @@ class DataAdapter {
             {
               icon: <Trash2 size={18} />,
               label: 'Eliminar',
-              onClick: () => onAction('delete', service.service_id, service.service_name, null, idKey),
+              onClick: () => onAction('delete', service.id, service.name, null, idKey),
             },
           ],
         }));
@@ -94,11 +96,11 @@ class DataAdapter {
               },
             ];
             
-        
+            const dates = extractDateAndHours(appointment.start, appointment.end)
             return {
               image: 'https://via.placeholder.com/48',
-              title: `${appointment.start} - ${appointment.end}`,
-              subtitle: `Servicio: ${appointment.service_id}`,
+              title: `${dates.date}`,
+              subtitle: `${dates.startTime}-${dates.endTime}`,
               extraData: '',
               actions: [
                 {
@@ -120,27 +122,6 @@ class DataAdapter {
               )),
             };
           });
-        
-
-      case Tables.TAGS.table:
-        return rawData.map((tag) => ({
-          image: 'https://via.placeholder.com/48',
-          title: tag.tag_name,
-          subtitle: 'Etiqueta de servicio',
-          extraData: '',
-          actions: [
-            {
-              icon: <Pencil size={18} />,
-              label: 'Editar',
-              onClick: () => onAction('edit', tag),
-            },
-            {
-              icon: <Trash2 size={18} />,
-              label: 'Eliminar',
-              onClick: () => DataAdapter.openDeleteConfirm(idKey, tag[idKey]),
-            },
-          ],
-        }));
 
       default:
         return [];

@@ -1,32 +1,24 @@
 const Tables = {
   SERVICES: {
-    table: 'fv_services',
+    table: 'services',
     id: 'services',
   },
   USERS: {
-    table: 'fv_users',
+    table: 'users',
     id: 'users',
   },
-  TAGS: {
-    table: 'fv_tags',
-    id: 'tag_id',
-  },
   BOOKINGS: {
-    table: 'fv_booking',
+    table: 'booking',
     id: 'booking_id',
   },
   APPOINTMENTS: {
-    table: 'fv_appointments',
+    table: 'appointments',
     id: 'appointments',
   },
   TIMETABLE: {
-    table: 'fv_timetable',
+    table: 'timetable',
     id: 'timetable_id',
-  },
-  SERVICE_TAG: {
-    table: 'fv_service_tag',
-    id: null, // tabla puente sin id único
-  },
+  }
 };
 
 export default Tables;

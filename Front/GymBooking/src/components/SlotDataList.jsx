@@ -26,8 +26,13 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
 
   const fetchData = async () => {
     const res = await DatabaseAPI.getAll(tableConfig.id);
+
+    let dataAPI = res.data;
+    if(tableConfig.id == "users" || tableConfig.id == "services")
+        dataAPI = res.data.results;
+
     if (res.success) {
-      const adapted = DataAdapter.toSlotData(tableConfig, res.data, handleAction);
+      const adapted = DataAdapter.toSlotData(tableConfig, dataAPI, handleAction);
       setData(adapted);
       setTotal(adapted.length); 
     }
