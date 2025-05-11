@@ -9,17 +9,32 @@ def get_appointment_by_id(db: Session,id: int):
 def get_all_appointments(db: Session):
     return db.query(models.Appointment).all()
 
-def create_appointment(db: Session, appointment: schemas.AppointmentCreate):
-    db_appointment = models.Appointment(
-        service_id=appointment.service_id,
-        start=appointment.start,
-        end=appointment.end,
-    )
-    db.add(db_appointment)
-    db.commit()
-    db.refresh(db_appointment)
-    return db_appointment
+def create_appointment(db: Session, service_id: int, start: datetime):
+    # Verificar que el horario coincide con un Timetable
+    day_of_week = start.weekday() + 1  # 1 = Lunes, 7 = Domingo
+    start_time = start.strftime("%H:%M")
 
+    timetable = db.query(models.Timetable).filter(
+        models.Timetable.service_id == service_id,
+        models.Timetable.day_of_week == day_of_week,
+        models.Timetable.start_time == start_time
+    ).first()
+
+    if not timetable:
+        raise ValueError("The selected time slot does not match any timetable")
+
+    # Crear el appointment
+    end = start + timedelta(hours=db.query(models.Service).filter(models.Service.id == service_id).first().duration_hours)
+    appointment = models.Appointment(
+        service_id=service_id,
+        start=start,
+        end=end
+    )
+    db.add(appointment)
+    db.commit()
+    db.refresh(appointment)
+    return appointment
+    
 def update_appointment(db: Session, id: int, appointment_update: schemas.AppointmentUpdate):
     db_appointment = get_appointment_by_id(db, id)
     if not db_appointment:

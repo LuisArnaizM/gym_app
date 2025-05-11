@@ -10,6 +10,8 @@ from datetime import timedelta
 from sqlalchemy.orm.exc import NoResultFound
 from fastapi import Query
 from app.schemas import PaginatedResponse, User
+from app.models import UserRole
+from app.utils.auth import require_role
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -47,8 +49,9 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
 @router.get("/", response_model=PaginatedResponse[User], description="Obtiene una lista paginada de usuarios registrados.")
 def list_users(
     db: Session = Depends(get_db),
-    page_num: int = Query(1, ge=1),  # Número de página, por defecto 1
-    page_size: int = Query(10, ge=1, le=100),  # Tamaño de página, por defecto 10, máximo 100
+    page_num: int = Query(1, ge=1),  
+    page_size: int = Query(10, ge=1, le=100),
+    _: User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),
 ):
     total_users = db.query(models.User).count()
     offset = (page_num - 1) * page_size

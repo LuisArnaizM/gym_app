@@ -45,10 +45,14 @@ def read_services(
 @router.post("/", response_model=schemas.Service, description="Crea un nuevo servicio. Solo accesible para administradores o managers.")
 def post_service(
     service: schemas.ServiceCreate, 
-    db: Session = Depends(get_db)):
+    db: Session = Depends(get_db),
     _: User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),
+):
+    try:
+        return create_service(db, service)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
-    return create_service(db=db, service=service)
 
 # Ruta para actualizar un servicio
 @router.put("/{id}", response_model=schemas.Service, description="Actualiza un servicio existente por ID. Solo accesible para administradores o managers.")
