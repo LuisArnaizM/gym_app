@@ -11,7 +11,7 @@ GYM_CLOSING_HOUR = config("GYM_CLOSING_HOUR", cast=int, default=22)
 def get_services(db: Session, skip: int = 0, limit: int = 100):
     return db.query(models.Service).offset(skip).limit(limit).all()
 
-def create_service(db: Session, service: schemas.ServiceCreate):
+def create_service(db: Session, service: ServiceCreate):
     db_service = models.Service(**service.dict())
     db.add(db_service)
     db.commit()

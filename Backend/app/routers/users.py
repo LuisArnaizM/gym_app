@@ -2,16 +2,17 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from app import schemas, models
-from app.crud.users import get_user_by_email, create_user, get_user_by_id, update_user, delete_user, get_all_users
+from app.crud.users import get_user_by_identifier, create_user, get_user_by_id, update_user, delete_user
 from app.database import SessionLocal
-from app.utils.auth import create_access_token
+from app.utils.auth import create_access_token, get_user_from_token
 from app.utils.security import verify_password
 from datetime import timedelta
 from sqlalchemy.orm.exc import NoResultFound
 from fastapi import Query
+
 from app.schemas import PaginatedResponse, User
 from app.models import UserRole
-from app.utils.auth import require_role
+from app.utils.auth import require_role, get_current_user
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -24,7 +25,7 @@ def get_db():
 
 @router.post("/register", response_model=schemas.User, description="Registra un nuevo usuario.")
 def register_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
-    db_user = get_user_by_email(db, user.email)
+    db_user = get_user_by_identifier(db, user.email)
     if db_user:
         raise HTTPException(status_code=400, detail="Email already registered")
     return create_user(db, user)
@@ -41,7 +42,7 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
         raise HTTPException(status_code=401, detail="Incorrect password")
 
     access_token = create_access_token(
-        data={"sub": user.email},
+        data={"sub": user.email, "role": user.role.value},
         expires_delta=timedelta(minutes=60)
     )
     return {"access_token": access_token, "token_type": "bearer"}
@@ -65,7 +66,7 @@ def list_users(
 # Ruta para obtener un usuario por ID
 @router.get("/{id}", response_model=schemas.User, description="Obtiene un usuario por ID.")
 def get_user_by_id_route(id: int, db: Session = Depends(get_db)):
-    user = get_user_by_id(db, id=id)
+    user = get_user_by_identifier(db, id=id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
     return user
@@ -91,3 +92,6 @@ def delete(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User not found")
     return {"message": "User deleted successfully"}
 
+@router.get("/me", response_model=User)
+def read_users_me(current_user: User = Depends(get_current_user)):
+    return current_user

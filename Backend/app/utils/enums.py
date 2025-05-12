@@ -1,6 +1,6 @@
-from enum import Enum
+import enum
 
-class UserRole(str, Enum):
-    ADMIN = "Admin",
-    MANAGER = "Manager",
+class UserRole(enum.Enum):
+    ADMIN = "Admin"
+    MANAGER = "Manager"
     USER = "User"

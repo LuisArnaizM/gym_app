@@ -30,14 +30,14 @@ class User(Base):
     email = Column(String(100), unique=True, nullable=False, index=True)
     phone = Column(String(20), nullable=False)
     password = Column(String(255), nullable=False)
-    role = Column(Enum(UserRole), default=UserRole.USER)
+    role = Column(Enum(UserRole), default=UserRole.USER, nullable=False)
     create_time = Column(DateTime, default=datetime.now)
 
 class Booking(Base):
     __tablename__ = "booking"
 
     id = Column(Integer, primary_key=True, index=True)
-    appointment_id = Column(Integer, nullable=False)
+    appointment_id = Column(Integer, ForeignKey("appointments.id"), nullable=False)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     create_time = Column(DateTime(timezone=True), server_default=func.now())
     num_attendees = Column(Integer, nullable=False)

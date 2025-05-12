@@ -46,7 +46,7 @@ def read_services(
 def post_service(
     service: schemas.ServiceCreate, 
     db: Session = Depends(get_db),
-    _: User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),
+     _: models.User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),  # Validación de roles
 ):
     try:
         return create_service(db, service)

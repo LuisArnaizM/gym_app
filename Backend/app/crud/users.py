@@ -4,9 +4,14 @@ from app.utils.security import hash_password
 from app.models import User
 from app.schemas import UserCreate, UserUpdate
 from sqlalchemy.orm.exc import NoResultFound
+from fastapi import Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer
+
+def get_user_by_identifier(db: Session, identifier: str):
+    return db.query(User).filter((User.email == identifier) | (User.name == identifier)).first()
 
 def get_user_by_email(db: Session, email: str):
-    return db.query(models.User).filter(models.User.email == email).first()
+    return db.query(User).filter(User.email == email).first()
 
 def create_user(db: Session, user: UserCreate):
     hashed_pw = hash_password(user.password)
