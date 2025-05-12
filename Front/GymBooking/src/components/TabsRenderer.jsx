@@ -4,14 +4,19 @@ import SlotDataList from '../components/SlotDataList';
 import DynamicForm from '../components/DynamicForm';
 
 import Tables  from '../manager/Global';
-import { userFormInputs, serviceFormInputs, tagsFormInputs } from '../data/adminForms';
+import { userFormInputs, serviceFormInputs, appointmentFormInputs } from '../data/adminForms';
 
 import DataAdapter from '../manager/DataAdapter';
 
 const formMap = {
   USERS: userFormInputs,
   SERVICES: serviceFormInputs,
-  TAGS: tagsFormInputs,
+  APPOINTMENTS: appointmentFormInputs,
+};
+
+const idMap = {
+  USERS: "user_id",
+  SERVICES: "service_id",
 };
 
 const TabsRenderer = ({ tableId }) => {
@@ -21,12 +26,31 @@ const TabsRenderer = ({ tableId }) => {
   const [editData, setEditData] = useState(null);
 
   const handleSubmit = async (data) => {
-    console.log(data);
-    await DataAdapter.insertItem(Tables[tableId].id, data);
-    setRefreshKey(prev => prev + 1); 
-    setEditData(null); 
-    setActiveTab('1');
+    const isEditing = editData; 
+    const recordId = editData?.id;
+    console.log(editData);
+    console.log(isEditing);
+    console.log(recordId);
+
+    if (isEditing) {
+      await DataAdapter.openUpdateConfirm(
+        Tables[tableId].id, 
+        recordId,           
+        data,           
+        () => {
+          setRefreshKey(prev => prev + 1);
+          setEditData(null);
+          setActiveTab('1');
+        }
+      );
+    } else {
+      await DataAdapter.insertItem(Tables[tableId].id, data);
+      setRefreshKey(prev => prev + 1);
+      setEditData(null);
+      setActiveTab('1');
+    }
   };
+  
 
   const refreshItems = () => {
     setRefreshKey(prev => prev + 1); 
@@ -47,8 +71,6 @@ const TabsRenderer = ({ tableId }) => {
       filters={['name']}
       onDelete={handleDelete}
       onEdit={(item) => {
-        console.log("DATA");
-        console.log(item);
         setEditData(item);
         setActiveTab('2');
       }}

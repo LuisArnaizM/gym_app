@@ -21,14 +21,15 @@ class DatabaseAPI {
       return ApiResponse.error(err, `Error al obtener todos los registros de ${tableId}`);
     }
   }
-  // static async getAll(tableId, query = '', page = 1) {
-  //   try {
-  //     const res = await axios.get(`${urlAPI}/${tableId}?q=${query}&page=${page}`);
-  //     return ApiResponse.success(res.data, `Registros obtenidos de ${tableId}`);
-  //   } catch (err) {
-  //     return ApiResponse.error(err, `Error al obtener todos los registros de ${tableId}`);
-  //   }
-  // }
+
+  static async getAllFilter(tableId, query = '', page = 1) {
+    try {
+      const res = await axios.get(`${urlAPI}/${tableId}?q=${query}&page=${page}`);
+      return ApiResponse.success(res.data, `Registros obtenidos de ${tableId}`);
+    } catch (err) {
+      return ApiResponse.error(err, `Error al obtener todos los registros de ${tableId}`);
+    }
+  }
 
   static async insert(tableId, data) {
     try {

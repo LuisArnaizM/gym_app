@@ -10,6 +10,7 @@ import TabsRenderer from './components/TabsRenderer';
 import Home from './pages/Home'
 import About from './pages/About'
 import Login from './pages/Login'
+import Dashboard from './pages/Dashboard'
 
 import 'antd/dist/reset.css';
 import { Tabs } from 'antd';
@@ -30,14 +31,9 @@ function App() {
         <Route path="/nosotros" element={<About />} />
         <Route path="/login" element={<Login />} />
 
-        <Route path="/admin" element={    
-          <AdminPanel title="Dashboard" key={location.pathname}>
-             <TabsRenderer tableId="USERS" />
-          </AdminPanel>} 
-        />
         <Route path="/admin/dashboard" element={          
           <AdminPanel title="Dashboard" key={location.pathname}>
-             <TabsRenderer tableId="USERS" />
+             <Dashboard/>
           </AdminPanel>}  
         />
         <Route path="/admin/servicios" element={
@@ -47,17 +43,12 @@ function App() {
         />
         <Route path="/admin/reservas" element={          
           <AdminPanel title="Reservas" key={location.pathname}>
-            <TabsRenderer tableId="USERS" />
+            <TabsRenderer tableId="APPOINTMENTS" />
           </AdminPanel>}  
         />
         <Route path="/admin/usuarios" element={          
           <AdminPanel title="Usuarios" key={location.pathname}>
             <TabsRenderer tableId="USERS" />
-          </AdminPanel>}  
-        />
-        <Route path="/admin/tags" element={          
-          <AdminPanel title="Tags" key={location.pathname}>
-            <TabsRenderer tableId="TAGS" />
           </AdminPanel>}  
         />
       </Routes>

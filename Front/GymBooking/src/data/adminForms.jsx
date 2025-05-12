@@ -4,14 +4,14 @@ import { InboxOutlined } from '@ant-design/icons';
 
 export const userFormInputs = [
     {
-      name: 'user_name',
+      name: 'name',
       label: 'Nombre',
       type: 'input',
       placeholder: 'Introduce el nombre',
       rules: [{ required: true, message: 'El nombre es obligatorio' }],
     },
     {
-      name: 'user_email',
+      name: 'email',
       label: 'Email',
       type: 'input',
       placeholder: 'Introduce el email',
@@ -21,7 +21,7 @@ export const userFormInputs = [
       ],
     },
     {
-      name: 'user_phone',
+      name: 'phone',
       label: 'Teléfono',
       type: 'input',
       placeholder: 'Introduce el número de teléfono',
@@ -44,40 +44,94 @@ export const userFormInputs = [
     {
       name: 'role',
       label: 'Rol',
-      type: 'input',
-      placeholder: 'Introduce Rol',
-      rules: [{ required: true, message: 'El nombre es obligatorio' }],
+      type: 'select',
+      placeholder: 'Selecciona el Rol',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
     },
+  ];
+
+  //TODO todos los elementos de aqui se extraen de api
+export const appointmentFormInputs = [
+    {
+      name: 'service_id',
+      label: 'Servicio',
+      type: 'select',
+      placeholder: 'Selecciona un servicio',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+    },
+    {
+      name: 'user_id',
+      label: 'Usuario',
+      type: 'select',
+      placeholder: 'Selecciona el Servicio',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+    },
+    {
+      name: 'day',
+      label: 'Día',
+      type: 'date',
+      placeholder: 'Selecciona el dia',
+      rules: [{ required: true, message: 'Es necesario inserar el día' }],
+      availableDates: ['2025-05-10', '2025-05-12', '2025-05-15'],
+    },
+    {
+      name: 'time',
+      label: 'Horarios',
+      type: 'select',
+      placeholder: 'Selecciona la hora',
+      options: [
+        { value: 'User', label: 'Usuario' },
+        { value: 'Admin', label: 'Admin' },
+        { value: 'Manager', label: 'Manager' }
+      ],
+      rules: [{ required: true, message: 'La hora es obligatoria' }],
+    },
+    {
+      name: 'booking_status',
+      label: 'Status',
+      type: 'select',
+      placeholder: 'Selecciona el Servicio',
+      options: [
+        { value: 'Aprobada', label: 'Aprobada' },
+        { value: 'Pendiente', label: 'Pendiente' },
+        { value: 'Cancelada', label: 'Cancelada' }
+      ],
+      rules: [{ required: true, message: 'El estado es obligatorio' }],
+    },
+    
   ];
 
 const { Dragger } = Upload;
 
 export const serviceFormInputs = [
   {
-    name: 'service_name',
+    name: 'name',
     label: 'Nombre del servicio',
     type: 'input',
     placeholder: 'Ej. Spinning, Yoga...',
     rules: [{ required: true, message: 'El nombre es obligatorio' }],
   },
   {
-    name: 'service_desc',
+    name: 'desc',
     label: 'Descripción',
     type: 'textarea',
     placeholder: 'Describe el servicio...',
     rules: [{ required: true, message: 'La descripción es obligatoria' }],
-  },
-  {
-    name: 'service_status',
-    label: 'Estado',
-    type: 'checkbox',
-    props: {}, // opcional
-  },
-  {
-    name: 'has_tickets',
-    label: 'Tickets',
-    type: 'checkbox',
-    props: {}, // opcional
   },
   {
     name: 'price',
@@ -94,8 +148,8 @@ export const serviceFormInputs = [
     rules: [{ required: true, message: 'La capacidad es obligatoria' }],
   },
   {
-    name: 'duration_seg',
-    label: 'Duración (minutos)',
+    name: 'duration_hours',
+    label: 'Duración (horas)',
     type: 'number',
     props: { min: 1 },
     rules: [{ required: true, message: 'La duración es obligatoria' }],
@@ -159,13 +213,3 @@ export const serviceFormInputs = [
     ),
   },
 ];
-
-export const tagsFormInputs = [
-  {
-    name: 'nombre',
-    label: 'Nombre',
-    type: 'input',
-    placeholder: 'Introduce el nombre',
-    rules: [{ required: true, message: 'El nombre es obligatorio' }],
-  }
-]

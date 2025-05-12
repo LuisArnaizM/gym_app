@@ -25,11 +25,24 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
   }, [page, query, location.pathname]);
 
   const fetchData = async () => {
-    const res = await DatabaseAPI.getAll(tableConfig.id);
+    let res = null;
+    if(tableConfig.id == "users" || tableConfig.id == "services")
+      res = await DatabaseAPI.getAllFilter(tableConfig.id, query, page);
+    else
+      res = await DatabaseAPI.getAll(tableConfig.id);
+
+    let dataAPI = res.data;
+    if(tableConfig.id == "users" || tableConfig.id == "services")
+        dataAPI = res.data.results;
+
     if (res.success) {
-      const adapted = DataAdapter.toSlotData(tableConfig, res.data, handleAction);
+      const adapted = DataAdapter.toSlotData(tableConfig, dataAPI, handleAction);
       setData(adapted);
-      setTotal(50); // TODO: actualizar cuando la API devuelva `total`
+      setTotal(adapted.length); 
+    }
+    else{
+      setData([]);
+      setTotal(0);
     }
   };
 
@@ -40,6 +53,7 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
   };
 
   const handleSearch = (value) => {
+    console.log("Buscando...");
     setQuery(value);
     setPage(1);
   };
@@ -78,8 +92,14 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
               subtitle={item.subtitle}
               extraData={item.extraData}
               actions={item.actions}
-            />
-          ))
+            >
+              {item.children && item.children.length > 0 && (
+                <div className="slot-data-row__children-wrapper">
+                  {item.children}
+                </div>
+              )}
+            </SlotDataRow>
+          ))          
         )}
       </div>
 

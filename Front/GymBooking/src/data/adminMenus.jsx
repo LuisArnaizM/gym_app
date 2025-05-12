@@ -1,4 +1,4 @@
-import { Gauge, CalendarIcon, UsersIcon, LogOut ,Dumbbell, Tags  } from "lucide-react";
+import { Gauge, CalendarIcon, UsersIcon, LogOut ,Dumbbell  } from "lucide-react";
 import AlertManager from '../manager/AlertManager';
 
 
@@ -7,7 +7,6 @@ export const menu = [
   { label: "Servicios", icon: <Dumbbell size={20} />, path: '/admin/servicios' },
   { label: "Reservas", icon: <CalendarIcon size={20} />, path: '/admin/reservas' },
   { label: "Usuarios", icon: <UsersIcon size={20} />, path: '/admin/usuarios' },
-  { label: "Tags", icon: <Tags size={20} />, path: '/admin/tags' },
 ];
 
 export const footerMenu = [
@@ -19,8 +18,4 @@ export const footerMenu = [
     }) },
   ];
 
-  //TODO esta funcion se podria identificar el form para llamar luego al CRUD necesario con la data
-  export const handleSubmit = (values) => {
-    console.log('Formulario enviado:', values);
-  };
 

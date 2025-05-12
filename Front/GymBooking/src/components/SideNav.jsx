@@ -3,7 +3,7 @@ import { Tooltip } from 'antd';
 
 import '../styles/Components/SideNav.scss'
 
-const SideNav = ({ logo, menuItems, menuFooterItems }) => {
+const SideNav = ({ logo, menuItems, menuFooterItems, onLogOut }) => {
   const location = useLocation();
 
 
@@ -40,7 +40,7 @@ const SideNav = ({ logo, menuItems, menuFooterItems }) => {
           <li key={index}>
             <Tooltip title={item.label} placement="right">
               <button
-                onClick={() => item.onClick(index)}
+                onClick={() => onLogOut()}
                 className="sidebar__menu-item"
               >
                 {item.icon && <span className="sidebar__icon">{item.icon}</span>}
