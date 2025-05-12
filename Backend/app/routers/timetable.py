@@ -23,7 +23,7 @@ def create(
 ):
     return create_timetable(db, timetable)
 
-@router.get("/service/{service_id}", response_model=list[schemas.Timetable])
+@router.get("/{service_id}", response_model=list[schemas.Timetable])
 def get_by_service(
     service_id: int,
     db: Session = Depends(get_db),
