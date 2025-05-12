@@ -30,11 +30,6 @@ function App() {
         <Route path="/nosotros" element={<About />} />
         <Route path="/login" element={<Login />} />
 
-        <Route path="/admin" element={    
-          <AdminPanel title="Dashboard" key={location.pathname}>
-             <p>Dashboard</p>
-          </AdminPanel>} 
-        />
         <Route path="/admin/dashboard" element={          
           <AdminPanel title="Dashboard" key={location.pathname}>
              <p>Dashboard</p>

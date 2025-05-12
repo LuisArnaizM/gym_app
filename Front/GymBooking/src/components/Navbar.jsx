@@ -1,10 +1,21 @@
-import React from 'react'
+import { useEffect, useState } from "react";
 import { NavLink, Link } from 'react-router-dom';
 import UserAvatar from './/UserAvatar';
 import {isAuthenticated} from "../manager/UserController";
+import {getUserLoggedData } from "../manager/UserController";
 import '../styles/Components/Navbar.scss';
 
 export const Navbar = () => {
+   const [user, setUser] = useState(null);
+
+    useEffect(() => {
+      if (!isAuthenticated()) {
+        //navigate('/login');
+      } else {
+        const userData = getUserLoggedData();
+        setUser(userData);
+      }
+    }, []);
   return (
     <>
       <nav className="navbar">
@@ -32,8 +43,11 @@ export const Navbar = () => {
             </li>
           </ul>
             {isAuthenticated() ? (
-              <Link to="/admin">
-                <UserAvatar title="María García" subtitle="Diseñadora UX" size={40} />
+              <Link to="/admin/dashboard">
+                <UserAvatar 
+                title={"Admin"}
+                subtitle={user} 
+                size={40} />
              </Link>
             ) : (
               <Link to="/login">

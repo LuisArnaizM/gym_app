@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { HomeIcon } from "lucide-react";
 import { Tooltip } from "antd";
@@ -8,16 +8,20 @@ import { menu, footerMenu } from "../data/adminMenus";
 import SideNav from "../components/SideNav";
 import UserAvatar from "../components/UserAvatar";
 import AlertManager from '../manager/AlertManager.js';
-import { logoutUser, isAuthenticated } from "../manager/UserController";
+import { logoutUser, isAuthenticated, getUserLoggedData } from "../manager/UserController";
 
 import "../styles/Pages/AdminPanel.scss";
 
 function AdminPanel({ title = "Panel", children }) {
-  const navigate = useNavigate();
+ const navigate = useNavigate();
+ const [user, setUser] = useState(null);
 
   useEffect(() => {
     if (!isAuthenticated()) {
-      navigate('/login');
+      //navigate('/login');
+    } else {
+      const userData = getUserLoggedData();
+      setUser(userData);
     }
   }, []);
 
@@ -43,7 +47,11 @@ function AdminPanel({ title = "Panel", children }) {
       <div className="admin-panel-content">
         {/* Encabezado del usuario */}
         <div className="dep-row admin-panel-user-row">
-          <UserAvatar title="María García" subtitle="Diseñadora UX" size={50} />
+            <UserAvatar
+            title={"Admin"}
+            subtitle={user}
+            size={50}
+            />
           <div className="user-row-options">
             <Tooltip title={"Ajustes"} placement="bottom">
               <SettingOutlined />

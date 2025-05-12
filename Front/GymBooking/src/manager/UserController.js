@@ -29,6 +29,7 @@ export const loginUser = async (email, password) => {
       throw new Error('No se recibió token');
     }
     localStorage.setItem('access_token', access_token);
+    localStorage.setItem('userEmail', email);
     api.defaults.headers.common['Authorization'] = `Bearer ${access_token}`;
     return access_token;
   } catch (err) {
@@ -40,6 +41,7 @@ export const loginUser = async (email, password) => {
 
 export const logoutUser = () => {
   localStorage.removeItem('access_token');
+  localStorage.removeItem('userEmail');
   delete api.defaults.headers.common['Authorization'];
 };
 
@@ -49,5 +51,5 @@ export const isAuthenticated = () => {
 };
 
 export const getUserLoggedData = () => { 
-  return null;
+  return localStorage.getItem('userEmail');
 };
