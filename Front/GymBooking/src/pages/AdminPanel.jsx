@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { HomeIcon } from "lucide-react";
 import { Tooltip } from "antd";
 import { SettingOutlined, LogoutOutlined } from "@ant-design/icons";
@@ -5,15 +7,37 @@ import { SettingOutlined, LogoutOutlined } from "@ant-design/icons";
 import { menu, footerMenu } from "../data/adminMenus";
 import SideNav from "../components/SideNav";
 import UserAvatar from "../components/UserAvatar";
+import AlertManager from '../manager/AlertManager.js';
+import { logoutUser, isAuthenticated } from "../manager/UserController";
+
 import "../styles/Pages/AdminPanel.scss";
 
 function AdminPanel({ title = "Panel", children }) {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isAuthenticated()) {
+      navigate('/login');
+    }
+  }, []);
+
+  const handleLogOut = () => {
+    AlertManager.confirm({
+      title: `¿Estás seguro de cerrar sesión?`,
+      onOk: async () => {
+        logoutUser();
+        window.location.href = '/login';
+      }
+    });
+  };
+
   return (
     <div className="admin-panel">
       <SideNav
         logo={<HomeIcon size={27} strokeWidth={2.25} />}
         menuItems={menu}
         menuFooterItems={footerMenu}
+        onLogOut={handleLogOut}
       />
 
       <div className="admin-panel-content">
@@ -25,7 +49,7 @@ function AdminPanel({ title = "Panel", children }) {
               <SettingOutlined />
             </Tooltip>
             <Tooltip title={"Cerrar Sesión"} placement="bottom">
-              <LogoutOutlined />
+              <LogoutOutlined onClick={handleLogOut} />
             </Tooltip>
           </div>
         </div>

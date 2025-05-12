@@ -14,7 +14,33 @@
         flex-direction: row;
         align-items: center;
         padding: 10px 0 !important;
-        
+        a{
+            text-decoration: none;
+        }
+        .user-avatar-container{
+            cursor: pointer;
+            .user-avatar-texts{
+                .user-avatar-title{
+                    color: white;
+                    transition: color 0.3s ease;
+                    text-decoration: none;
+                    
+                     &:hover{
+                        color: #CB2A2A;
+                    }
+    
+                    &.active-link{
+                        color: #CB2A2A;
+                        font-weight: bold;
+                    }
+                }
+
+            }
+            .ant-avatar{
+                border: var(--c-primary) 2px solid;
+                color: var(--c-primary);
+            }
+        }
     }
 }
   
@@ -40,27 +66,27 @@
     margin: 0;
     padding: 0;
 
-    a{
-        color: white;
-        font-size: 18px;
-        cursor: pointer;
-        transition: color 0.3s ease;
-        text-decoration: none;
-        padding: 10px 20px;
-        border-radius: 5px;
+     a{
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
 
-        &:hover{
-            color: #CB2A2A;
-        }
+    &:hover{
+        color: #CB2A2A;
+    }
 
-        &.active-link{
-            color: #CB2A2A;
-            font-weight: bold;
-        }
-    
+    &.active-link{
+        color: #CB2A2A;
+        font-weight: bold;
     }
 
 }
+}
+
 
 .login-btn{
     background-color: #CB2A2A;

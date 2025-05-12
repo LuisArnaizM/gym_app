@@ -1,10 +1,11 @@
 import React from 'react'
 import { NavLink, Link } from 'react-router-dom';
+import UserAvatar from './/UserAvatar';
+import {isAuthenticated} from "../manager/UserController";
 import '../styles/Components/Navbar.scss';
 
 export const Navbar = () => {
   return (
-
     <>
       <nav className="navbar">
         <div className="container">
@@ -30,9 +31,15 @@ export const Navbar = () => {
               </NavLink>
             </li>
           </ul>
-          <Link to="/login">
-            <button className="login-btn">Inicia Sesión</button>
-          </Link>
+            {isAuthenticated() ? (
+              <Link to="/admin">
+                <UserAvatar title="María García" subtitle="Diseñadora UX" size={40} />
+             </Link>
+            ) : (
+              <Link to="/login">
+                <button className="login-btn">Inicia Sesión</button>
+              </Link>
+            )}
           </div>
         </div>
         

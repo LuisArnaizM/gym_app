@@ -18,8 +18,4 @@ export const footerMenu = [
     }) },
   ];
 
-  //TODO esta funcion se podria identificar el form para llamar luego al CRUD necesario con la data
-  export const handleSubmit = (values) => {
-    console.log('Formulario enviado:', values);
-  };
 

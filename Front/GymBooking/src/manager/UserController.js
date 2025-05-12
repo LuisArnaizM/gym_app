@@ -47,3 +47,7 @@ export const logoutUser = () => {
 export const isAuthenticated = () => {
   return Boolean(localStorage.getItem('access_token'));
 };
+
+export const getUserLoggedData = () => { 
+  return null;
+};
