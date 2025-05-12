@@ -27,7 +27,7 @@ const TabsRenderer = ({ tableId }) => {
 
   const handleSubmit = async (data) => {
     const isEditing = editData; 
-    const recordId = editData?.[idMap[tableId]];
+    const recordId = editData?.id;
     console.log(editData);
     console.log(isEditing);
     console.log(recordId);

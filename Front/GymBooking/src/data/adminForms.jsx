@@ -134,18 +134,6 @@ export const serviceFormInputs = [
     rules: [{ required: true, message: 'La descripción es obligatoria' }],
   },
   {
-    name: 'status',
-    label: 'Estado',
-    type: 'checkbox',
-    props: {}, // opcional
-  },
-  {
-    name: 'has_tickets',
-    label: 'Tickets',
-    type: 'checkbox',
-    props: {}, // opcional
-  },
-  {
     name: 'price',
     label: 'Capacidad máxima',
     type: 'number',
@@ -160,8 +148,8 @@ export const serviceFormInputs = [
     rules: [{ required: true, message: 'La capacidad es obligatoria' }],
   },
   {
-    name: 'duration_seg',
-    label: 'Duración (minutos)',
+    name: 'duration_hours',
+    label: 'Duración (horas)',
     type: 'number',
     props: { min: 1 },
     rules: [{ required: true, message: 'La duración es obligatoria' }],

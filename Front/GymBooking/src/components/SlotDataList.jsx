@@ -25,7 +25,11 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
   }, [page, query, location.pathname]);
 
   const fetchData = async () => {
-    const res = await DatabaseAPI.getAll(tableConfig.id);
+    let res = null;
+    if(tableConfig.id == "users" || tableConfig.id == "services")
+      res = await DatabaseAPI.getAllFilter(tableConfig.id, query, page);
+    else
+      res = await DatabaseAPI.getAll(tableConfig.id);
 
     let dataAPI = res.data;
     if(tableConfig.id == "users" || tableConfig.id == "services")

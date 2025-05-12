@@ -21,7 +21,7 @@ class DataAdapter {
             {
               icon: <Pencil size={18} />,
               label: 'Editar',
-              onClick: () => onAction('edit', user, user,user, idKey),
+              onClick: () => onAction('edit', user.id, user,user, idKey),
             },
             {
               icon: <Trash2 size={18} />,
@@ -32,6 +32,7 @@ class DataAdapter {
         }));
 
       case Tables.SERVICES.table:
+        console.log(rawData);
         return rawData.map((service) => ({
           image: service.url_profile || 'https://via.placeholder.com/48',
           title: service.name,
@@ -41,7 +42,7 @@ class DataAdapter {
             {
               icon: <Pencil size={18} />,
               label: 'Editar',
-              onClick: () => onAction('edit', service, service,service, idKey),
+              onClick: () => onAction('edit', service.id, service,service, idKey),
             },
             {
               icon: <Trash2 size={18} />,

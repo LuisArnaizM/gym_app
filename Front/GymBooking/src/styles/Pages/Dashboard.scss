@@ -1,0 +1,60 @@
+.dashboard-container {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5f6f8;
+  min-height: auto;
+  color: #333;
+}
+
+.dashboard-header {
+    background-color: var(--c-primary);
+  color: white;
+  padding: 1rem 2rem;
+  text-align: center;
+}
+
+.dashboard-section {
+  display: grid;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2rem;
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  margin: 1rem;
+  transition: transform 0.2s;
+
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--c-primary);
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin: 0.5rem 0;
+  }
+
+  ul {
+    padding-left: 1rem;
+    margin: 0.5rem 0 0;
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+}
+
+@media screen and (max-width: 768px) {
+    .dashboard-section {
+        grid-template-columns: repeat(1, 1fr) !important;
+    }
+}
