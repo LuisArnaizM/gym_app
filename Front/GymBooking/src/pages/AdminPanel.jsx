@@ -48,8 +48,8 @@ function AdminPanel({ title = "Panel", children }) {
         {/* Encabezado del usuario */}
         <div className="dep-row admin-panel-user-row">
             <UserAvatar
-            title={"Admin"}
-            subtitle={user}
+            title={user?.name}
+            subtitle={user?.email} 
             size={50}
             />
           <div className="user-row-options">

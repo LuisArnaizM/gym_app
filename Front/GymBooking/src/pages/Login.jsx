@@ -13,7 +13,7 @@ export const Login = () => {
 
   useEffect(() => {
     if (isAuthenticated()) {
-      navigate('/admin', { replace: true });
+      navigate('/admin/dashboard', { replace: true });
     }
   }, [navigate]);
 

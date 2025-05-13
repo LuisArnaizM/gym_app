@@ -35,6 +35,7 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
     if(tableConfig.id == "users" || tableConfig.id == "services")
         dataAPI = res.data.results;
 
+    console.log(res);
     if (res.success) {
       const adapted = DataAdapter.toSlotData(tableConfig, dataAPI, handleAction);
       setData(adapted);

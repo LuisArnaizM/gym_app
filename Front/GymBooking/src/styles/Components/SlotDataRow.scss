@@ -72,4 +72,18 @@
     }
   }
   
-  
+  @media screen and (max-width: 768px) {
+    .slot-data-row {
+      .ant-avatar{
+        display: none;
+      }
+    }
+
+    .slot-data-row-wrapper{
+      .slot-data-row{
+        .slot-data-row__extra{
+          display: none;
+        }
+      }
+    }
+  }
