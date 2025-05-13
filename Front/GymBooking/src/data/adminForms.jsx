@@ -55,31 +55,23 @@ export const userFormInputs = [
     },
   ];
 
-  //TODO todos los elementos de aqui se extraen de api
-export const appointmentFormInputs = [
-    {
-      name: 'service_id',
-      label: 'Servicio',
-      type: 'select',
-      placeholder: 'Selecciona un servicio',
-      options: [
-        { value: 'User', label: 'Usuario' },
-        { value: 'Admin', label: 'Admin' },
-        { value: 'Manager', label: 'Manager' }
-      ],
-      rules: [{ required: true, message: 'El Rol es obligatorio' }],
-    },
+
+  export const appointmentFormInputs = [
     {
       name: 'user_id',
       label: 'Usuario',
       type: 'select',
-      placeholder: 'Selecciona el Servicio',
-      options: [
-        { value: 'User', label: 'Usuario' },
-        { value: 'Admin', label: 'Admin' },
-        { value: 'Manager', label: 'Manager' }
-      ],
-      rules: [{ required: true, message: 'El Rol es obligatorio' }],
+      placeholder: 'Selecciona el usuario',
+      options: [],
+      rules: [{ required: true, message: 'El usuario es obligatorio' }],
+    },
+    {
+      name: 'service_id',
+      label: 'Servicio',
+      type: 'select',
+      placeholder: 'Selecciona el servicio',
+      options: [],
+      rules: [{ required: true, message: 'El servicio es obligatorio' }],
     },
     {
       name: 'day',
@@ -116,7 +108,6 @@ export const appointmentFormInputs = [
     
   ];
 
-const { Dragger } = Upload;
 
 export const serviceFormInputs = [
   {
@@ -135,7 +126,7 @@ export const serviceFormInputs = [
   },
   {
     name: 'price',
-    label: 'Capacidad máxima',
+    label: 'Precio',
     type: 'number',
     props: { min: 1 },
     rules: [{ required: true, message: 'Precio es obligatorio' }],
@@ -157,59 +148,19 @@ export const serviceFormInputs = [
   {
     name: 'url_image',
     label: 'Imágen de servicio',
-    type: 'custom',
-    render: () => (
-      <Dragger
-        name="file"
-        multiple
-        accept="image/*"
-        customRequest={({ file, onSuccess }) => {
-          setTimeout(() => {
-            message.success(`${file.name} cargado`);
-            onSuccess("ok");
-          }, 500);
-        }}
-        onChange={(info) => {
-          if (info.file.status === 'done') {
-            console.log('Archivo subido:', info.file);
-          }
-        }}
-      >
-        <p className="ant-upload-drag-icon">
-          <InboxOutlined />
-        </p>
-        <p className="ant-upload-text">Haz clic o arrastra las imágenes aquí</p>
-        <p className="ant-upload-hint">Formatos permitidos: JPG, PNG, WEBP...</p>
-      </Dragger>
-    ),
+    type: 'image',
+    rules: [{ required: true, message: 'La imagen es obligatoria' }],
+    props: {
+      accept: 'image/*'
+    }
   },
   {
     name: 'url_profile',
     label: 'Imágenes del servicio',
-    type: 'custom',
-    render: () => (
-      <Dragger
-        name="file"
-        multiple
-        accept="image/*"
-        customRequest={({ file, onSuccess }) => {
-          setTimeout(() => {
-            message.success(`${file.name} cargado`);
-            onSuccess("ok");
-          }, 500);
-        }}
-        onChange={(info) => {
-          if (info.file.status === 'done') {
-            console.log('Archivo subido:', info.file);
-          }
-        }}
-      >
-        <p className="ant-upload-drag-icon">
-          <InboxOutlined />
-        </p>
-        <p className="ant-upload-text">Haz clic o arrastra las imágenes aquí</p>
-        <p className="ant-upload-hint">Formatos permitidos: JPG, PNG, WEBP...</p>
-      </Dragger>
-    ),
+    type: 'image',
+    rules: [{ required: true, message: 'La imagen es obligatoria' }],
+    props: {
+      accept: 'image/*'
+    }
   },
 ];

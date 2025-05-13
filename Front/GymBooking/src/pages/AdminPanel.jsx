@@ -53,9 +53,6 @@ function AdminPanel({ title = "Panel", children }) {
             size={50}
             />
           <div className="user-row-options">
-            <Tooltip title={"Ajustes"} placement="bottom">
-              <SettingOutlined />
-            </Tooltip>
             <Tooltip title={"Cerrar Sesión"} placement="bottom">
               <LogoutOutlined onClick={handleLogOut} />
             </Tooltip>

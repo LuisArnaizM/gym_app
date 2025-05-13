@@ -19,3 +19,28 @@ export function extractDateAndHours(startIso, endIso) {
 
   return { date, startTime, endTime };
 }
+
+export function getAvailableTimes(serviceDuration, selectedDate) {
+  const startTime = 8 * 60;  // 8:00 AM en minutos
+  const endTime = 20 * 60;   // 8:00 PM en minutos
+  const availableTimes = [];
+
+  // Convertir el día seleccionado a formato "YYYY-MM-DD"
+  const datePart = selectedDate.split("T")[0]; // Asumimos que selectedDate ya está en formato "YYYY-MM-DDTHH:mm:ss"
+
+  // Recorremos el rango de 8 AM a 8 PM
+  for (let time = startTime; time + serviceDuration <= endTime; time += serviceDuration) {
+    const hour = Math.floor(time / 60);       // Hora en formato 24 horas
+    const minute = time % 60;                 // Minuto
+
+    // Formateamos la hora y minuto
+    const formattedTime = `${hour < 10 ? '0' + hour : hour}:${minute < 10 ? '0' + minute : minute}`;
+    
+    // Combinar la fecha seleccionada con la hora para obtener el formato "YYYY-MM-DDTHH:mm:ss"
+    const fullDateTime = `${datePart}T${formattedTime}:00`;
+
+    availableTimes.push({ value: fullDateTime, label: formattedTime });
+  }
+
+  return availableTimes;
+}

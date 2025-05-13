@@ -1,15 +1,20 @@
 import { useEffect } from 'react';
 import { Form, Input, Button, Select, DatePicker, InputNumber, Checkbox  } from 'antd';
 import PropTypes from 'prop-types';
+import { Upload } from 'antd';
+import { UploadOutlined } from '@ant-design/icons';
 
+// Añade 'image' al map
 const componentMap = {
   input: Input,
   textarea: Input.TextArea,
   select: Select,
   date: DatePicker,
   number: InputNumber,
-  checkbox: Checkbox, 
+  checkbox: Checkbox,
+  image: Upload, // 🔥 NUEVO
 };
+
 
 const DynamicForm = ({
   inputs,
@@ -20,12 +25,19 @@ const DynamicForm = ({
 }) => {
   const [form] = Form.useForm();
 
-  const handleFinish = async (values) => {
-    const result = await onSubmit(values); 
-    if (result !== false) {
-      form.resetFields(); 
-    }
-  };
+const handleFinish = async (values) => {
+  // Procesar imagen si existe
+  if (values.image && Array.isArray(values.image) && values.image.length > 0) {
+    const fileObj = values.image[0].originFileObj;
+    values.image = fileObj;
+  }
+
+  const result = await onSubmit(values);
+  if (result !== false) {
+    form.resetFields();
+  }
+};
+
   
   useEffect(() => {
     form.setFieldsValue(initialValues);
@@ -49,7 +61,16 @@ const DynamicForm = ({
             rules={field.rules || []}
             valuePropName={field.type === 'checkbox' ? 'checked' : 'value'} 
           >
-            {field.type === 'date' ? (
+            {field.type === 'image' ? (
+                <Upload
+                  listType="picture"
+                  maxCount={1}
+                  beforeUpload={() => false} // evita subida automática
+                  {...field.props}
+                >
+                  <Button icon={<UploadOutlined />}>Subir imagen</Button>
+                </Upload>
+              ) : field.type === 'date' ? (
               <DatePicker
                 placeholder={field.placeholder}
                 {...field.props}

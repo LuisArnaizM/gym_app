@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Tabs } from 'antd';
 import SlotDataList from '../components/SlotDataList';
 import DynamicForm from '../components/DynamicForm';
@@ -7,6 +7,8 @@ import Tables  from '../manager/Global';
 import { userFormInputs, serviceFormInputs, appointmentFormInputs } from '../data/adminForms';
 
 import DataAdapter from '../manager/DataAdapter';
+import DatabaseAPI from '../manager/DatabaseAPI';
+
 
 const formMap = {
   USERS: userFormInputs,
@@ -14,16 +16,46 @@ const formMap = {
   APPOINTMENTS: appointmentFormInputs,
 };
 
-const idMap = {
-  USERS: "user_id",
-  SERVICES: "service_id",
-};
-
 const TabsRenderer = ({ tableId }) => {
-  const formInputs = formMap[tableId] || [];
+  const [formInputs, setFormInputs] = useState([]);
   const [refreshKey, setRefreshKey] = useState(0);
   const [activeTab, setActiveTab] = useState('1');
   const [editData, setEditData] = useState(null);
+
+  useEffect(() => {
+    const loadInputs = async () => {
+      let inputs = formMap[tableId] || [];
+
+      const updatedInputs = await Promise.all(inputs.map(async (field) => {
+        if (field.name === 'service_id') {
+          const res = await DatabaseAPI.getAll(Tables.SERVICES.id);
+          if (res.success) {
+            console.log(res.data);
+            field.options = res.data.results.map(service => ({
+              value: service.id,
+              label: service.name
+            }));
+          }
+        }
+
+        if (field.name === 'user_id') {
+          const res = await DatabaseAPI.getAll(Tables.USERS.id);
+          if (res.success) {
+            field.options = res.data.results.map(user => ({
+              value: user.id,
+              label: user.name
+            }));
+          }
+        }
+
+        return field;
+      }));
+
+      setFormInputs(updatedInputs);
+    };
+
+    loadInputs();
+  }, [tableId]);
 
   const handleSubmit = async (data) => {
     const isEditing = editData; 
