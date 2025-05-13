@@ -59,5 +59,6 @@ class Timetable(Base):
     service_id = Column(Integer, ForeignKey("services.id"), nullable=False)
     day_of_week = Column(Integer, nullable=False) 
     start_time = Column(String(5), nullable=False)  # Hora de inicio en formato HH:MM
+    end_time = Column(String(5), nullable=False)  # Hora de fin en formato HH:MM
 
     service = relationship("Service", back_populates="timetable")

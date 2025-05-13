@@ -22,7 +22,14 @@ def get_db():
         yield db
     finally:
         db.close()
-
+        
+@router.get("/me")
+def read_users_me(current_user: User = Depends(get_current_user)):
+    return {
+        "id": current_user.id,
+        "username": current_user.name,
+        "email": current_user.email, 
+    }
 @router.post("/register", response_model=schemas.User, description="Registra un nuevo usuario.")
 def register_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = get_user_by_identifier(db, user.email)
@@ -92,6 +99,3 @@ def delete(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User not found")
     return {"message": "User deleted successfully"}
 
-@router.get("/me", response_model=User)
-def read_users_me(current_user: User = Depends(get_current_user)):
-    return current_user

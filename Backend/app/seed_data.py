@@ -4,13 +4,12 @@ from app.utils.security import hash_password
 from datetime import datetime, timedelta
 import random
 from decouple import config
-from random import randint, choice
 
 def seed_data(db: Session):
     # Crear usuarios de ejemplo
     if not db.query(User).first():
         users = [
-            # Superusuario con valores del .env
+                        # Superusuario con valores del .env
             User(
                 name=config("SUPERUSER_NAME"),
                 email=config("SUPERUSER_EMAIL"),
@@ -26,7 +25,6 @@ def seed_data(db: Session):
                 password=hash_password("user123"),
                 role="USER",
             ),
-            # Usuario con rol ADMIN
             User(
                 name="Admin User",
                 email="admin_user@example.com",
@@ -34,7 +32,6 @@ def seed_data(db: Session):
                 password=hash_password("admin123"),
                 role="ADMIN",
             ),
-            # Usuario con rol MANAGER
             User(
                 name="Manager User",
                 email="manager@example.com",
@@ -46,19 +43,14 @@ def seed_data(db: Session):
         db.add_all(users)
         db.commit()
 
-    # Crear servicios de ejemplo
+    # Crear servicios específicos
     if not db.query(Service).first():
         services = [
-            Service(
-                name=f"Service {i}",
-                desc=f"Description for service {i}",
-                price=random.uniform(10.0, 100.0),
-                capacity=random.randint(5, 30),
-                duration_hours=random.randint(1, 2),
-                url_image=f"https://example.com/service{i}.jpg",
-                url_profile=f"https://example.com/service{i}-profile.jpg",
-            )
-            for i in range(1, 11)  # Crear 10 servicios
+            Service(name="Yoga", desc="Clases de yoga", price=15.0, capacity=20, duration_hours=1, url_image="https://example.com/yoga.jpg"),
+            Service(name="Pilates", desc="Clases de pilates", price=20.0, capacity=15, duration_hours=1, url_image="https://example.com/pilates.jpg"),
+            Service(name="Zumba", desc="Clases de zumba", price=10.0, capacity=25, duration_hours=1, url_image="https://example.com/zumba.jpg"),
+            Service(name="Karate", desc="Clases de karate", price=25.0, capacity=10, duration_hours=1, url_image="https://example.com/karate.jpg"),
+            Service(name="Piscina", desc="Acceso a la piscina", price=5.0, capacity=30, duration_hours=1, url_image="https://example.com/piscina.jpg"),
         ]
         db.add_all(services)
         db.commit()
@@ -66,32 +58,35 @@ def seed_data(db: Session):
     # Crear horarios (Timetable) de ejemplo
     if not db.query(Timetable).first():
         timetables = []
-        for service_id in range(1, 11):  # Para cada servicio
-            for day_of_week in range(1, 8):  # Para cada día de la semana (1 = Lunes, 7 = Domingo)
-                timetables.append(
-                    Timetable(
-                        service_id=service_id,
-                        day_of_week=day_of_week,
-                        start_time=f"{random.randint(8, 16):02}:00",  # Horarios entre 08:00 y 16:00
+        opening_hour = 8
+        closing_hour = 22
+        services = db.query(Service).all()
+
+        for service in services:
+            for day_of_week in range(1, 8):  # Lunes a Domingo
+                for hour in range(opening_hour, closing_hour):  # Horas de apertura
+                    timetables.append(
+                        Timetable(
+                            service_id=service.id,
+                            day_of_week=day_of_week,
+                            start_time=f"{hour:02}:00",
+                            end_time=f"{hour + 1:02}:00",
+                        )
                     )
-                )
         db.add_all(timetables)
         db.commit()
 
-
-    # Crear citas (Appointments) de ejemplo basadas en los horarios del Timetable
+    # Crear citas (Appointments) basadas en los horarios
     if not db.query(Appointment).first():
         appointments = []
         timetables = db.query(Timetable).all()
         today = datetime.now()
 
         for timetable in timetables:
-            # Calcular la fecha del próximo día correspondiente al day_of_week del Timetable
-            current_weekday = today.weekday() + 1  # weekday() devuelve 0 para lunes, sumamos 1 para que sea compatible con day_of_week
+            current_weekday = today.weekday() + 1
             days_until_timetable = (timetable.day_of_week - current_weekday) % 7
             appointment_date = today + timedelta(days=days_until_timetable)
 
-            # Convertir el horario del Timetable en un datetime para la fecha calculada
             start_hour, start_minute = map(int, timetable.start_time.split(":"))
             start_datetime = appointment_date.replace(
                 hour=start_hour,
@@ -100,13 +95,14 @@ def seed_data(db: Session):
                 microsecond=0
             )
 
-            # Calcular el end_time usando la duración del servicio
-            service = db.query(Service).filter(Service.id == timetable.service_id).first()
-            if not service:
-                continue  # Saltar si el servicio no existe
-            end_datetime = start_datetime + timedelta(hours=service.duration_hours)
+            end_hour, end_minute = map(int, timetable.end_time.split(":"))
+            end_datetime = appointment_date.replace(
+                hour=end_hour,
+                minute=end_minute,
+                second=0,
+                microsecond=0
+            )
 
-            # Crear el Appointment
             appointments.append(
                 Appointment(
                     service_id=timetable.service_id,
@@ -117,15 +113,17 @@ def seed_data(db: Session):
 
         db.add_all(appointments)
         db.commit()
+
     # Crear reservas (Bookings) de ejemplo
     if not db.query(Booking).first():
+        appointments = db.query(Appointment).all()
         bookings = [
             Booking(
-                appointment_id=random.randint(1, len(appointments)),  # Asegúrate de que el ID esté dentro del rango de citas creadas
-                user_id=random.randint(1, 4),  # Asegúrate de que el ID esté dentro del rango de usuarios creados
+                appointment_id=random.choice(appointments).id,
+                user_id=random.randint(1, 3),  # Usuarios creados anteriormente
                 num_attendees=random.randint(1, 5),
             )
-            for i in range(1, 51)  # Crear 50 reservas
+            for _ in range(50)  # Crear 50 reservas
         ]
         db.add_all(bookings)
         db.commit()

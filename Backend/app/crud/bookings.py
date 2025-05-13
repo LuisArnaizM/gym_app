@@ -167,3 +167,9 @@ def create_booking(db: Session, booking: schemas.BookingCreate, user_id: int):
     db.commit()
     db.refresh(db_booking)
     return db_booking
+
+def get_bookings_by_appointment_id(db: Session, appointment_id: int):
+    """
+    Obtiene todos los bookings asociados a un appointment_id.
+    """
+    return db.query(models.Booking).filter(models.Booking.appointment_id == appointment_id).all()
