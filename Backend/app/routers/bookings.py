@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app import schemas
-from app.crud.bookings import create_booking, get_user_bookings, get_booking_by_id, update_booking, delete_booking
+from app.crud.bookings import create_booking, get_bookings_by_appointment_id, get_booking_by_id, update_booking, delete_booking
 from app.database import SessionLocal
 from app.utils.auth import get_current_user
 from app.models import User
@@ -11,6 +11,7 @@ from app.models import UserRole
 from app.utils.auth import require_role
 from app.utils.auth import get_current_user
 from app import models
+from fastapi import Query
 
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
@@ -98,4 +99,30 @@ def delete(
     if not success:
         raise HTTPException(status_code=404, detail="Booking not found")
     return {"message": "Booking deleted successfully"}
+@router.get("/appointment/{appointment_id}", response_model=dict, description="Obtiene todos los bookings para un appointment_id con búsqueda y paginación.")
+def get_bookings_for_appointment(
+    appointment_id: int,
+    page: int = Query(1, ge=1, description="Número de página (por defecto 1)"),
+    page_size: int = Query(10, ge=1, le=100, description="Tamaño de página (por defecto 10, máximo 100)"),
+    db: Session = Depends(get_db),
+    _: User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),  # Solo accesible para ADMIN o MANAGER
+):
+    # Obtener todos los bookings asociados al appointment_id
+    query = db.query(models.Booking).filter(models.Booking.appointment_id == appointment_id)
 
+    # Paginación
+    total = query.count()
+    bookings = query.offset((page - 1) * page_size).limit(page_size).all()
+
+    if not bookings:
+        raise HTTPException(status_code=404, detail="No bookings found for the given appointment ID")
+
+    # Serializar los resultados utilizando el esquema Pydantic
+    serialized_bookings = [schemas.Booking.from_orm(booking) for booking in bookings]
+
+    return {
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "results": serialized_bookings,
+    }

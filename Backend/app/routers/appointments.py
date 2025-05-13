@@ -9,6 +9,8 @@ from app.crud.appointments import (
     update_appointment,
     delete_appointment,
 )
+from sqlalchemy.orm import joinedload
+from app import models
 from app.database import SessionLocal
 
 router = APIRouter(prefix="/appointments", tags=["appointments"])
@@ -26,11 +28,11 @@ def list_appointments(db: Session = Depends(get_db)):
 
 @router.get("/{id}", response_model=schemas.Appointment, description="Obtiene una cita por ID.")
 def read_appointment(id: int, db: Session = Depends(get_db)):
-    appointment = get_appointment_by_id(db, id)
+    # Cargar la cita junto con el servicio asociado
+    appointment = db.query(models.Appointment).options(joinedload(models.Appointment.service)).filter(models.Appointment.id == id).first()
     if not appointment:
         raise HTTPException(status_code=404, detail="Appointment not found")
     return appointment
-
 @router.post("/", response_model=schemas.Appointment, description="Crea una nueva cita.")
 def create_new_appointment(
     appointment: schemas.AppointmentCreate, db: Session = Depends(get_db)

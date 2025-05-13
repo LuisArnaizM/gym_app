@@ -92,6 +92,10 @@ def delete(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="User not found")
     return {"message": "User deleted successfully"}
 
-@router.get("/me", response_model=User)
+@router.get("/me")
 def read_users_me(current_user: User = Depends(get_current_user)):
-    return current_user
+    return {
+        "id": current_user.id,
+        "username": current_user.name,
+        "email": current_user.email, 
+    }

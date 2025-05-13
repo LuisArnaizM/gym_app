@@ -64,7 +64,6 @@ class BookingCreate(BookingBase):
     appointment_id: int
     user_id: int          
     booking_status: Optional[str] = None
-    custom_fields: Optional[str] = None
     num_attendees: int
 
 class BookingUpdate(BaseModel):
@@ -84,6 +83,7 @@ class AppointmentBase(BaseModel):
     service_id: int
     start: datetime
     end: datetime
+    service: Service
 
 class AppointmentCreate(AppointmentBase):
     pass
@@ -102,6 +102,7 @@ class Appointment(AppointmentBase):
 class TimetableBase(BaseModel):
     day_of_week: int  # Día de la semana (1 = Lunes, 7 = Domingo)
     start_time: str  # Hora de inicio en formato HH:MM
+    end_time: str  # Hora de fin en formato HH:MM
 
 class TimetableCreate(TimetableBase):
     service_id: int  # ID del servicio
@@ -109,6 +110,7 @@ class TimetableCreate(TimetableBase):
 class TimetableUpdate(BaseModel):
     day_of_week: Optional[int] = None
     start_time: Optional[str] = None
+    end_time: Optional[str] = None
 
 class Timetable(TimetableBase):
     id: int
