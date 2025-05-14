@@ -33,6 +33,8 @@ class User(Base):
     role = Column(Enum(UserRole), default=UserRole.USER, nullable=False)
     create_time = Column(DateTime, default=datetime.now)
 
+    bookings = relationship("Booking", back_populates="user")
+
 class Booking(Base):
     __tablename__ = "booking"
 
@@ -43,6 +45,7 @@ class Booking(Base):
     num_attendees = Column(Integer, nullable=False)
 
     appointment = relationship("Appointment", back_populates="bookings")
+    user = relationship("User", back_populates="bookings")
 
 class Appointment(Base):
     __tablename__ = "appointments"

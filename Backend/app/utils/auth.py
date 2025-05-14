@@ -21,7 +21,6 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 def create_access_token(data: dict, expires_delta: timedelta = None):
     to_encode = data.copy()
     
-    # Asegurar que sub es string
     if "sub" in to_encode:
         to_encode["sub"] = str(to_encode["sub"])
     

@@ -73,6 +73,7 @@ class Booking(BookingBase):
     id: int
     user_id: int
     create_time: datetime
+    user: User
 
     class Config:
         from_attributes = True

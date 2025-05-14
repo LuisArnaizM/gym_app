@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app import schemas
-from app.crud.bookings import create_booking, get_bookings_by_appointment_id, get_booking_by_id, update_booking, delete_booking
+from app.crud.bookings import create_booking, get_booking_by_id, update_booking, delete_booking
 from app.database import SessionLocal
 from app.utils.auth import get_current_user
 from app.models import User
@@ -12,7 +12,7 @@ from app.utils.auth import require_role
 from app.utils.auth import get_current_user
 from app import models
 from fastapi import Query
-
+from sqlalchemy.orm import joinedload
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
 def get_db():
@@ -33,14 +33,17 @@ def create(
         raise HTTPException(status_code=400, detail=str(e))
 
 # Ruta para obtener todos los bookings (solo para administradores)
+
+
 @router.get("/", response_model=list[schemas.Booking], description="Obtiene todas las reservas. Solo accesible para administradores o managers.")
 def get_all_bookings(
     db: Session = Depends(get_db),
     _: User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),
 ):
-
-    # Obtener todos los bookings
-    bookings = db.query(models.Booking).all()
+    # Obtener todos los bookings con la información del usuario
+    bookings = db.query(models.Booking).options(
+        joinedload(models.Booking.user)  # Cargar la relación con el usuario
+    ).all()
     return bookings
 
 # Ruta para obtener los bookings del usuario actual

@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app import schemas
-from app.crud.services import get_services, create_service, update_service, delete_service, calculate_remaining_capacity
+from app.crud.services import create_service, update_service, delete_service, calculate_remaining_capacity
 from app.database import SessionLocal
 from fastapi.exceptions import HTTPException
 from sqlalchemy.orm.exc import NoResultFound
-from app.utils.auth import get_current_user, require_role
+from app.utils.auth import require_role
 from app.models import User
 from app.utils.enums import UserRole
 from fastapi import Query

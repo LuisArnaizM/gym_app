@@ -3,9 +3,6 @@ from sqlalchemy.orm import Session
 from app import schemas
 from datetime import datetime
 from app.crud.appointments import (
-    get_appointment_by_id,
-    get_all_appointments,
-    create_appointment,
     update_appointment,
     delete_appointment,
 )

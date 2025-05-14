@@ -48,8 +48,8 @@ def create_timetable(db: Session, timetable: schemas.TimetableCreate):
 def get_timetables_by_service(db: Session, service_id: int):
     return db.query(models.Timetable).filter(models.Timetable.service_id == service_id).all()
 
-def update_timetable(db: Session, timetable_id: int, timetable_update: schemas.TimetableUpdate):
-    db_timetable = db.query(models.Timetable).filter(models.Timetable.id == timetable_id).first()
+def update_timetable(db: Session, id: int, timetable_update: schemas.TimetableUpdate):
+    db_timetable = db.query(models.Timetable).filter(models.Timetable.id == id).first()
     if not db_timetable:
         return None
     for key, value in timetable_update.dict(exclude_unset=True).items():
@@ -58,8 +58,8 @@ def update_timetable(db: Session, timetable_id: int, timetable_update: schemas.T
     db.refresh(db_timetable)
     return db_timetable
 
-def delete_timetable(db: Session, timetable_id: int):
-    db_timetable = db.query(models.Timetable).filter(models.Timetable.id == timetable_id).first()
+def delete_timetable(db: Session, id: int):
+    db_timetable = db.query(models.Timetable).filter(models.Timetable.id == id).first()
     if not db_timetable:
         return False
     db.delete(db_timetable)

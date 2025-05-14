@@ -30,25 +30,25 @@ def get_by_service(
 ):
     return get_timetables_by_service(db, service_id)
 
-@router.put("/{timetable_id}", response_model=schemas.Timetable)
+@router.put("/{id}", response_model=schemas.Timetable)
 def update(
-    timetable_id: int,
+    id: int,
     timetable_update: schemas.TimetableUpdate,
     db: Session = Depends(get_db),
     _: models.User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),
 ):
-    updated_timetable = update_timetable(db, timetable_id, timetable_update)
+    updated_timetable = update_timetable(db, id, timetable_update)
     if not updated_timetable:
         raise HTTPException(status_code=404, detail="Timetable not found")
     return updated_timetable
 
-@router.delete("/{timetable_id}", response_model=dict)
+@router.delete("/{id}", response_model=dict)
 def delete(
-    timetable_id: int,
+    id: int,
     db: Session = Depends(get_db),
     _: models.User = Depends(require_role(UserRole.ADMIN, UserRole.MANAGER)),
 ):
-    success = delete_timetable(db, timetable_id)
+    success = delete_timetable(db, id)
     if not success:
         raise HTTPException(status_code=404, detail="Timetable not found")
     return {"message": "Timetable deleted successfully"}
