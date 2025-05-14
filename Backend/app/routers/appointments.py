@@ -25,7 +25,7 @@ def get_db():
 @router.get("/", response_model=dict, description="Obtiene todas las citas registradas con paginación y búsqueda.")
 def list_appointments(
     db: Session = Depends(get_db),
-    page: int = Query(1, ge=1, description="Número de página (por defecto 1)"),
+    page_num: int = Query(1, ge=1, description="Número de página (por defecto 1)"),
     page_size: int = Query(10, ge=1, le=100, description="Tamaño de página (por defecto 10, máximo 100)"),
     search: str = Query(None, description="Nombre del servicio para buscar citas"),
 ):
@@ -43,11 +43,11 @@ def list_appointments(
     total = query.count()
 
     # Aplicar paginación
-    appointments = query.offset((page - 1) * page_size).limit(page_size).all()
+    appointments = query.offset((page_num - 1) * page_size).limit(page_size).all()
 
     return {
         "total": total,
-        "page": page,
+        "page_num": page_num,
         "page_size": page_size,
         "results": [schemas.Appointment.from_orm(appointment) for appointment in appointments],
     }
