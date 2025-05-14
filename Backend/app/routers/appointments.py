@@ -51,7 +51,20 @@ def list_appointments(
         "page_size": page_size,
         "results": [schemas.Appointment.from_orm(appointment) for appointment in appointments],
     }
+@router.get("/{service_id}", response_model=list[schemas.Appointment], description="Obtiene todas las citas asociadas a un servicio por ID.")
+def get_appointments_by_service(
+    service_id: int,
+    db: Session = Depends(get_db),
+):
+    appointments = db.query(models.Appointment).filter(models.Appointment.service_id == service_id).options(
+        joinedload(models.Appointment.service),
+        joinedload(models.Appointment.bookings)
+    ).all()
 
+    if not appointments:
+        raise HTTPException(status_code=404, detail="No appointments found for the given service ID")
+
+    return [schemas.Appointment.from_orm(appointment) for appointment in appointments]
 @router.get("/{id}", response_model=schemas.Appointment, description="Obtiene una cita por ID.")
 def read_appointment(id: int, db: Session = Depends(get_db)):
 
@@ -80,17 +93,3 @@ def delete_existing_appointment(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Appointment not found")
     return {"message": "Appointment deleted successfully"}
 
-@router.get("/{service_id}", response_model=list[schemas.Appointment], description="Obtiene todas las citas asociadas a un servicio por ID.")
-def get_appointments_by_service(
-    service_id: int,
-    db: Session = Depends(get_db),
-):
-    appointments = db.query(models.Appointment).filter(models.Appointment.service_id == service_id).options(
-        joinedload(models.Appointment.service),
-        joinedload(models.Appointment.bookings)
-    ).all()
-
-    if not appointments:
-        raise HTTPException(status_code=404, detail="No appointments found for the given service ID")
-
-    return [schemas.Appointment.from_orm(appointment) for appointment in appointments]
