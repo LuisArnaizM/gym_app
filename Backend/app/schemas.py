@@ -86,6 +86,7 @@ class AppointmentBase(BaseModel):
     end: datetime
     service: Service
     bookings: list[Booking] = []
+    remaining_capacity: Optional[int] = None
 
 class AppointmentCreate(AppointmentBase):
     pass

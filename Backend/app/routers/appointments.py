@@ -51,11 +51,17 @@ def list_appointments(
         "page_size": page_size,
         "results": [schemas.Appointment.from_orm(appointment) for appointment in appointments],
     }
-@router.get("/{service_id}", response_model=list[schemas.Appointment], description="Obtiene todas las citas asociadas a un servicio por ID.")
+@router.get("/{service_id}", response_model=list[schemas.Appointment], description="Obtiene todas las citas asociadas a un servicio por ID, incluyendo la capacidad restante.")
 def get_appointments_by_service(
     service_id: int,
     db: Session = Depends(get_db),
 ):
+    # Obtener el servicio
+    service = db.query(models.Service).filter(models.Service.id == service_id).first()
+    if not service:
+        raise HTTPException(status_code=404, detail="Service not found")
+
+    # Obtener los appointments asociados al servicio
     appointments = db.query(models.Appointment).filter(models.Appointment.service_id == service_id).options(
         joinedload(models.Appointment.service),
         joinedload(models.Appointment.bookings)
@@ -64,7 +70,18 @@ def get_appointments_by_service(
     if not appointments:
         raise HTTPException(status_code=404, detail="No appointments found for the given service ID")
 
-    return [schemas.Appointment.from_orm(appointment) for appointment in appointments]
+    # Añadir la capacidad restante a cada appointment
+    results = []
+    for appointment in appointments:
+        total_attendees = sum(booking.num_attendees for booking in appointment.bookings)
+        remaining_capacity = max(0, service.capacity - total_attendees)
+
+        # Convertir el appointment a un diccionario y añadir la capacidad restante
+        appointment_data = schemas.Appointment.from_orm(appointment).dict()
+        appointment_data["remaining_capacity"] = remaining_capacity
+        results.append(appointment_data)
+
+    return results
 @router.get("/{id}", response_model=schemas.Appointment, description="Obtiene una cita por ID.")
 def read_appointment(id: int, db: Session = Depends(get_db)):
 
