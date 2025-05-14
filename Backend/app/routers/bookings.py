@@ -99,7 +99,7 @@ def delete(
     if not success:
         raise HTTPException(status_code=404, detail="Booking not found")
     return {"message": "Booking deleted successfully"}
-@router.get("/appointment/{appointment_id}", response_model=dict, description="Obtiene todos los bookings para un appointment_id con búsqueda y paginación.")
+@router.get("/{appointment_id}", response_model=dict, description="Obtiene todos los bookings para un appointment_id con búsqueda y paginación.")
 def get_bookings_for_appointment(
     appointment_id: int,
     page: int = Query(1, ge=1, description="Número de página (por defecto 1)"),

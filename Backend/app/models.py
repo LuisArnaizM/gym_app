@@ -42,6 +42,8 @@ class Booking(Base):
     create_time = Column(DateTime(timezone=True), server_default=func.now())
     num_attendees = Column(Integer, nullable=False)
 
+    appointment = relationship("Appointment", back_populates="bookings")
+
 class Appointment(Base):
     __tablename__ = "appointments"
 
@@ -51,6 +53,7 @@ class Appointment(Base):
     end = Column(DateTime, nullable=False)
 
     service = relationship("Service", back_populates="appointments")
+    bookings = relationship("Booking", back_populates="appointment")
 
 class Timetable(Base):
     __tablename__ = "timetable"

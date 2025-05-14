@@ -84,6 +84,7 @@ class AppointmentBase(BaseModel):
     start: datetime
     end: datetime
     service: Service
+    bookings: list[Booking] = []
 
 class AppointmentCreate(AppointmentBase):
     pass
