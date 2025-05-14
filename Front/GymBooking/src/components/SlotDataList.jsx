@@ -25,21 +25,12 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
   }, [page, query, location.pathname]);
 
   const fetchData = async () => {
-    let res = null;
-    if(tableConfig.id == "users" || tableConfig.id == "services")
-      res = await DatabaseAPI.getAllFilter(tableConfig.id, query, page, 10);
-    else
-      res = await DatabaseAPI.getAll(tableConfig.id);
-
-    let dataAPI = res.data;
-    if(tableConfig.id == "users" || tableConfig.id == "services")
-        dataAPI = res.data.results;
-
+    let res = await DatabaseAPI.getAllFilter(tableConfig.id, query, page, 3);
     console.log(res);
     if (res.success) {
-      const adapted = DataAdapter.toSlotData(tableConfig, dataAPI, handleAction);
-      setData(adapted);
-      setTotal(adapted.length); 
+      const { adaptedData, total } = DataAdapter.toSlotData(tableConfig, res.data.results, handleAction, res.data.total);
+      setData(adaptedData);
+      setTotal(total);
     }
     else{
       setData([]);
@@ -107,7 +98,7 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
       <PaginationControl
         current={page}
         total={total}
-        pageSize={10}
+        pageSize={3}
         onChange={(newPage) => setPage(newPage)}
       />
     </div>
@@ -115,8 +106,8 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
 };
 
 SlotDataList.propTypes = {
-  id: PropTypes.string.isRequired, // debe ser una clave de Tables, como 'USERS'
-  filters: PropTypes.array, // ['name', 'date', ...]
+  id: PropTypes.string.isRequired, 
+  filters: PropTypes.array, 
 };
 
 export default SlotDataList;

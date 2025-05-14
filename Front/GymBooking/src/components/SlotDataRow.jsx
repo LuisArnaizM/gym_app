@@ -8,6 +8,17 @@ const SlotDataRow = ({ image, title, subtitle, extraData, actions = [], children
   const [expanded, setExpanded] = useState(false);
   const hasChildren = !!children;
 
+  const renderAvatar = () => {
+    if (image === null) return null;
+    return (
+      <Avatar
+        size={52}
+        src={image || undefined}
+        icon={!image && <UserOutlined />}
+      />
+    );
+  };
+
   return (
     <div className="slot-data-row-wrapper">
       <div className="slot-data-row">
@@ -19,7 +30,7 @@ const SlotDataRow = ({ image, title, subtitle, extraData, actions = [], children
         )}
 
         {/* Imagen */}
-        <Avatar size={52} src={image} icon={!image && <UserOutlined />} />
+        {renderAvatar()}
 
         {/* Texto */}
         <div className="slot-data-row__info">

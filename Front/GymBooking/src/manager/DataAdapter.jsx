@@ -1,19 +1,18 @@
 import { Pencil, Trash2, CirclePlus } from 'lucide-react';
-import {extractDateAndHours} from './utils.js';
+import { extractDateAndHours } from './utils.js';
 import Tables from './Global.js';
 import DatabaseAPI from './DatabaseAPI.js';
 import AlertManager from './AlertManager.js';
 import SlotDataRow from '../components/SlotDataRow';
 
 class DataAdapter {
-  static toSlotData(tableConfig, rawData = [], onAction = () => {}) {
+  static toSlotData(tableConfig, rawData = [], onAction = () => {}, total = 0) {
     const { table, id: idKey } = tableConfig;
-
+    let adaptedData = [];
     switch (table) {
       case Tables.USERS.table:
-        console.log(rawData);
-        return rawData.map((user) => ({
-          image: null,
+        adaptedData = rawData.map((user) => ({
+          image: '',
           title: user.name,
           subtitle: user.email,
           extraData: user.role,
@@ -21,7 +20,7 @@ class DataAdapter {
             {
               icon: <Pencil size={18} />,
               label: 'Editar',
-              onClick: () => onAction('edit', user.id, user,user, idKey),
+              onClick: () => onAction('edit', user.id, user, user, idKey),
             },
             {
               icon: <Trash2 size={18} />,
@@ -30,10 +29,10 @@ class DataAdapter {
             },
           ],
         }));
+        break;
 
       case Tables.SERVICES.table:
-        console.log(rawData);
-        return rawData.map((service) => ({
+        adaptedData = rawData.map((service) => ({
           image: service.url_profile || 'https://via.placeholder.com/48',
           title: service.name,
           subtitle: service.desc,
@@ -42,7 +41,7 @@ class DataAdapter {
             {
               icon: <Pencil size={18} />,
               label: 'Editar',
-              onClick: () => onAction('edit', service.id, service,service, idKey),
+              onClick: () => onAction('edit', service.id, service, service, idKey),
             },
             {
               icon: <Trash2 size={18} />,
@@ -51,91 +50,79 @@ class DataAdapter {
             },
           ],
         }));
+        break;
 
-        case Tables.APPOINTMENTS.table:
-          return rawData.map((appointment) => {
-            // const bookingRows = (appointment.bookings || []).map((booking) => ({
-            //   image: 'https://via.placeholder.com/48',
-            //   title: booking.user_name || `Usuario ${booking.user_id}`,
-            //   subtitle: `Reserva ID ${booking.id}`,
-            //   extraData: booking.status || '',
-            //   actions: [
-            //     {
-            //       icon: <Trash2 size={18} />,
-            //       label: 'Eliminar',
-            //       onClick: () => onAction('delete-booking', booking.id, booking.user_id, null, 'booking_id'),
-            //     },
-            //   ],
-            // }));
-
-            const bookingRows = [
-              {
-                image: 'https://via.placeholder.com/48',
-                title: 'Laura Gómez',
-                subtitle: 'Reserva ID 101',
-                extraData: 'Confirmado',
-                actions: [
+      case Tables.APPOINTMENTS.table:
+        adaptedData = rawData.map((appointment) => {
+          const bookingRows =
+            (appointment.bookings || []).length > 0
+              ? appointment.bookings.map((booking) => ({
+                  image: '',
+                  title: `${booking.user.name}`,
+                  subtitle: `${booking.user.email}`,
+                  extraData: `${booking.num_attendees}`,
+                  actions: [
+                    {
+                      icon: <Trash2 size={18} />,
+                      label: 'Eliminar',
+                      onClick: () =>
+                        onAction('delete-booking', booking.id, booking.user_id, null, 'booking_id'),
+                    },
+                  ],
+                }))
+              : [
                   {
-                    icon: <Trash2 size={18} />,
-                    label: 'Eliminar',
-                    onClick: () => onAction('delete-booking', 101, 12, null, 'booking_id'),
+                    image: null,
+                    title: 'No hay reservas',
+                    subtitle: '',
+                    extraData: '',
+                    actions: [],
                   },
-                ],
+                ];
+
+          const dates = extractDateAndHours(appointment.start, appointment.end);
+
+          return {
+            image: 'https://via.placeholder.com/48',
+            title: `${appointment.service.name}`,
+            subtitle: `${dates.date}  ${dates.startTime}-${dates.endTime}`,
+            extraData: '',
+            actions: [
+              {
+                icon: <CirclePlus size={18} />,
+                label: 'Añadir',
+                onClick: () => onAction('edit', appointment, appointment, appointment, idKey),
               },
               {
-                image: 'https://via.placeholder.com/48',
-                title: 'Carlos Ruiz',
-                subtitle: 'Reserva ID 102',
-                extraData: 'Pendiente',
-                actions: [
-                  {
-                    icon: <Trash2 size={18} />,
-                    label: 'Eliminar',
-                    onClick: () => onAction('delete-booking', 102, 13, null, 'booking_id'),
-                  },
-                ],
+                icon: <Trash2 size={18} />,
+                label: 'Eliminar',
+                onClick: () => onAction('delete', appointment.id, appointment.service_id, null, idKey),
               },
-            ];
-            
-            const dates = extractDateAndHours(appointment.start, appointment.end)
-            return {
-              image: 'https://via.placeholder.com/48',
-              title: `${dates.date}`,
-              subtitle: `${dates.startTime}-${dates.endTime}`,
-              extraData: '',
-              actions: [
-                {
-                  icon: <CirclePlus size={18} />,
-                  label: 'Añadir',
-                  onClick: () => onAction('edit', appointment, appointment, appointment, idKey),
-                },
-                {
-                  icon: <Trash2 size={18} />,
-                  label: 'Eliminar',
-                  onClick: () => onAction('delete', appointment.id, appointment.service_id, null, idKey),
-                },
-              ],
-              children: bookingRows.map((booking, idx) => (
-                <SlotDataRow
-                  key={`booking-${idx}`}
-                  {...booking}
-                />
-              )),
-            };
-          });
+            ],
+            children: bookingRows.map((booking, idx) => (
+              <SlotDataRow key={`booking-${idx}`} {...booking} />
+            )),
+          };
+        });
+        break;
 
       default:
-        return [];
+        adaptedData = [];
     }
+
+    return {
+      adaptedData,
+      total,
+    };
   }
 
   static async insertItem(tableId, data) {
     const res = await DatabaseAPI.insert(tableId, data);
-      if (res.success) {
-        AlertManager.toast('success', res.message);
-      } else {
-        AlertManager.toast('error', res.message);
-      }
+    if (res.success) {
+      AlertManager.toast('success', res.message);
+    } else {
+      AlertManager.toast('error', res.message);
+    }
   }
 
   static openDeleteConfirm(tableId, id, name, onSuccess) {
@@ -146,7 +133,7 @@ class DataAdapter {
         const res = await DatabaseAPI.delete(tableId, id);
         if (res.success) {
           AlertManager.toast('success', res.message);
-          if (onSuccess) onSuccess(); 
+          if (onSuccess) onSuccess();
         } else {
           AlertManager.toast('error', res.message);
         }
@@ -163,7 +150,7 @@ class DataAdapter {
         const res = await DatabaseAPI.update(tableId, id, data);
         if (res.success) {
           AlertManager.toast('success', res.message);
-          if (onSuccess) onSuccess(); 
+          if (onSuccess) onSuccess();
         } else {
           AlertManager.toast('error', res.message);
         }

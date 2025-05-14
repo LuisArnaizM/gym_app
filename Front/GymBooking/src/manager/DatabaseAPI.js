@@ -23,7 +23,7 @@ class DatabaseAPI {
 
   static async getAll(tableId) {
     try {
-      const res = await axios.get(`${urlAPI}/${tableId}?page_num=1&page_size=200`, {
+      const res = await axios.get(`${urlAPI}/${tableId}?page_num=1&page_size=100`, {
         headers: getAuthHeaders(),
       });
       return ApiResponse.success(res.data, `Registros obtenidos de ${tableId}`);
@@ -34,6 +34,8 @@ class DatabaseAPI {
 
   static async getAllFilter(tableId, query = '', page = 1, maxPageSize = 10) {
     try {
+      console.log(tableId, query, page, maxPageSize);
+      console.log(`${urlAPI}/${tableId}?q=${query}&page_num=${page}&page_size=${maxPageSize}`);
       const res = await axios.get(`${urlAPI}/${tableId}?q=${query}&page_num=${page}&page_size=${maxPageSize}`, {
         headers: getAuthHeaders(),
       });
