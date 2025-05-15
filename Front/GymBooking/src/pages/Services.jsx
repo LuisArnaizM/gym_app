@@ -1,4 +1,3 @@
-// src/pages/Services.jsx
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { ServiceCard } from '../components/ServiceCard';
@@ -16,7 +15,6 @@ export const Services = () => {
   const [services, setServices] = useState([]);
   const token = localStorage.getItem('access_token');
 
-  // array con las imágenes locales en el orden deseado
   const localImages = [
     imgCrossfit,
     imgYoga,

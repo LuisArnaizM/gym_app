@@ -1,66 +1,53 @@
-// src/components/ServiceData.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import axios from 'axios';
 import '../styles/Pages/ServiceData.scss';
 import { Heart, Clock, Users } from 'lucide-react';
 
+const API_URL = 'http://127.0.0.1:8000';
+
 export default function ServiceData({ service }) {
   const [showModal, setShowModal] = useState(false);
-  const [userId, setUserId] = useState(null);
   const [selectedApptId, setSelectedApptId] = useState('');
   const [slotOptions, setSlotOptions] = useState([]);
   const [capacityMap, setCapacityMap] = useState({});
 
   const token = localStorage.getItem('access_token');
 
-  // Obtener ID de usuario al montar
-  useEffect(() => {
-    axios
-      .get('http://127.0.0.1:8000/users/me', {
-        headers: { Authorization: `Bearer ${token}` }
-      })
-      .then(res => setUserId(res.data.id))
-      .catch(err => console.error('Error fetching current user:', err));
-  }, [token]);
-
-  // Abrir modal y cargar franjas
   const handleOpen = () => {
     axios
-      .get(`http://127.0.0.1:8000/appointments/${service.id}`, {
+      .get(`${API_URL}/appointments/${service.id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
-      .then(response => {
-        let appts = response.data;
-        if (!Array.isArray(appts)) appts = [appts];
-
+      .then(({ data }) => {
+        let appts = Array.isArray(data) ? data : [data];
         const now = new Date();
+
         const future = appts
           .filter(a => new Date(a.start) > now)
           .sort((a, b) => new Date(a.start) - new Date(b.start));
 
-        const options = [];
+        const options = future.map(a => ({
+          id: a.id,
+          label: (() => {
+            const start = new Date(a.start);
+            const end = new Date(a.end);
+            const dateStr = start.toLocaleDateString('es-ES', {
+              day: '2-digit', month: '2-digit', year: 'numeric'
+            });
+            const startTime = start.toLocaleTimeString('es-ES', {
+              hour: '2-digit', minute: '2-digit'
+            });
+            const endTime = end.toLocaleTimeString('es-ES', {
+              hour: '2-digit', minute: '2-digit'
+            });
+            return `${dateStr} · ${startTime}–${endTime}`;
+          })(),
+          startISO: a.start,
+          remaining: a.remaining_capacity
+        }));
+
         const capMap = {};
-
-        future.forEach(a => {
-          const start = new Date(a.start);
-          const end   = new Date(a.end);
-          const dateStr = start.toLocaleDateString('es-ES', {
-            day: '2-digit', month: '2-digit', year: 'numeric'
-          });
-          const startTime = start.toLocaleTimeString('es-ES', {
-            hour: '2-digit', minute: '2-digit'
-          });
-          const endTime = end.toLocaleTimeString('es-ES', {
-            hour: '2-digit', minute: '2-digit'
-          });
-
-          options.push({
-            id: a.id,
-            label: `${dateStr} · ${startTime}–${endTime}`
-          });
-
-          capMap[a.id] = a.remaining_capacity;
-        });
+        options.forEach(o => { capMap[o.id] = o.remaining; });
 
         setSlotOptions(options);
         setCapacityMap(capMap);
@@ -73,7 +60,7 @@ export default function ServiceData({ service }) {
   };
 
   const handleSelect = e => {
-    setSelectedApptId(e.target.value);
+    setSelectedApptId(Number(e.target.value));
   };
 
   const handleClose = () => {
@@ -85,13 +72,17 @@ export default function ServiceData({ service }) {
 
   const handleSubmit = e => {
     e.preventDefault();
+    const sel = slotOptions.find(o => o.id === selectedApptId);
+    if (!sel) return;
+
     const payload = {
-      user_id: userId,
-      appointment_id: Number(selectedApptId),
+      service_id: service.id,
+      start: sel.startISO,
       num_attendees: 1
     };
+
     axios
-      .post('http://127.0.0.1:8000/bookings/', payload, {
+      .post(`${API_URL}/bookings/`, payload, {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(res => {
