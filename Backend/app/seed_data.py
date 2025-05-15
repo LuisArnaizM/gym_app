@@ -46,12 +46,13 @@ def seed_data(db: Session):
     # Crear servicios específicos
     if not db.query(Service).first():
         services = [
-            Service(name="Yoga", desc="Clases de yoga", price=15.0, capacity=20, duration_hours=1, url_image="https://example.com/yoga.jpg"),
-            Service(name="Pilates", desc="Clases de pilates", price=20.0, capacity=15, duration_hours=1, url_image="https://example.com/pilates.jpg"),
-            Service(name="Zumba", desc="Clases de zumba", price=10.0, capacity=25, duration_hours=1, url_image="https://example.com/zumba.jpg"),
-            Service(name="Karate", desc="Clases de karate", price=25.0, capacity=10, duration_hours=1, url_image="https://example.com/karate.jpg"),
-            Service(name="Piscina", desc="Acceso a la piscina", price=5.0, capacity=30, duration_hours=1, url_image="https://example.com/piscina.jpg"),
-        ]
+            Service(name="CrossFit Funcional", desc="Entrenamientos de alta intensidad enfocados en mejorar fuerza, resistencia y potencia con ejercicios funcionales. Ideal para quienes buscan superarse y mantenerse en forma", price=15.0, capacity=20, duration_hours=1, url_image="https://example.com/crossfit.jpg"),
+            Service(name="Yoga Dinámico", desc="Sesiones fluidas que combinan fuerza, flexibilidad y respiración para mejorar el equilibrio cuerpo-mente. Apto para todos los niveles", price=20.0, capacity=25, duration_hours=1, url_image="https://example.com/yoga.jpg"),
+            Service(name="Boxeo Fitness", desc="Clase intensa y divertida que combina golpes, desplazamientos y ejercicios de tonificación. Mejora tu coordinación, quema calorías y libera estrés", price=10.0, capacity=18, duration_hours=1, url_image="https://example.com/boxeo-fitness.jpg"),
+            Service(name="Zumba", desc="Entrena bailando al ritmo de la música latina y actual. Quema calorías y diviértete con coreografías fáciles y enérgicas", price=25.0, capacity=30, duration_hours=1, url_image="https://example.com/zumba.jpg"),
+            Service(name="Pilates", desc="Entrenamiento de bajo impacto que mejora postura, flexibilidad y fuerza del core mediante ejercicios controlados y precisos", price=5.0, capacity=25, duration_hours=1, url_image="https://example.com/pilates.jpg"),
+            Service(name="Spinning", desc="Entrenamiento cardiovascular sobre bicicleta estática con música motivadora. Mejora tu resistencia, quema calorías y fortalece piernas y glúteos en un ambiente lleno de energía", price=5.0, capacity=20, duration_hours=1, url_image="https://example.com/spinning.jpg"),
+        ]   
         db.add_all(services)
         db.commit()
     # Crear reservas (Bookings) de ejemplo
