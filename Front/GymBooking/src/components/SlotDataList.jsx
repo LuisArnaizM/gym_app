@@ -22,9 +22,13 @@ const SlotDataList = ({ id, onDelete, onEdit}) => {
     fetchData();
   }, [page, location.pathname]);
 
+  useEffect(() => {
+    setPage(1);
+  }, [id]);
+
+
   const fetchData = async () => {
     let res = await DatabaseAPI.getAllFilter(tableConfig.id, page, 10);
-    console.log(res);
     if (res.success) {
       const { adaptedData, total } = DataAdapter.toSlotData(tableConfig, res.data.results, handleAction, res.data.total);
       setData(adaptedData);
@@ -37,7 +41,6 @@ const SlotDataList = ({ id, onDelete, onEdit}) => {
   };
 
   const handleAction = (typeAction, idItem, nameItem, item, tableId) => {
-    console.log(typeAction, idItem, nameItem, item, tableId);
     if (typeAction === 'edit') onEdit(item);
     if (typeAction === 'delete') onDelete(tableId, idItem, nameItem);
   };

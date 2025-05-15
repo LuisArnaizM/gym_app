@@ -34,7 +34,6 @@ class DatabaseAPI {
 
   static async getAllFilter(tableId, page = 1, maxPageSize = 10) {
     try {
-      console.log(tableId, page, maxPageSize);
       console.log(`${urlAPI}/${tableId}?page_num=${page}&page_size=${maxPageSize}`);
       const res = await axios.get(`${urlAPI}/${tableId}?page_num=${page}&page_size=${maxPageSize}`, {
         headers: getAuthHeaders(),

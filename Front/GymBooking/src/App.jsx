@@ -2,15 +2,17 @@ import { Route, Routes } from 'react-router-dom'
 
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import TabsRenderer from './components/TabsRenderer';
+import UserProfile from './components/UserProfile';
 
 import ServiceInfo from './pages/ServiceInfo'
 import Services from './pages/Services'
 import AdminPanel from './pages/AdminPanel'
-import TabsRenderer from './components/TabsRenderer';
 import Home from './pages/Home'
 import About from './pages/About'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
+import NotFound404 from './pages/NotFound404'
 
 import 'antd/dist/reset.css';
 import { Tabs } from 'antd';
@@ -51,6 +53,14 @@ function App() {
             <TabsRenderer tableId="USERS" />
           </AdminPanel>}  
         />
+
+        <Route path="/admin/profile" element={          
+          <AdminPanel title="Datos Usuario" key={location.pathname}>
+            <UserProfile />
+          </AdminPanel>}  
+        />
+
+        <Route path="*" element={<NotFound404 />} />
       </Routes>
       <Footer />
     </>

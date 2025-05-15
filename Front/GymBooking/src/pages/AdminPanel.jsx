@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { HomeIcon } from "lucide-react";
 import { Tooltip } from "antd";
-import { SettingOutlined, LogoutOutlined } from "@ant-design/icons";
+import { UserOutlined, LogoutOutlined } from "@ant-design/icons";
+import { NavLink, Link } from 'react-router-dom';
 
 import { menu, footerMenu } from "../data/adminMenus";
 import SideNav from "../components/SideNav";
@@ -18,7 +19,7 @@ function AdminPanel({ title = "Panel", children }) {
 
   useEffect(() => {
     if (!isAuthenticated()) {
-      //navigate('/login');
+      navigate('/login');
     } else {
       const userData = getUserLoggedData();
       setUser(userData);
@@ -47,12 +48,23 @@ function AdminPanel({ title = "Panel", children }) {
       <div className="admin-panel-content">
         {/* Encabezado del usuario */}
         <div className="dep-row admin-panel-user-row">
-            <UserAvatar
-            title={user?.name}
-            subtitle={user?.email} 
-            size={50}
-            />
+            <Link
+            to={"/admin/profile"}>
+              <UserAvatar
+                title={user?.name}
+                subtitle={user?.email} 
+                size={50}
+              />
+            </Link>
+            
           <div className="user-row-options">
+            <Tooltip title={"Mi Perfil"} placement="bottom">
+              <Link
+              to={"/admin/profile"}
+              >
+                <UserOutlined />
+              </Link>
+            </Tooltip>
             <Tooltip title={"Cerrar Sesión"} placement="bottom">
               <LogoutOutlined onClick={handleLogOut} />
             </Tooltip>

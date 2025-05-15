@@ -1,0 +1,35 @@
+.user-profile-card {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1rem;
+  background-color: #fff;
+
+  .user-profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .user-avatar {
+      margin-right: 16px;
+    }
+
+    .user-name {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .user-email {
+      color: #666;
+    }
+  }
+
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+}
+
+.loading-text {
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 4rem;
+}

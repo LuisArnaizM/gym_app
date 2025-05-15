@@ -53,13 +53,9 @@ const DynamicForm = ({
       ?.options.find((opt) => opt.value === value);
 
     if (!selectedService) return;
-    console.log(selectedService);
-    console.log(selectedService._fullData);
     const duration = selectedService._fullData?.duration_hours;
     const timeOptions = generateTimeSlots(duration * 60);
-    console.log(timeOptions);
     
-    // Clona los inputs y actualiza solo el campo time
     const updatedInputs = localInputs.map((input) => {
       if (input.name === 'time') {
         return {
@@ -74,13 +70,6 @@ const DynamicForm = ({
 
     form.setFieldsValue({ time: undefined });
   };
-
-
-
-  
-  useEffect(() => {
-    form.setFieldsValue(initialValues);
-  }, [initialValues]);
 
   return (
     <Form
@@ -104,7 +93,7 @@ const DynamicForm = ({
                 <Upload
                   listType="picture"
                   maxCount={1}
-                  beforeUpload={() => false} // evita subida automática
+                  beforeUpload={() => false} 
                   {...field.props}
                 >
                   <Button icon={<UploadOutlined />}>Subir imagen</Button>
@@ -120,9 +109,12 @@ const DynamicForm = ({
                 }}
               />
             ) : field.type === 'select' ? (
-              <Select 
-              placeholder={field.placeholder}
-              onChange={field.name === 'service_id' ? handleServiceChange : undefined}>
+              <Select
+                placeholder={field.placeholder}
+                disabled={field.props?.disabled}
+                onChange={field.name === 'service_id' ? handleServiceChange : undefined}
+                {...field.props}
+              >
                 {(field.options || []).map((opt) => (
                   <Select.Option key={opt.value} value={opt.value}>
                     {opt.label}
@@ -155,7 +147,7 @@ DynamicForm.propTypes = {
       type: PropTypes.oneOf(['input', 'textarea', 'select', 'date', 'number']),
       placeholder: PropTypes.string,
       rules: PropTypes.array,
-      options: PropTypes.array, // only for select
+      options: PropTypes.array, 
       props: PropTypes.object,
     })
   ).isRequired,
