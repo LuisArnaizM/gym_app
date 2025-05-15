@@ -11,7 +11,7 @@ import DatabaseAPI from '../manager/DatabaseAPI';
 import DataAdapter from '../manager/DataAdapter';
 
 
-const SlotDataList = ({ id, onDelete, onEdit}) => {
+const SlotDataList = ({ id, onDelete, onEdit, onAdd}) => {
   const tableConfig = Tables[id];
   const [data, setData] = useState([]);
   const [page, setPage] = useState(1);
@@ -43,6 +43,7 @@ const SlotDataList = ({ id, onDelete, onEdit}) => {
   const handleAction = (typeAction, idItem, nameItem, item, tableId) => {
     if (typeAction === 'edit') onEdit(item);
     if (typeAction === 'delete') onDelete(tableId, idItem, nameItem);
+    if (typeAction === 'add') onAdd(tableId, nameItem, item);
   };
 
 

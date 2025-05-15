@@ -21,7 +21,7 @@ export const Login = () => {
     e.preventDefault();
     try {
       await loginUser(email, password);
-      window.location.href = '/admin/dashboard';
+      window.location.href = '/admin/profile';
       //navigate('/admin');
     } catch (err) {
       setError(err.response?.data?.detail || 'Credenciales inválidas');

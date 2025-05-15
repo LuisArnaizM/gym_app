@@ -104,6 +104,13 @@ const TabsRenderer = ({ tableId }) => {
     await DataAdapter.openDeleteConfirm(tableId, id, name, refreshItems);
   };
 
+  const addBooking = async (item) =>{
+    await DataAdapter.insertItem("booking", item);
+      setRefreshKey(prev => prev + 1);
+      setEditData(null);
+      setActiveTab('1');
+  }
+
 
   const items = [
     {
@@ -117,6 +124,7 @@ const TabsRenderer = ({ tableId }) => {
         setEditData(item);
         setActiveTab('2');
       }}
+      onAdd={addBooking}
     />
     ,
     },

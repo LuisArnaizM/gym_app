@@ -21,50 +21,58 @@ import './styles/Variables.scss'
 import './styles/Layouts.scss'
 
 function App() {
+  const userData = JSON.parse(localStorage.getItem('userData'));
+  const isAdmin = userData?.role === 'Admin';
+
+  const adminRoutes = (
+    <>
+      <Route path="/admin/dashboard" element={
+        <AdminPanel title="Dashboard" key={location.pathname}>
+          <Dashboard />
+        </AdminPanel>
+      } />
+      <Route path="/admin/servicios" element={
+        <AdminPanel title="Servicios" key={location.pathname}>
+          <TabsRenderer tableId="SERVICES" />
+        </AdminPanel>
+      } />
+      <Route path="/admin/reservas" element={
+        <AdminPanel title="Reservas" key={location.pathname}>
+          <TabsRenderer tableId="APPOINTMENTS" />
+        </AdminPanel>
+      } />
+      <Route path="/admin/usuarios" element={
+        <AdminPanel title="Usuarios" key={location.pathname}>
+          <TabsRenderer tableId="USERS" />
+        </AdminPanel>
+      } />
+    </>
+  );
 
   return (
     <>
-       <Navbar />
-       <Routes>
+      <Navbar />
+      <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/servicios" element={<Services />} />
-        <Route path="/admin" element={<AdminPanel />} />
         <Route path="/servicios/:id" element={<ServiceInfo />} />
         <Route path="/nosotros" element={<About />} />
         <Route path="/login" element={<Login />} />
 
-        <Route path="/admin/dashboard" element={          
-          <AdminPanel title="Dashboard" key={location.pathname}>
-             <Dashboard/>
-          </AdminPanel>}  
-        />
-        <Route path="/admin/servicios" element={
-          <AdminPanel title="Servicios" key={location.pathname}>
-            <TabsRenderer tableId="SERVICES" />
-          </AdminPanel>}   
-        />
-        <Route path="/admin/reservas" element={          
-          <AdminPanel title="Reservas" key={location.pathname}>
-            <TabsRenderer tableId="APPOINTMENTS" />
-          </AdminPanel>}  
-        />
-        <Route path="/admin/usuarios" element={          
-          <AdminPanel title="Usuarios" key={location.pathname}>
-            <TabsRenderer tableId="USERS" />
-          </AdminPanel>}  
-        />
-
-        <Route path="/admin/profile" element={          
+        <Route path="/admin/profile" element={
           <AdminPanel title="Datos Usuario" key={location.pathname}>
             <UserProfile />
-          </AdminPanel>}  
-        />
+          </AdminPanel>
+        } />
+
+        {isAdmin && adminRoutes}
 
         <Route path="*" element={<NotFound404 />} />
       </Routes>
       <Footer />
     </>
-  )
+  );
 }
+
 
 export default App

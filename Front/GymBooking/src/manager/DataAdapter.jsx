@@ -66,7 +66,7 @@ class DataAdapter {
                       icon: <Trash2 size={18} />,
                       label: 'Eliminar',
                       onClick: () =>
-                        onAction('delete-booking', booking.id, booking.user_id, null, 'booking_id'),
+                        onAction('delete', booking.id, booking.user.name, null, 'booking'),
                     },
                   ],
                 }))
@@ -96,7 +96,7 @@ class DataAdapter {
               {
                 icon: <Trash2 size={18} />,
                 label: 'Eliminar',
-                onClick: () => onAction('delete', appointment.id, appointment.service_id, null, idKey),
+                onClick: () => onAction('delete', appointment.id, appointment.service.name, null, idKey),
               },
             ],
             children: bookingRows.map((booking, idx) => (
