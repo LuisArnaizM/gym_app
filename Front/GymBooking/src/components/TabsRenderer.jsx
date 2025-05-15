@@ -33,7 +33,8 @@ const TabsRenderer = ({ tableId }) => {
             console.log(res.data);
             field.options = res.data.results.map(service => ({
               value: service.id,
-              label: service.name
+              label: service.name,
+              _fullData: service, 
             }));
           }
         }
@@ -43,7 +44,7 @@ const TabsRenderer = ({ tableId }) => {
           if (res.success) {
             field.options = res.data.results.map(user => ({
               value: user.id,
-              label: user.name
+              label: user.name+" - "+user.email
             }));
           }
         }
@@ -100,7 +101,6 @@ const TabsRenderer = ({ tableId }) => {
       children: <SlotDataList 
       key={refreshKey}
       id={tableId}
-      filters={['name']}
       onDelete={handleDelete}
       onEdit={(item) => {
         setEditData(item);

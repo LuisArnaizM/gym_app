@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Form, Input, Button, Select, DatePicker, InputNumber, Checkbox  } from 'antd';
 import PropTypes from 'prop-types';
 import { Upload } from 'antd';
 import { UploadOutlined } from '@ant-design/icons';
+
+import { generateTimeSlots } from '../manager/utils';
 
 // Añade 'image' al map
 const componentMap = {
@@ -12,7 +14,7 @@ const componentMap = {
   date: DatePicker,
   number: InputNumber,
   checkbox: Checkbox,
-  image: Upload, // 🔥 NUEVO
+  image: Upload, 
 };
 
 
@@ -24,19 +26,56 @@ const DynamicForm = ({
   layout = 'vertical',
 }) => {
   const [form] = Form.useForm();
+  const [localInputs, setLocalInputs] = useState(inputs);
 
-const handleFinish = async (values) => {
-  // Procesar imagen si existe
-  if (values.image && Array.isArray(values.image) && values.image.length > 0) {
-    const fileObj = values.image[0].originFileObj;
-    values.image = fileObj;
-  }
+  useEffect(() => {
+    setLocalInputs(inputs);
+    form.setFieldsValue(initialValues);
+  }, [inputs, initialValues]);
 
-  const result = await onSubmit(values);
-  if (result !== false) {
-    form.resetFields();
-  }
-};
+
+  const handleFinish = async (values) => {
+    // Procesar imagen si existe
+    if (values.image && Array.isArray(values.image) && values.image.length > 0) {
+      const fileObj = values.image[0].originFileObj;
+      values.image = fileObj;
+    }
+
+    const result = await onSubmit(values);
+    if (result !== false) {
+      form.resetFields();
+    }
+  };
+
+  const handleServiceChange = (value) => {
+    const selectedService = localInputs
+      .find((f) => f.name === 'service_id')
+      ?.options.find((opt) => opt.value === value);
+
+    if (!selectedService) return;
+    console.log(selectedService);
+    console.log(selectedService._fullData);
+    const duration = selectedService._fullData?.duration_hours;
+    const timeOptions = generateTimeSlots(duration * 60);
+    console.log(timeOptions);
+    
+    // Clona los inputs y actualiza solo el campo time
+    const updatedInputs = localInputs.map((input) => {
+      if (input.name === 'time') {
+        return {
+          ...input,
+          options: timeOptions,
+        };
+      }
+      return input;
+    });
+
+    setLocalInputs(updatedInputs);
+
+    form.setFieldsValue({ time: undefined });
+  };
+
+
 
   
   useEffect(() => {
@@ -50,7 +89,7 @@ const handleFinish = async (values) => {
       initialValues={initialValues}
       onFinish={handleFinish}
     >
-      {inputs.map((field) => {
+      {localInputs.map((field) => {
         const Component = componentMap[field.type] || Input;
 
         return (
@@ -81,7 +120,9 @@ const handleFinish = async (values) => {
                 }}
               />
             ) : field.type === 'select' ? (
-              <Select placeholder={field.placeholder}>
+              <Select 
+              placeholder={field.placeholder}
+              onChange={field.name === 'service_id' ? handleServiceChange : undefined}>
                 {(field.options || []).map((opt) => (
                   <Select.Option key={opt.value} value={opt.value}>
                     {opt.label}

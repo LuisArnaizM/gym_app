@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useLocation } from 'react-router-dom';
 
-import NameSearchFilter from './NameSearchFilter';
 import PaginationControl from './PaginationControl';
 import SlotDataRow from './SlotDataRow';
 import '../styles/Components/SlotDataList.scss';
@@ -12,20 +11,19 @@ import DatabaseAPI from '../manager/DatabaseAPI';
 import DataAdapter from '../manager/DataAdapter';
 
 
-const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
+const SlotDataList = ({ id, onDelete, onEdit}) => {
   const tableConfig = Tables[id];
   const [data, setData] = useState([]);
-  const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
 
   const location = useLocation(); 
   useEffect(() => {
     fetchData();
-  }, [page, query, location.pathname]);
+  }, [page, location.pathname]);
 
   const fetchData = async () => {
-    let res = await DatabaseAPI.getAllFilter(tableConfig.id, query, page, 3);
+    let res = await DatabaseAPI.getAllFilter(tableConfig.id, page, 10);
     console.log(res);
     if (res.success) {
       const { adaptedData, total } = DataAdapter.toSlotData(tableConfig, res.data.results, handleAction, res.data.total);
@@ -44,15 +42,10 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
     if (typeAction === 'delete') onDelete(tableId, idItem, nameItem);
   };
 
-  const handleSearch = (value) => {
-    console.log("Buscando...");
-    setQuery(value);
-    setPage(1);
-  };
 
   useEffect(() => {
     fetchData();
-  }, [page, query]);
+  }, [page]);
 
   return (
     <div>
@@ -66,10 +59,6 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
           marginBottom: '1rem',
         }}
       >
-        {filters.includes('name') && (
-          <NameSearchFilter onSearch={handleSearch} placeholder="Buscar por nombre" />
-        )}
-        {/* Puedes agregar más filtros aquí si los implementas */}
       </div>
 
       <div className="slot-data-list">
@@ -98,7 +87,7 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
       <PaginationControl
         current={page}
         total={total}
-        pageSize={3}
+        pageSize={10}
         onChange={(newPage) => setPage(newPage)}
       />
     </div>
@@ -107,7 +96,6 @@ const SlotDataList = ({ id, filters = [], onDelete, onEdit}) => {
 
 SlotDataList.propTypes = {
   id: PropTypes.string.isRequired, 
-  filters: PropTypes.array, 
 };
 
 export default SlotDataList;

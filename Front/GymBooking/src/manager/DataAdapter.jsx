@@ -60,7 +60,7 @@ class DataAdapter {
                   image: '',
                   title: `${booking.user.name}`,
                   subtitle: `${booking.user.email}`,
-                  extraData: `${booking.num_attendees}`,
+                  extraData: `${booking.num_attendees} Asistentes`,
                   actions: [
                     {
                       icon: <Trash2 size={18} />,
@@ -86,7 +86,7 @@ class DataAdapter {
             image: 'https://via.placeholder.com/48',
             title: `${appointment.service.name}`,
             subtitle: `${dates.date}  ${dates.startTime}-${dates.endTime}`,
-            extraData: '',
+            extraData: `${appointment.bookings.length} Reservas`,
             actions: [
               {
                 icon: <CirclePlus size={18} />,

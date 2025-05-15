@@ -44,3 +44,29 @@ export function getAvailableTimes(serviceDuration, selectedDate) {
 
   return availableTimes;
 }
+
+export const generateTimeSlots = (durationMinutes) => {
+  const slots = [];
+  const startHour = 8;
+  const endHour = 20;
+
+  let current = new Date();
+  current.setHours(startHour, 0, 0, 0);
+
+  while (current.getHours() < endHour) {
+    const end = new Date(current.getTime() + durationMinutes * 60 * 1000);
+    if (end.getHours() > endHour || (end.getHours() === endHour && end.getMinutes() > 0)) break;
+
+    const format = (date) => date.toTimeString().slice(0, 5); // "HH:MM"
+    slots.push({
+      label: `${format(current)} - ${format(end)}`,
+      value: format(current),
+    });
+
+    // avanzar el cursor en bloques del mismo tamaño que la duración
+    current = new Date(current.getTime() + durationMinutes * 60 * 1000);
+  }
+
+  return slots;
+};
+
