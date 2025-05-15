@@ -46,7 +46,7 @@ export const Navbar = () => {
             </Link>
           ) : (
             <Link to="/login">
-              <button className="login-btn">Inicia Sesión</button>
+              <button className="button button-primary">Inicia Sesión</button>
             </Link>
           )}
         </div>

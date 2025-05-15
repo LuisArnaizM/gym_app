@@ -16,19 +16,19 @@ export default function Footer() {
             </div>
             <div className="footer-nav">
                 <div className="footer-column">
-                    <p className="footer-topic">Home</p>
-                    <Link to="#">Inicio</Link>
+                    <p className="footer-topic">HOME</p>
+                    <Link to="#">INICIO</Link>
                 </div>
                 <div className="footer-column">
-                    <p className="footer-topic">Servicios</p>
-                    <Link to="#">Pilates</Link>
-                    <Link to="#">Zumba</Link>
-                    <Link to="#">Karate</Link>
+                    <p className="footer-topic">SERVICIOS</p>
+                    <Link to="#">PILATES</Link>
+                    <Link to="#">ZUMBA</Link>
+                    <Link to="#">KARATE</Link>
                 </div>
                 <div className="footer-column">
-                    <p className="footer-topic">Nosotros</p>
-                    <Link to="#">Mas informacion</Link>
-                    <Link to="#">Contacto</Link>
+                    <p className="footer-topic">NOSOTROS</p>
+                    <Link to="#">MÁS INFORMACIÓN</Link>
+                    <Link to="#">CONTACTO</Link>
                 </div>
             </div>
         </div>

@@ -48,7 +48,7 @@ export const Login = () => {
               required
             />
 
-            <button type="submit">Iniciar Sesión</button>
+            <button className='button button-primary' type="submit">Iniciar Sesión</button>
         </form>
         {error && <p className="error">{error}</p>}
     </div>

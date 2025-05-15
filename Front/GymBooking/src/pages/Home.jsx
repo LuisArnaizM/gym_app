@@ -20,10 +20,10 @@ export const Home = () => {
             <div className="info-header-top">
               <h2>¿QUÉ TE OFRECEMOS?</h2>
               <div className="buttons-group">
-                <Link to="/nosotros" className="contact-button">
+                <Link to="/nosotros" className="button button-primary-outline">
                   Contáctanos
                 </Link>
-                <Link to="/servicios" className="more-info-button">
+                <Link to="/servicios" className="button button-primary">
                   Saber más
                 </Link>
               </div>
