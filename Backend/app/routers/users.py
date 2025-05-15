@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from app import schemas, models
-from app.crud.users import get_user_by_identifier, create_user, get_user_by_id, update_user, delete_user
+from app.crud.users import get_user_by_identifier, create_user, update_user, delete_user
 from app.database import SessionLocal
-from app.utils.auth import create_access_token, get_user_from_token
+from app.utils.auth import create_access_token
 from app.utils.security import verify_password
 from datetime import timedelta
 from sqlalchemy.orm.exc import NoResultFound

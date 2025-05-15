@@ -16,7 +16,6 @@ class Service(Base):
     price = Column(DECIMAL(10, 2), nullable=False)
     capacity = Column(Integer)
     duration_hours = Column(Integer, nullable=False)
-    url_image = Column(Text)
     url_profile = Column(Text)
 
     appointments = relationship("Appointment", back_populates="service")
