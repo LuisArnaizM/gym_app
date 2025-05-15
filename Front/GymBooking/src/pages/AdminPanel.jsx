@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { HomeIcon } from "lucide-react";
 import { Tooltip } from "antd";
-import { SettingOutlined, LogoutOutlined } from "@ant-design/icons";
+import { UserOutlined, LogoutOutlined } from "@ant-design/icons";
+import { NavLink, Link } from 'react-router-dom';
 
 import { menu, footerMenu } from "../data/adminMenus";
 import SideNav from "../components/SideNav";
@@ -12,18 +13,26 @@ import { logoutUser, isAuthenticated, getUserLoggedData } from "../manager/UserC
 
 import "../styles/Pages/AdminPanel.scss";
 
-function AdminPanel({ title = "Panel", children }) {
- const navigate = useNavigate();
- const [user, setUser] = useState(null);
+
+const AdminPanel = ({ title = "Panel", children }) => {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [menuItems, setMenuItems] = useState([]);
 
   useEffect(() => {
     if (!isAuthenticated()) {
-      //navigate('/login');
+      navigate('/login');
     } else {
       const userData = getUserLoggedData();
       setUser(userData);
+
+      const isAdmin = userData?.role === 'Admin';
+      setMenuItems(isAdmin ? menu : [
+        { label: "Mi Perfil", icon: <UserOutlined />, path: '/admin/profile' }
+      ]);
     }
   }, []);
+
 
   const handleLogOut = () => {
     AlertManager.confirm({
@@ -39,7 +48,7 @@ function AdminPanel({ title = "Panel", children }) {
     <div className="admin-panel">
       <SideNav
         logo={<HomeIcon size={27} strokeWidth={2.25} />}
-        menuItems={menu}
+        menuItems={menuItems}
         menuFooterItems={footerMenu}
         onLogOut={handleLogOut}
       />
@@ -47,12 +56,23 @@ function AdminPanel({ title = "Panel", children }) {
       <div className="admin-panel-content">
         {/* Encabezado del usuario */}
         <div className="dep-row admin-panel-user-row">
-            <UserAvatar
-            title={user?.name}
-            subtitle={user?.email} 
-            size={50}
-            />
+            <Link
+            to={"/admin/profile"}>
+              <UserAvatar
+                title={user?.name}
+                subtitle={user?.email} 
+                size={50}
+              />
+            </Link>
+            
           <div className="user-row-options">
+            <Tooltip title={"Mi Perfil"} placement="bottom">
+              <Link
+              to={"/admin/profile"}
+              >
+                <UserOutlined />
+              </Link>
+            </Tooltip>
             <Tooltip title={"Cerrar Sesión"} placement="bottom">
               <LogoutOutlined onClick={handleLogOut} />
             </Tooltip>

@@ -56,8 +56,8 @@ export const Services = () => {
           <div className="service-title">
             <h2>CONOCE NUESTRO PROGRAMA</h2>
             <div className="service-buttons">
-              <button className="contact-button">Contáctanos</button>
-              <button className="more-info-button">Saber más</button>
+              <button className='button button-primary-outline'> Contáctanos</button>
+              <button className='button button-primary'> Saber más </button>
             </div>
           </div>
 

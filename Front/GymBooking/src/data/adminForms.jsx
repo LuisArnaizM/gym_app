@@ -79,33 +79,15 @@ export const userFormInputs = [
       type: 'date',
       placeholder: 'Selecciona el dia',
       rules: [{ required: true, message: 'Es necesario inserar el día' }],
-      availableDates: ['2025-05-10', '2025-05-12', '2025-05-15'],
     },
     {
       name: 'time',
       label: 'Horarios',
       type: 'select',
       placeholder: 'Selecciona la hora',
-      options: [
-        { value: 'User', label: 'Usuario' },
-        { value: 'Admin', label: 'Admin' },
-        { value: 'Manager', label: 'Manager' }
-      ],
+      options: [],
       rules: [{ required: true, message: 'La hora es obligatoria' }],
-    },
-    {
-      name: 'booking_status',
-      label: 'Status',
-      type: 'select',
-      placeholder: 'Selecciona el Servicio',
-      options: [
-        { value: 'Aprobada', label: 'Aprobada' },
-        { value: 'Pendiente', label: 'Pendiente' },
-        { value: 'Cancelada', label: 'Cancelada' }
-      ],
-      rules: [{ required: true, message: 'El estado es obligatorio' }],
-    },
-    
+    }
   ];
 
 
@@ -144,15 +126,6 @@ export const serviceFormInputs = [
     type: 'number',
     props: { min: 1 },
     rules: [{ required: true, message: 'La duración es obligatoria' }],
-  },
-  {
-    name: 'url_image',
-    label: 'Imágen de servicio',
-    type: 'image',
-    rules: [{ required: true, message: 'La imagen es obligatoria' }],
-    props: {
-      accept: 'image/*'
-    }
   },
   {
     name: 'url_profile',

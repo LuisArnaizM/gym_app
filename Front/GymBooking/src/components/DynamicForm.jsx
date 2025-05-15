@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Form, Input, Button, Select, DatePicker, InputNumber, Checkbox  } from 'antd';
 import PropTypes from 'prop-types';
 import { Upload } from 'antd';
 import { UploadOutlined } from '@ant-design/icons';
+
+import { generateTimeSlots } from '../manager/utils';
 
 // Añade 'image' al map
 const componentMap = {
@@ -12,7 +14,7 @@ const componentMap = {
   date: DatePicker,
   number: InputNumber,
   checkbox: Checkbox,
-  image: Upload, // 🔥 NUEVO
+  image: Upload, 
 };
 
 
@@ -24,24 +26,50 @@ const DynamicForm = ({
   layout = 'vertical',
 }) => {
   const [form] = Form.useForm();
+  const [localInputs, setLocalInputs] = useState(inputs);
 
-const handleFinish = async (values) => {
-  // Procesar imagen si existe
-  if (values.image && Array.isArray(values.image) && values.image.length > 0) {
-    const fileObj = values.image[0].originFileObj;
-    values.image = fileObj;
-  }
-
-  const result = await onSubmit(values);
-  if (result !== false) {
-    form.resetFields();
-  }
-};
-
-  
   useEffect(() => {
+    setLocalInputs(inputs);
     form.setFieldsValue(initialValues);
-  }, [initialValues]);
+  }, [inputs, initialValues]);
+
+
+  const handleFinish = async (values) => {
+    // Procesar imagen si existe
+    if (values.image && Array.isArray(values.image) && values.image.length > 0) {
+      const fileObj = values.image[0].originFileObj;
+      values.image = fileObj;
+    }
+
+    const result = await onSubmit(values);
+    if (result !== false) {
+      form.resetFields();
+    }
+  };
+
+  const handleServiceChange = (value) => {
+    const selectedService = localInputs
+      .find((f) => f.name === 'service_id')
+      ?.options.find((opt) => opt.value === value);
+
+    if (!selectedService) return;
+    const duration = selectedService._fullData?.duration_hours;
+    const timeOptions = generateTimeSlots(duration * 60);
+    
+    const updatedInputs = localInputs.map((input) => {
+      if (input.name === 'time') {
+        return {
+          ...input,
+          options: timeOptions,
+        };
+      }
+      return input;
+    });
+
+    setLocalInputs(updatedInputs);
+
+    form.setFieldsValue({ time: undefined });
+  };
 
   return (
     <Form
@@ -50,7 +78,7 @@ const handleFinish = async (values) => {
       initialValues={initialValues}
       onFinish={handleFinish}
     >
-      {inputs.map((field) => {
+      {localInputs.map((field) => {
         const Component = componentMap[field.type] || Input;
 
         return (
@@ -65,7 +93,7 @@ const handleFinish = async (values) => {
                 <Upload
                   listType="picture"
                   maxCount={1}
-                  beforeUpload={() => false} // evita subida automática
+                  beforeUpload={() => false} 
                   {...field.props}
                 >
                   <Button icon={<UploadOutlined />}>Subir imagen</Button>
@@ -81,7 +109,12 @@ const handleFinish = async (values) => {
                 }}
               />
             ) : field.type === 'select' ? (
-              <Select placeholder={field.placeholder}>
+              <Select
+                placeholder={field.placeholder}
+                disabled={field.props?.disabled}
+                onChange={field.name === 'service_id' ? handleServiceChange : undefined}
+                {...field.props}
+              >
                 {(field.options || []).map((opt) => (
                   <Select.Option key={opt.value} value={opt.value}>
                     {opt.label}
@@ -114,7 +147,7 @@ DynamicForm.propTypes = {
       type: PropTypes.oneOf(['input', 'textarea', 'select', 'date', 'number']),
       placeholder: PropTypes.string,
       rules: PropTypes.array,
-      options: PropTypes.array, // only for select
+      options: PropTypes.array, 
       props: PropTypes.object,
     })
   ).isRequired,

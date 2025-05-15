@@ -55,66 +55,6 @@ def seed_data(db: Session):
         ]   
         db.add_all(services)
         db.commit()
-
-    # Crear horarios (Timetable) de ejemplo
-    if not db.query(Timetable).first():
-        timetables = []
-        opening_hour = 8
-        closing_hour = 22
-        services = db.query(Service).all()
-
-        for service in services:
-            for day_of_week in range(1, 8):  # Lunes a Domingo
-                for hour in range(opening_hour, closing_hour):  # Horas de apertura
-                    timetables.append(
-                        Timetable(
-                            service_id=service.id,
-                            day_of_week=day_of_week,
-                            start_time=f"{hour:02}:00",
-                            end_time=f"{hour + 1:02}:00",
-                        )
-                    )
-        db.add_all(timetables)
-        db.commit()
-
-    # Crear citas (Appointments) basadas en los horarios
-    if not db.query(Appointment).first():
-        appointments = []
-        timetables = db.query(Timetable).all()
-        today = datetime.now()
-
-        for timetable in timetables:
-            current_weekday = today.weekday() + 1
-            days_until_timetable = (timetable.day_of_week - current_weekday) % 7
-            appointment_date = today + timedelta(days=days_until_timetable)
-
-            start_hour, start_minute = map(int, timetable.start_time.split(":"))
-            start_datetime = appointment_date.replace(
-                hour=start_hour,
-                minute=start_minute,
-                second=0,
-                microsecond=0
-            )
-
-            end_hour, end_minute = map(int, timetable.end_time.split(":"))
-            end_datetime = appointment_date.replace(
-                hour=end_hour,
-                minute=end_minute,
-                second=0,
-                microsecond=0
-            )
-
-            appointments.append(
-                Appointment(
-                    service_id=timetable.service_id,
-                    start=start_datetime,
-                    end=end_datetime,
-                )
-            )
-
-        db.add_all(appointments)
-        db.commit()
-
     # Crear reservas (Bookings) de ejemplo
     if not db.query(Booking).first():
         appointments = db.query(Appointment).all()

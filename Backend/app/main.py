@@ -15,14 +15,11 @@ app = FastAPI(
     description="API para gestión de un gimnasio",
     version="1.0.0"
 )
-# Configuración de CORS
-origins = [
-    "http://localhost:5173",  # Origen del frontend
-]
+
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,  # Permitir estos orígenes
+    allow_origins=["*"],  # Permitir estos orígenes
     allow_credentials=True,  # Permitir cookies y credenciales
     allow_methods=["*"],  # Permitir todos los métodos HTTP
     allow_headers=["*"],  # Permitir todos los encabezados

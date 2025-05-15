@@ -32,11 +32,10 @@ class DatabaseAPI {
     }
   }
 
-  static async getAllFilter(tableId, query = '', page = 1, maxPageSize = 10) {
+  static async getAllFilter(tableId, page = 1, maxPageSize = 10) {
     try {
-      console.log(tableId, query, page, maxPageSize);
-      console.log(`${urlAPI}/${tableId}?q=${query}&page_num=${page}&page_size=${maxPageSize}`);
-      const res = await axios.get(`${urlAPI}/${tableId}?q=${query}&page_num=${page}&page_size=${maxPageSize}`, {
+      console.log(`${urlAPI}/${tableId}?page_num=${page}&page_size=${maxPageSize}`);
+      const res = await axios.get(`${urlAPI}/${tableId}?page_num=${page}&page_size=${maxPageSize}`, {
         headers: getAuthHeaders(),
       });
       return ApiResponse.success(res.data, `Registros obtenidos de ${tableId}`);

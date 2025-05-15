@@ -38,7 +38,7 @@ export const Navbar = () => {
         {/* LOGIN o AVATAR (siempre visible a la derecha) */}
         <div className="nav-user">
           {isAuthenticated() ? (
-            <Link to="/admin/dashboard">
+            <Link to="/admin/profile">
               <UserAvatar 
                 title={user?.name}
                 subtitle={user?.email} 
@@ -46,7 +46,7 @@ export const Navbar = () => {
             </Link>
           ) : (
             <Link to="/login">
-              <button className="login-btn">Inicia Sesión</button>
+              <button className="button button-primary">Inicia Sesión</button>
             </Link>
           )}
         </div>

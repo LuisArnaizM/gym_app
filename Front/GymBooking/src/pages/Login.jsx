@@ -21,7 +21,7 @@ export const Login = () => {
     e.preventDefault();
     try {
       await loginUser(email, password);
-      window.location.href = '/admin/dashboard';
+      window.location.href = '/admin/profile';
       //navigate('/admin');
     } catch (err) {
       setError(err.response?.data?.detail || 'Credenciales inválidas');
@@ -48,7 +48,7 @@ export const Login = () => {
               required
             />
 
-            <button type="submit">Iniciar Sesión</button>
+            <button className='button button-primary' type="submit">Iniciar Sesión</button>
         </form>
         {error && <p className="error">{error}</p>}
     </div>

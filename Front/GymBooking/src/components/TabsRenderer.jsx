@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Tabs } from 'antd';
+import { useLocation } from 'react-router-dom';
+
+
 import SlotDataList from '../components/SlotDataList';
 import DynamicForm from '../components/DynamicForm';
-
 import Tables  from '../manager/Global';
 import { userFormInputs, serviceFormInputs, appointmentFormInputs } from '../data/adminForms';
-
+import {adaptAppointmentInitialValues} from '../manager/utils';
 import DataAdapter from '../manager/DataAdapter';
 import DatabaseAPI from '../manager/DatabaseAPI';
 
@@ -23,17 +25,17 @@ const TabsRenderer = ({ tableId }) => {
   const [editData, setEditData] = useState(null);
 
   useEffect(() => {
-    const loadInputs = async () => {
-      let inputs = formMap[tableId] || [];
+    const loadInputs = async () => {       
+      let inputs = JSON.parse(JSON.stringify(formMap[tableId] || []));
 
       const updatedInputs = await Promise.all(inputs.map(async (field) => {
         if (field.name === 'service_id') {
           const res = await DatabaseAPI.getAll(Tables.SERVICES.id);
           if (res.success) {
-            console.log(res.data);
             field.options = res.data.results.map(service => ({
               value: service.id,
-              label: service.name
+              label: service.name,
+              _fullData: service,
             }));
           }
         }
@@ -43,9 +45,13 @@ const TabsRenderer = ({ tableId }) => {
           if (res.success) {
             field.options = res.data.results.map(user => ({
               value: user.id,
-              label: user.name
+              label: `${user.name} - ${user.email}`,
             }));
           }
+        }
+
+        if (tableId === 'APPOINTMENTS' && editData && !['user_id'].includes(field.name)) {
+          field.props = { ...field.props, disabled: true };
         }
 
         return field;
@@ -55,14 +61,20 @@ const TabsRenderer = ({ tableId }) => {
     };
 
     loadInputs();
-  }, [tableId]);
+  }, [tableId, editData]); 
+
+  const location = useLocation();
+  useEffect(() => {
+    setEditData(null);    
+    setActiveTab('1');        
+    setRefreshKey(prev => prev + 1);  
+  }, [location.pathname]);
+
+
 
   const handleSubmit = async (data) => {
     const isEditing = editData; 
     const recordId = editData?.id;
-    console.log(editData);
-    console.log(isEditing);
-    console.log(recordId);
 
     if (isEditing) {
       await DataAdapter.openUpdateConfirm(
@@ -92,6 +104,13 @@ const TabsRenderer = ({ tableId }) => {
     await DataAdapter.openDeleteConfirm(tableId, id, name, refreshItems);
   };
 
+  const addBooking = async (item) =>{
+    await DataAdapter.insertItem("booking", item);
+      setRefreshKey(prev => prev + 1);
+      setEditData(null);
+      setActiveTab('1');
+  }
+
 
   const items = [
     {
@@ -100,12 +119,12 @@ const TabsRenderer = ({ tableId }) => {
       children: <SlotDataList 
       key={refreshKey}
       id={tableId}
-      filters={['name']}
       onDelete={handleDelete}
       onEdit={(item) => {
         setEditData(item);
         setActiveTab('2');
       }}
+      onAdd={addBooking}
     />
     ,
     },
@@ -117,7 +136,11 @@ const TabsRenderer = ({ tableId }) => {
           key={editData ? editData.id || 'edit' : 'new'} 
           inputs={formInputs}
           onSubmit={handleSubmit} 
-          initialValues={editData}
+          initialValues={
+            tableId === 'APPOINTMENTS'
+              ? adaptAppointmentInitialValues(editData)
+              : editData
+          }
         />
       ),
     },

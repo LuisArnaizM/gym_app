@@ -19,7 +19,7 @@ class ServiceBase(BaseModel):
     price: float
     capacity: Optional[int]
     duration_hours: int
-    url_image: Optional[str]
+
     url_profile: Optional[str]
 
 class ServiceCreate(ServiceBase):
@@ -57,14 +57,12 @@ class User(UserBase):
 # Bookings
 
 class BookingBase(BaseModel):
-    appointment_id: int
     num_attendees: int
 
 class BookingCreate(BookingBase):
-    appointment_id: int
-    user_id: int          
-    booking_status: Optional[str] = None
-    num_attendees: int
+    service_id: int  # ID del servicio
+    start: datetime  # Fecha y hora de inicio de la reserva
+    num_attendees: int  # Número de asistentes
 
 class BookingUpdate(BaseModel):
     num_attendees: Optional[int] = None
@@ -77,7 +75,6 @@ class Booking(BookingBase):
 
     class Config:
         from_attributes = True
-
 # class Appointment
 
 class AppointmentBase(BaseModel):
