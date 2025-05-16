@@ -112,8 +112,9 @@
       grid-column: auto;
       grid-row: auto;
     }
-
+    
     .image-block {
+      display: none;
       order: 0;
       margin-bottom: 2rem;
     }
