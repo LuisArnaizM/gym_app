@@ -47,7 +47,6 @@ export const loginUser = async (email, password) => {
   }
 };
 
-
 const saveUserData = async (emailUser) => {
   try {
     const res = await fetch(`http://localhost:8000/users/by-email/${emailUser}`);
@@ -65,15 +64,11 @@ const saveUserData = async (emailUser) => {
   }
 };
 
-
-
-
 export const logoutUser = () => {
   localStorage.removeItem('access_token');
   localStorage.removeItem('userData');
   delete api.defaults.headers.common['Authorization'];
 };
-
 
 export const isAuthenticated = () => {
   return Boolean(localStorage.getItem('access_token'));

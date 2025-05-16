@@ -57,12 +57,16 @@
                 text-align: center;
                 gap:0.35rem;
 
-                .footer-topic{
-                    font-weight: bold;
-                    color: rgb(196, 11, 11);
-                    font-size: large;
-                    margin-bottom: 0.5rem;
+                .footer-topic {
+                display: flex;
+                align-items: center;
+                gap: 0.2rem;
+                font-weight: bold;
+                color: rgb(196, 11, 11);
+                font-size: large;
+                margin-bottom: 0.5rem;
                 }
+
 
                 a{
                     color: white;
@@ -119,6 +123,11 @@
             .footer-nav{
                 justify-content: center !important;
                 padding: 1rem 0;
+            }
+        }
+        .footer-topic{
+            svg{
+                display: none;
             }
         }
     }
