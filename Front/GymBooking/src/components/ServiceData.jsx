@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import '../styles/Pages/ServiceData.scss';
+import AlertManager from '../manager/AlertManager';
 import { Heart, Clock, Users, CreditCard, Dumbbell} from 'lucide-react';
 
 const API_URL = 'http://127.0.0.1:8000';
@@ -86,10 +87,11 @@ export default function ServiceData({ service }) {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then(res => {
-        console.log('Reserva creada:', res.data);
+        AlertManager.toast('success', "Reserva creada con exito");
         handleClose();
       })
       .catch(err => {
+        AlertManager.toast('error', "Asegurese de haber iniciado sesión o contacte con soporte");
         console.error('Error creando reserva:', err.response?.data || err);
       });
   };
@@ -145,7 +147,7 @@ export default function ServiceData({ service }) {
                 <h2 className="modal-title">Reservar Clase</h2>
               </div>
                 <p className="modal-subtitle">
-                  Selecciona una hora y asegura tu plaza en la clase deseada.
+                  Asegurate de haber iniciado sesión para realizar la reserva, si no tiene cuenta, contactenos para su registro.
                 </p>
             </div>
 
