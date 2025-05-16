@@ -38,6 +38,7 @@ class DatabaseAPI {
       const res = await axios.get(`${urlAPI}/${tableId}?page_num=${page}&page_size=${maxPageSize}`, {
         headers: getAuthHeaders(),
       });
+      console.log(res.data);
       return ApiResponse.success(res.data, `Registros obtenidos de ${tableId}`);
     } catch (err) {
       return ApiResponse.error(err, `Error al obtener todos los registros de ${tableId}`);

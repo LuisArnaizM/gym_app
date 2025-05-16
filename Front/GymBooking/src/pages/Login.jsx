@@ -1,19 +1,18 @@
-import React from 'react'
-import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { loginUser, isAuthenticated } from '../manager/UserController'
-import '../styles/Pages/Login.scss'
+import React, { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Dumbbell, Mail, Lock } from 'lucide-react';
+import { loginUser, isAuthenticated } from '../manager/UserController';
+import '../styles/Pages/Login.scss';
 
-export const Login = () => {
-
-  const [email, setEmail]       = useState('');
+const Login = () => {
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError]       = useState(null);
+  const [error, setError] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (isAuthenticated()) {
-      navigate('/admin/dashboard', { replace: true });
+      navigate('/admin/profile', { replace: true });
     }
   }, [navigate]);
 
@@ -22,37 +21,51 @@ export const Login = () => {
     try {
       await loginUser(email, password);
       window.location.href = '/admin/profile';
-      //navigate('/admin');
     } catch (err) {
       setError(err.response?.data?.detail || 'Credenciales inválidas');
     }
   };
 
   return (
-    <div className='login-card'>
-        <h1>LOGO</h1>
-        <form onSubmit={handleSubmit}>
-            <input 
-              type="email" 
-              value={email}  
-              onChange={e => setEmail(e.target.value)} 
-              placeholder='Usuario' 
-              required 
-            />
+    <div className="login-container">
+      <div className="login-card">
+        <div className="login-header">
+          <Dumbbell size={48} strokeWidth={2} />
+          <h1>GYM MASTER</h1>
+          <p className="subtitle">Accede a tu espacio de entrenamiento</p>
+        </div>
 
-            <input 
+        <form onSubmit={handleSubmit}>
+          <div className="input-group icon-input">
+            <Mail size={20} className="input-icon" />
+            <input
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              placeholder="Correo electrónico"
+              required
+            />
+          </div>
+          <div className="input-group icon-input">
+            <Lock size={20} className="input-icon" />
+            <input
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
-              placeholder='Contraseña' 
+              placeholder="Contraseña"
               required
             />
-
-            <button className='button button-primary' type="submit">Iniciar Sesión</button>
+          </div>
+          <button type="submit" className="button button-primary">Entrar</button>
+          {error && <div className="login-error">{error}</div>}
         </form>
-        {error && <p className="error">{error}</p>}
-    </div>
-  )
-}
 
-export default Login
+        <div className="login-footer">
+          <p>¿Tienes dudas? <Link to="/contacto">Contáctanos</Link></p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;

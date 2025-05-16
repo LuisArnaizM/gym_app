@@ -50,26 +50,21 @@ export const loginUser = async (email, password) => {
 
 const saveUserData = async (emailUser) => {
   try {
-    const res = await DatabaseAPI.getAll(Tables.USERS.id);
-
-    if (res.success && Array.isArray(res.data.results)) {
-      const matchedUser = res.data.results.find(user => user.email === emailUser);
-
-      if (matchedUser) {
-        localStorage.setItem('userData', JSON.stringify(matchedUser));
-        return matchedUser;
-      } else {
-        console.warn('Usuario no encontrado con el email proporcionado');
-        return null;
-      }
-    } else {
-      throw new Error(res.message || 'Error al obtener usuarios');
+    const res = await fetch(`http://localhost:8000/users/by-email/${emailUser}`);
+    
+    if (!res.ok) {
+      throw new Error('Usuario no encontrado');
     }
+
+    const matchedUser = await res.json();
+    localStorage.setItem('userData', JSON.stringify(matchedUser));
+    return matchedUser;
   } catch (err) {
     console.error('Error en saveUserData:', err.message);
     return null;
   }
 };
+
 
 
 

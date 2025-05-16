@@ -29,8 +29,11 @@
         .footer-title{
             text-align: start;
             margin: 0;
-
+            
             h2{
+                gap: 0.4rem;
+                display: flex;
+                align-items: center;
                 font-size: xx-large;
                 -webkit-text-stroke: 0.5px red;
                 text-shadow: red 2px 0 10px;

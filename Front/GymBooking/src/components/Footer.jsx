@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Twitter, Instagram, Linkedin, Youtube, Github } from 'lucide-react';
+import { Dumbbell, Facebook, Twitter, Instagram, Linkedin, Youtube, Github } from 'lucide-react';
+
 
 import '../styles/Components/Footer.scss'
 
@@ -11,7 +12,7 @@ export default function Footer() {
         <div className="container">
         <div className="footer-row">
             <div className="footer-title">
-                <h2>Basic Fit Gym</h2>
+                <h2><Dumbbell size={32} strokeWidth={2} />GYM MASTER</h2>
                 <h3>Focus and Energy Bost</h3>
             </div>
             <div className="footer-nav">

@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from app import schemas, models
 from app.crud.users import get_user_by_identifier, create_user, update_user, delete_user
+from app.crud import users as crud_users
 from app.database import SessionLocal
 from app.utils.auth import create_access_token
 from app.utils.security import verify_password
@@ -30,6 +31,14 @@ def read_users_me(current_user: User = Depends(get_current_user)):
         "username": current_user.name,
         "email": current_user.email, 
     }
+
+@router.get("/by-email/{email}", response_model=User)
+def get_user_by_email(email: str, db: Session = Depends(get_db)):
+    user = crud_users.get_user_by_email(db, email)
+    if not user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    return user
+
 @router.post("/register", response_model=schemas.User, description="Registra un nuevo usuario.")
 def register_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = get_user_by_identifier(db, user.email)
