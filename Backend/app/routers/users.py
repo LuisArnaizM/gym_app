@@ -95,7 +95,7 @@ def update(
     db: Session = Depends(get_db),
 ):
     try:
-        updated_user = update_user(db, user_id=id, user_update=user_update)
+        updated_user = update_user(db, id, user_update)
         return updated_user
     except NoResultFound:
         raise HTTPException(status_code=404, detail="User not found")

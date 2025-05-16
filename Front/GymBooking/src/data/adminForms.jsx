@@ -1,7 +1,3 @@
-import React from 'react';
-import { Upload, message } from 'antd';
-import { InboxOutlined } from '@ant-design/icons';
-
 export const userFormInputs = [
     {
       name: 'name',
@@ -129,11 +125,9 @@ export const serviceFormInputs = [
   },
   {
     name: 'url_profile',
-    label: 'Imágenes del servicio',
-    type: 'image',
-    rules: [{ required: true, message: 'La imagen es obligatoria' }],
-    props: {
-      accept: 'image/*'
-    }
+    label: 'URL de la imagen',
+    type: 'input',
+    placeholder: 'https://example.com/imagen.jpg',
   },
 ];
+

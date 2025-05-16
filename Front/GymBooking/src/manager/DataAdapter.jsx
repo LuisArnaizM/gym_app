@@ -33,7 +33,7 @@ class DataAdapter {
 
       case Tables.SERVICES.table:
         adaptedData = rawData.map((service) => ({
-          image: service.url_profile || 'https://via.placeholder.com/48',
+          image: `${service.url_profile}`,
           title: service.name,
           subtitle: service.desc,
           extraData: `${service.capacity} plazas`,
@@ -83,7 +83,7 @@ class DataAdapter {
           const dates = extractDateAndHours(appointment.start, appointment.end);
 
           return {
-            image: 'https://via.placeholder.com/48',
+            image: `${appointment.service.url_profile}`,
             title: `${appointment.service.name}`,
             subtitle: `${dates.date}  ${dates.startTime}-${dates.endTime}`,
             extraData: `${appointment.bookings.length} Reservas`,
