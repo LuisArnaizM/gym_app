@@ -102,6 +102,10 @@
   align-items: center;
   max-width: 200px;
 
+  a{
+    text-decoration: none;
+  }
+
   .user-avatar-container {
     display: flex;
     align-items: center;
