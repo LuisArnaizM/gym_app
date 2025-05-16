@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import '../styles/Pages/ServiceData.scss';
-import { Heart, Clock, Users } from 'lucide-react';
+import { Heart, Clock, Users, CreditCard, Dumbbell} from 'lucide-react';
 
 const API_URL = 'http://127.0.0.1:8000';
 
@@ -97,7 +97,9 @@ export default function ServiceData({ service }) {
   const remaining = capacityMap[selectedApptId] ?? 0;
 
   return (
-    <div className='service-container'>
+    <div className='service-container' style={{
+      backgroundImage: `url(${service.url_profile})`,
+    }}>
       <div className="container">
         <div className='service-title'>
           <strong>Clases</strong>
@@ -109,15 +111,19 @@ export default function ServiceData({ service }) {
               <Heart color="#e63946" size={40} />
               <h2>{service.name}</h2>
             </div>
-            <p>{service.descripcion}</p>
+            <p>{service.desc}</p>
             <div className="service-stats">
               <div className="stat-slot">
                 <Clock color="#e63946" size={32} />
-                <p>{service.duracion}</p>
+                <p>{service.duration_hours * 60}min</p>
               </div>
               <div className="stat-slot">
                 <Users color="#e63946" size={32} />
-                <p>{service.capacidad}</p>
+                <p>{service.capacity}</p>
+              </div>
+              <div className="stat-slot">
+                <CreditCard   color="#e63946" size={32} />
+                <p>{service.price}$</p>
               </div>
             </div>
           </div>
@@ -127,18 +133,27 @@ export default function ServiceData({ service }) {
         </div>
       </div>
 
+
       {showModal && (
         <div className="modal-overlay">
           <div className="modal-container">
-            <h2 className="modal-title">Formulario de reserva</h2>
+            
+            {/* HEADER */}
+            <div className="modal-header">
+              <div className="modal-header-title">
+                <Dumbbell size={40} color="#e63946" />
+                <h2 className="modal-title">Reservar Clase</h2>
+              </div>
+                <p className="modal-subtitle">
+                  Selecciona una hora y asegura tu plaza en la clase deseada.
+                </p>
+            </div>
+
+            {/* FORMULARIO */}
             <form onSubmit={handleSubmit}>
               <div className="modal-field">
                 <label>Hora:</label>
-                <select
-                  value={selectedApptId}
-                  onChange={handleSelect}
-                  required
-                >
+                <select value={selectedApptId} onChange={handleSelect} required>
                   <option value="">— Selecciona una hora —</option>
                   {slotOptions.map(opt => (
                     <option key={opt.id} value={opt.id}>
@@ -161,13 +176,19 @@ export default function ServiceData({ service }) {
                 </button>
                 <button
                   type="button"
-                  className="button"
+                  className="button button-primary-outline"
                   onClick={handleClose}
                 >
                   Cancelar
                 </button>
               </div>
             </form>
+
+            {/* FOOTER */}
+            <div className="modal-footer">
+              <p>¿Tienes dudas o necesitas ayuda?</p>
+              <a href="/contacto" className="contact-link">Contáctanos aquí</a>
+            </div>
           </div>
         </div>
       )}

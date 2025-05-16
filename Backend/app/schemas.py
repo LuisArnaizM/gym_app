@@ -63,6 +63,7 @@ class BookingCreate(BookingBase):
     service_id: int  # ID del servicio
     start: datetime  # Fecha y hora de inicio de la reserva
     num_attendees: int  # Número de asistentes
+    user_id: Optional[int] = None 
 
 class BookingUpdate(BaseModel):
     num_attendees: Optional[int] = None

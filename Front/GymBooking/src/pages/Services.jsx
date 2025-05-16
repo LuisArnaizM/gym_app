@@ -30,7 +30,7 @@ export const Services = () => {
         const res = await axios.get('http://127.0.0.1:8000/services/', {
           params: {
             page_num: 1,
-            page_size: 100
+            page_size: 6
           },
           headers: {
             Authorization: `Bearer ${token}`
@@ -54,8 +54,8 @@ export const Services = () => {
           <div className="service-title">
             <h2>CONOCE NUESTRO PROGRAMA</h2>
             <div className="service-buttons">
-              <button className='button button-primary-outline'> Contáctanos</button>
-              <button className='button button-primary'> Saber más </button>
+              <button className='button button-primary-outline'>Contáctanos</button>
+              <button className='button button-primary'>Saber más</button>
             </div>
           </div>
 
@@ -64,7 +64,9 @@ export const Services = () => {
               <p>No hay servicios disponibles.</p>
             ) : (
               services.map((service, idx) => {
-                const imgSrc = localImages[idx] || service.url_image;
+                const validUrl = service.url_profile && service.url_profile.startsWith("http");
+                const imgSrc = validUrl ? service.url_profile : localImages[idx % localImages.length];
+
                 return (
                   <ServiceCard
                     key={service.id}

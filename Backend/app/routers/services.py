@@ -42,6 +42,18 @@ def read_services(
         page_size=page_size,
         results=services,
     )
+
+@router.get("/{id}", response_model=schemas.Service, description="Obtiene los datos de un servicio por ID.")
+def get_service_by_id(
+    id: int,
+    db: Session = Depends(get_db)
+):
+    service = db.query(models.Service).filter(models.Service.id == id).first()
+    if not service:
+        raise HTTPException(status_code=404, detail="Service not found")
+    return service
+
+
 @router.post("/", response_model=schemas.Service, description="Crea un nuevo servicio. Solo accesible para administradores o managers.")
 def post_service(
     service: schemas.ServiceCreate, 

@@ -128,6 +128,7 @@ export const serviceFormInputs = [
     label: 'URL de la imagen',
     type: 'input',
     placeholder: 'https://example.com/imagen.jpg',
+    rules: [{ required: true, message: 'La imagen del servicio es obligatoria' }],
   },
 ];
 

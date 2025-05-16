@@ -67,6 +67,7 @@
         align-items: center;
         text-align: start;
         gap: 0.6rem;
+        margin-bottom: 1rem;
 
         h2 {
           font-size: var(--font-lg);
@@ -145,66 +146,152 @@
   z-index: 1000;
 }
 
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
 .modal-container {
-  background: #111;
+  background: #1a1a1a;
   color: #fff;
   padding: 2rem;
-  border: 2px solid #e63946;
   border-radius: 1rem;
-  width: 500px;
-  max-width: 90%;
+  width: 100%;
+  max-width: 480px;
   box-shadow:
-    0 0 20px rgba(230,57,70,0.6),
-    0 8px 24px rgba(0,0,0,0.5);
+    0 0 20px rgba(230, 57, 70, 0.6),
+    0 10px 30px rgba(0, 0, 0, 0.6);
+  border: 1px solid #e63946;
+  animation: scaleIn 0.3s ease;
 
-  .modal-title {
+  .modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
     margin-bottom: 1.5rem;
-    font-size: var(--font-lg);
+    
+    .modal-header-title{
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #e63946;
+    }
+
+    .modal-subtitle {
+      margin-top: 0.3rem;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+  }
+
+  .modal-footer {
+    margin-top: 2rem;
     text-align: center;
+    border-top: 1px solid #333;
+    padding-top: 1rem;
+    font-size: 0.9rem;
+    color: #aaa;
+
+    .contact-link {
+      color: #e63946;
+      font-weight: bold;
+      text-decoration: underline;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   .modal-field {
-    margin-bottom: 1rem;
     display: flex;
     flex-direction: column;
 
     label {
+      font-weight: 600;
       margin-bottom: 0.5rem;
-      color: #fff;
     }
 
     select {
       background: #fff;
       color: #000;
-      padding: 0.5rem;
-      border: 1px solid #e63946;
+      padding: 0.6rem;
+      font-size: 1rem;
       border-radius: 0.5rem;
-      font-size: var(--font-md);
+      border: 1px solid #e63946;
+      transition: box-shadow 0.3s ease;
+
+      &:focus {
+        outline: none;
+        box-shadow: 0 0 0 2px #e63946;
+      }
     }
 
     p {
       margin: 0;
-      font-size: var(--font-md);
-      color: #fff;
+      font-size: 1rem;
+      color: #ddd;
+      padding: 0.3rem 0.5rem;
+      background-color: #2a2a2a;
+      border-radius: 0.25rem;
+      width: fit-content;
     }
   }
 
   .modal-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     gap: 1rem;
 
-    .button {
-      &.button-primary {
-        background: #e63946;
-        color: #fff;
-      }
-      &:not(.button-primary) {
-        background: transparent;
-        color: #fff;
-        border: 1px solid #e63946;
-        border-radius: 8px;
-      }
+    button {
+      flex: 1;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border-radius: 0.5rem;
     }
+  }
+}
+
+// Optional animations
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
   }
 }

@@ -8,8 +8,8 @@ const Tables = {
     id: 'users',
   },
   BOOKINGS: {
-    table: 'booking',
-    id: 'booking_id',
+    table: 'bookings',
+    id: 'bookings',
   },
   APPOINTMENTS: {
     table: 'appointments',

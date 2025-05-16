@@ -73,14 +73,30 @@ const TabsRenderer = ({ tableId }) => {
 
 
   const handleSubmit = async (data) => {
-    const isEditing = editData; 
+    const isEditing = !!editData; 
     const recordId = editData?.id;
+    console.log(data); 
+    console.log(tableId); 
+    if (tableId === "APPOINTMENTS") {
+      try {
+        await DataAdapter.createBookingFromFormData(data,
+          () =>{
+            setRefreshKey(prev => prev + 1);
+            setEditData(null);
+            setActiveTab('1');
+          }
+        );
+      } catch (err) {
+        console.error('Error al crear booking:', err);
+      }
+      return;
+    }
 
     if (isEditing) {
       await DataAdapter.openUpdateConfirm(
-        Tables[tableId].id, 
-        recordId,           
-        data,           
+        Tables[tableId].id,
+        recordId,
+        data,
         () => {
           setRefreshKey(prev => prev + 1);
           setEditData(null);
@@ -94,6 +110,7 @@ const TabsRenderer = ({ tableId }) => {
       setActiveTab('1');
     }
   };
+
   
 
   const refreshItems = () => {

@@ -66,7 +66,7 @@ class DataAdapter {
                       icon: <Trash2 size={18} />,
                       label: 'Eliminar',
                       onClick: () =>
-                        onAction('delete', booking.id, booking.user.name, null, 'booking'),
+                        onAction('delete', booking.id, booking.user.name, null, 'bookings'),
                     },
                   ],
                 }))
@@ -154,6 +154,24 @@ class DataAdapter {
         } else {
           AlertManager.toast('error', res.message);
         }
+      },
+      onCancel: () => console.log('Cancelado'),
+    });
+  }
+
+  static createBookingFromFormData(data, onSuccess) {
+    AlertManager.confirm({
+      title: `¿Quieres crear esta cita?`,
+      content: 'Los usuarios podran reservar esta por la web',
+      onOk: async () => {
+        const res = await DatabaseAPI.createBookingFromFormData(data);
+        if (res.success) {
+          AlertManager.toast('success', res.message);
+          if (onSuccess) onSuccess();
+        } else {
+          AlertManager.toast('error', res.message);
+        }  
+          
       },
       onCancel: () => console.log('Cancelado'),
     });

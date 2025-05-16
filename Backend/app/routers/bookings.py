@@ -21,16 +21,22 @@ def get_db():
         yield db
     finally:
         db.close()
-@router.post("/", response_model=schemas.Booking, description="Crea una nueva reserva para el usuario autenticado.")
+@router.post("/", response_model=schemas.Booking, description="Crea una nueva reserva (admin puede elegir usuario).")
 def create(
     booking: schemas.BookingCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    # Si es admin o manager, permitir usar booking.user_id
+    user_id = current_user.id
+    if current_user.role in [UserRole.ADMIN, UserRole.MANAGER] and hasattr(booking, 'user_id') and booking.user_id:
+        user_id = booking.user_id
+
     try:
-        return create_booking(db, booking, user_id=current_user.id)
+        return create_booking(db, booking, user_id=user_id)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
+
 
 # Ruta para obtener todos los bookings (solo para administradores)
 

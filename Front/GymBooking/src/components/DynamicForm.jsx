@@ -6,7 +6,6 @@ import { UploadOutlined } from '@ant-design/icons';
 
 import { generateTimeSlots } from '../manager/utils';
 
-// Añade 'image' al map
 const componentMap = {
   input: Input,
   textarea: Input.TextArea,

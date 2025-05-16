@@ -60,7 +60,8 @@ export const Navbar = () => {
           <Menu size={28} />
         </button>
 
-        <div className="nav-user">
+        {/* Desktop login/user */}
+        <div className="nav-user desktop-only">
           {isAuthenticated() ? (
             <Link to="/admin/profile" className="user-avatar-container">
               <UserAvatar 
@@ -84,6 +85,21 @@ export const Navbar = () => {
             <li><NavLink to="/servicios" onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active-link' : undefined}>Servicios</NavLink></li>
             <li><NavLink to="/nosotros" onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active-link' : undefined}>Sobre Nosotros</NavLink></li>
           </ul>
+
+          <div className="nav-user mobile-only">
+            {isAuthenticated() ? (
+              <Link to="/admin/profile" className="user-avatar-container">
+                <UserAvatar 
+                  title={user?.name}
+                  subtitle={user?.email} 
+                  size={40} />
+              </Link>
+            ) : (
+              <Link to="/login">
+                <button className="button button-primary">Inicia Sesión</button>
+              </Link>
+            )}
+          </div>
         </div>
       )}
     </nav>

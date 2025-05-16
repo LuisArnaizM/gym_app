@@ -156,10 +156,26 @@
   display: flex;
 }
 
-/* Solo visible en desktop */
 .desktop-only {
   display: flex;
 }
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: flex;
+    margin-top: 1rem;
+    justify-content: flex-start;
+  }
+}
+
 
 @media (max-width: 768px) {
   .menu-toggle {
@@ -196,8 +212,10 @@
     }
   }
 
-  .nav-user {
-    display: none;
+  .desktop-only{
+    .nav-user {
+      display: none;
+    }
   }
 }
 
