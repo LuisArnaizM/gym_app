@@ -45,6 +45,7 @@ class DatabaseAPI {
   }
 
   static async insert(tableId, data) {
+    console.log(data);
     try {
       tableId = tableId === "users" ? "users/register" : tableId;
       const res = await axios.post(`${urlAPI}/${tableId}`, data, {

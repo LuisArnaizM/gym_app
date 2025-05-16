@@ -46,15 +46,37 @@ def seed_data(db: Session):
     # Crear servicios específicos
     if not db.query(Service).first():
         services = [
-            Service(name="CrossFit Funcional", desc="Entrenamientos de alta intensidad enfocados en mejorar fuerza, resistencia y potencia con ejercicios funcionales. Ideal para quienes buscan superarse y mantenerse en forma", price=15.0, capacity=20, duration_hours=1, url_image="https://example.com/crossfit.jpg"),
-            Service(name="Yoga Dinámico", desc="Sesiones fluidas que combinan fuerza, flexibilidad y respiración para mejorar el equilibrio cuerpo-mente. Apto para todos los niveles", price=20.0, capacity=25, duration_hours=1, url_image="https://example.com/yoga.jpg"),
-            Service(name="Boxeo Fitness", desc="Clase intensa y divertida que combina golpes, desplazamientos y ejercicios de tonificación. Mejora tu coordinación, quema calorías y libera estrés", price=10.0, capacity=18, duration_hours=1, url_image="https://example.com/boxeo-fitness.jpg"),
-            Service(name="Zumba", desc="Entrena bailando al ritmo de la música latina y actual. Quema calorías y diviértete con coreografías fáciles y enérgicas", price=25.0, capacity=30, duration_hours=1, url_image="https://example.com/zumba.jpg"),
-            Service(name="Pilates", desc="Entrenamiento de bajo impacto que mejora postura, flexibilidad y fuerza del core mediante ejercicios controlados y precisos", price=5.0, capacity=25, duration_hours=1, url_image="https://example.com/pilates.jpg"),
-            Service(name="Spinning", desc="Entrenamiento cardiovascular sobre bicicleta estática con música motivadora. Mejora tu resistencia, quema calorías y fortalece piernas y glúteos en un ambiente lleno de energía", price=5.0, capacity=20, duration_hours=1, url_image="https://example.com/spinning.jpg"),
+            Service(name="CrossFit Funcional", desc="Entrenamientos de alta intensidad enfocados en mejorar fuerza, resistencia y potencia con ejercicios funcionales. Ideal para quienes buscan superarse y mantenerse en forma", price=15.0, capacity=20, duration_hours=1, url_profile="https://example.com/crossfit.jpg"),
+            Service(name="Yoga Dinámico", desc="Sesiones fluidas que combinan fuerza, flexibilidad y respiración para mejorar el equilibrio cuerpo-mente. Apto para todos los niveles", price=20.0, capacity=25, duration_hours=1, url_profile="https://example.com/yoga.jpg"),
+            Service(name="Boxeo Fitness", desc="Clase intensa y divertida que combina golpes, desplazamientos y ejercicios de tonificación. Mejora tu coordinación, quema calorías y libera estrés", price=10.0, capacity=18, duration_hours=1, url_profile="https://example.com/boxeo-fitness.jpg"),
+            Service(name="Zumba", desc="Entrena bailando al ritmo de la música latina y actual. Quema calorías y diviértete con coreografías fáciles y enérgicas", price=25.0, capacity=30, duration_hours=1, url_profile="https://example.com/zumba.jpg"),
+            Service(name="Pilates", desc="Entrenamiento de bajo impacto que mejora postura, flexibilidad y fuerza del core mediante ejercicios controlados y precisos", price=5.0, capacity=25, duration_hours=1, url_profile="https://example.com/pilates.jpg"),
+            Service(name="Spinning", desc="Entrenamiento cardiovascular sobre bicicleta estática con música motivadora. Mejora tu resistencia, quema calorías y fortalece piernas y glúteos en un ambiente lleno de energía", price=5.0, capacity=20, duration_hours=1, url_profile="https://example.com/spinning.jpg"),
         ]   
         db.add_all(services)
         db.commit()
+
+    # Crear citas (Appointments)
+    if not db.query(Appointment).first():
+        services = db.query(Service).all()
+        appointments = []
+
+        for service in services:
+            for i in range(3):  # Crea 3 citas por servicio
+                start_time = datetime.now() + timedelta(days=i)
+                end_time = start_time + timedelta(hours=service.duration_hours)
+                appointments.append(
+                    Appointment(
+                        service_id=service.id,
+                        start=start_time,
+                        end=end_time
+                    )
+                )
+
+        db.add_all(appointments)
+        db.commit()
+
+
     # Crear reservas (Bookings) de ejemplo
     if not db.query(Booking).first():
         appointments = db.query(Appointment).all()
@@ -64,9 +86,10 @@ def seed_data(db: Session):
                 user_id=random.randint(1, 3),  # Usuarios creados anteriormente
                 num_attendees=random.randint(1, 5),
             )
-            for _ in range(50)  # Crear 50 reservas
+            for _ in range(50)
         ]
         db.add_all(bookings)
         db.commit()
+
 
     print("Datos de ejemplo creados correctamente.")

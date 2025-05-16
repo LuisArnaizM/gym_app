@@ -35,10 +35,9 @@ const DynamicForm = ({
 
 
   const handleFinish = async (values) => {
-    // Procesar imagen si existe
     if (values.image && Array.isArray(values.image) && values.image.length > 0) {
-      const fileObj = values.image[0].originFileObj;
-      values.image = fileObj;
+      const fileName = values.image[0].name;
+      values.image = `assets/img/${fileName}`;
     }
 
     const result = await onSubmit(values);
@@ -46,6 +45,7 @@ const DynamicForm = ({
       form.resetFields();
     }
   };
+
 
   const handleServiceChange = (value) => {
     const selectedService = localInputs
