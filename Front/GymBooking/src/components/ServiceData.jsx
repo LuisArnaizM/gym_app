@@ -140,7 +140,6 @@ export default function ServiceData({ service }) {
         <div className="modal-overlay">
           <div className="modal-container">
             
-            {/* HEADER */}
             <div className="modal-header">
               <div className="modal-header-title">
                 <Dumbbell size={40} color="#e63946" />
@@ -151,7 +150,6 @@ export default function ServiceData({ service }) {
                 </p>
             </div>
 
-            {/* FORMULARIO */}
             <form onSubmit={handleSubmit}>
               <div className="modal-field">
                 <label>Hora:</label>
@@ -186,7 +184,6 @@ export default function ServiceData({ service }) {
               </div>
             </form>
 
-            {/* FOOTER */}
             <div className="modal-footer">
               <p>¿Tienes dudas o necesitas ayuda?</p>
               <a href="/contacto" className="contact-link">Contáctanos aquí</a>

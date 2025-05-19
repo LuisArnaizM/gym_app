@@ -53,7 +53,7 @@ const SlotDataList = ({ id, onDelete, onEdit, onAdd}) => {
 
   return (
     <div>
-      {/* Filtros dinámicos */}
+
       <div
         style={{
           display: 'flex',

@@ -18,7 +18,6 @@ export const Navbar = () => {
     }
   }, []);
 
-  // Cierra el menú si se hace clic fuera
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (

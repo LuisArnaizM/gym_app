@@ -9,12 +9,11 @@ const SideNav = ({ logo, menuItems, menuFooterItems, onLogOut }) => {
 
   return (
     <aside className="sidebar">
-      {/* Logo arriba */}
+
       <div className="sidebar__logo">
         {logo ? logo : <h1>Gym Admin</h1>}
       </div>
 
-      {/* Menú principal */}
       <nav className="sidebar__menu">
         <ul>
           {menuItems?.map((item, index) => (
@@ -33,7 +32,6 @@ const SideNav = ({ logo, menuItems, menuFooterItems, onLogOut }) => {
         </ul>
       </nav>
 
-      {/* Extra contenido y logout abajo */}
       <div className="sidebar__footer">
       <ul>
         {menuFooterItems?.map((item, index) => (

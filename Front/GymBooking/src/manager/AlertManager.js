@@ -1,6 +1,5 @@
 import { message, notification, Modal } from 'antd';
 
-//success warning error info 
 class AlertManager {
   static toast(type = 'info', content = '') {
     message[type](content);
