@@ -1,0 +1,29 @@
+version: '3.9'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Admin95!
+      MYSQL_DATABASE: db
+    ports:
+      - "3306:3306" # En mi pc local he usado 3307 ya que mysql local utiliza el 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  api:
+    build: .
+    container_name: fastapi-app
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    environment:
+      # Usa el host 'db' que es el nombre del servicio mysql dentro de la red de docker compose
+      DATABASE_URL: mysql+pymysql://root:Admin95!@db:3306/db
+
+volumes:
+  mysql_data:
